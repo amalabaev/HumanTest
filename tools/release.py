@@ -29,7 +29,7 @@ MANIFEST = {
 PROJECT_FILES = {
     ".gitattributes", ".gitignore", ".prettierrc.json", ".prettierignore",
     "README.md", "README.en.md", "CHANGELOG.md", "package.json", "package-lock.json",
-    "tsconfig.json",
+    "tsconfig.json", "LICENSE",
 }
 PROJECT_DIRS = ["benchmarks", "demo", "docs", "src", "tests", "tools"]
 IGNORE = {

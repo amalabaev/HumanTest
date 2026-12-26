@@ -97,5 +97,11 @@ Un résultat positif porte sur les champs visibles, une source et une durée. Un
 
 Dans `freshSession`, `visible` compte les essais dont le marqueur a été retrouvé. `found` compte les essais avec une seule fiche conforme. Une valeur déjà erronée au premier passage peut rester différente à la relecture. Un marqueur encore absent reste indéterminé s’il n’a jamais été vu. Après une erreur réseau, vérifie les fiches avant de réessayer.
 
-Lis le [guide du skill](skills/humantest/SKILL.md), les [vérifications de persistance](skills/humantest/references/persistence.md) et les [commandes de validation](docs/validation.md). Pour développer, utilise `npm ci --ignore-scripts`, `npm run build`, `node skills/humantest/scripts/humantest.cjs setup` puis `npm run check`. Les notices des dépendances intégrées sont dans [THIRD-PARTY.txt](skills/humantest/scripts/THIRD-PARTY.txt).
+Lis le [guide du skill](skills/humantest/SKILL.md), les [vérifications de persistance](skills/humantest/references/persistence.md) et les [commandes de validation](docs/validation.md). Pour développer, utilise `npm ci --ignore-scripts`, `npm run build`, `node skills/humantest/scripts/humantest.cjs setup` puis `npm run check`.
+
+## Licence
+
+HumanTest est distribué sous [licence MIT](LICENSE), y compris la bêta `v0.2.0-beta.1`. Les archives de cette première bêta sont accompagnées d’un fichier de licence séparé.
+
+Les versions construites depuis ce dépôt incluent la licence et les notices des dépendances dans [THIRD-PARTY.txt](skills/humantest/scripts/THIRD-PARTY.txt). Ce fichier accompagne le skill et les tests de régression exportés.
 

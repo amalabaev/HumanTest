@@ -1,6 +1,7 @@
 {
   "name": "humantest-local",
   "version": "0.2.0",
+  "license": "MIT",
   "description": "Check which data actually survives a web form submission across Playwright input gestures.",
   "private": true,
   "type": "commonjs",

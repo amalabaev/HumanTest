@@ -60,6 +60,9 @@ const notices = libs.map((lib) => {
     fs.readFileSync(path.join(dir, license), 'utf8').trim()
   );
 });
+// The standalone installer and exported regression tests both carry this file.
+const projectLicense = fs.readFileSync(path.join(root, 'LICENSE'), 'utf8').trim();
+notices.unshift('HumanTest | ' + manifest.license + '\n\n' + projectLicense);
 emit(path.join(dest, 'THIRD-PARTY.txt'), notices.join('\n\n' + '-'.repeat(64) + '\n\n') + '\n');
 for (const file of bundle.outputFiles) {
   emit(file.path, file.contents, 0o755);

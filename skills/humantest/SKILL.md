@@ -1,5 +1,6 @@
 ---
 name: humantest
+license: MIT
 description: "Verify what a trusted local web creation form actually saves. Use for missing or duplicate records, lost fields, false success messages, browser persistence, click versus Enter and Playwright tests that pass despite a bad save. Also use for vérifier un enregistrement réel, faux succès, doublons, données perdues et touche Entrée. For disposable local test apps only. Exclude production, authentication, payments and generic browser automation."
 ---
 

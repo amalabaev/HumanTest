@@ -45,6 +45,10 @@ test('copy only the reviewed skill into the default local skills directory, safe
   assert.deepEqual(readdirSync(base), ['humantest']);
   assert.equal(existsSync(isolated), false);
   assert.equal(existsSync(join(target, '.env')), false);
+  const notices = readFileSync(join(target, 'scripts/THIRD-PARTY.txt'), 'utf8');
+  assert.ok(notices.includes(readFileSync(resolve('LICENSE'), 'utf8').trim()));
+  assert.match(notices, /@babel\/parser /);
+  assert.match(notices, /graphql /);
   assert.equal(
     readdirSync(target, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).length,
     11,

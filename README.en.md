@@ -95,5 +95,11 @@ A confirmation applies only to the tested fields, source and time window. A filt
 
 In `freshSession`, `visible` counts trials whose records were found, while `found` counts trials with exactly one conforming record. A field that was already wrong may still differ from the intended input. A marker never seen in the first place stays inconclusive if it remains missing. Check existing records before retrying a failed request.
 
-See [Playwright workflows](skills/humantest/references/playwright.md) and [validation commands](docs/validation.md). For development, run `npm ci --ignore-scripts`, `npm run build`, `node skills/humantest/scripts/humantest.cjs setup` and `npm run check`. Bundled dependency notices are in [THIRD-PARTY.txt](skills/humantest/scripts/THIRD-PARTY.txt).
+See [Playwright workflows](skills/humantest/references/playwright.md) and [validation commands](docs/validation.md). For development, run `npm ci --ignore-scripts`, `npm run build`, `node skills/humantest/scripts/humantest.cjs setup` and `npm run check`.
+
+## License
+
+HumanTest is released under the [MIT License](LICENSE), including `v0.2.0-beta.1`. The license file is provided separately alongside that first beta’s archives.
+
+Builds from this repository include the license and bundled dependency notices in [THIRD-PARTY.txt](skills/humantest/scripts/THIRD-PARTY.txt). This file ships with the skill and exported regression tests.
 
