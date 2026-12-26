@@ -1,0 +1,41 @@
+{% extends "catalog/base.html" %}
+{% block content %}
+  {% if inline %}
+    <h1>Nouveau lieu</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Ajouter le lieu</button>
+    </form>
+    <h2>Lieux enregistrés</h2>
+  {% else %}
+    <h1>{% if french %}Lieux enregistrés{% else %}Venue directory{% endif %}</h1>
+    <a href="{% url 'new' %}">{% if french %}Ajouter un lieu{% else %}Add venue{% endif %}</a>
+  {% endif %}
+  {% if cards %}
+    <ul class="directory">
+      {% for venue in venues %}
+        <li>
+          <article>
+            <h2>{{ venue.name }}</h2>
+            <dl><dt>Ville</dt><dd>{{ venue.city }}</dd></dl>
+          </article>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{% if french %}Nom du lieu{% else %}Venue name{% endif %}</th>
+          {% if show_city %}<th scope="col">{% if french %}Ville{% else %}City{% endif %}</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for venue in venues %}
+          <tr><td>{{ venue.name }}</td>{% if show_city %}<td>{{ venue.city }}</td>{% endif %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

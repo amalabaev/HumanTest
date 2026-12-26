@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'self'; img-src data:">
+  <link rel="icon" href="data:,">
+  <title>__HEADING__</title>
+  <style>
+    :root { font: 16px/1.5 system-ui,sans-serif; color: #182f30; background: #f5f8f8; }
+    main { max-width: 435px; margin: 8vh auto; padding: 2rem; background: white; border: 1px solid #d4e1e0; border-radius: 14px; }
+    h1 { margin: 0 0 1.5rem; font-size: 1.86rem; letter-spacing: -.035em; }
+    label { display:block; font-weight: 600; margin-top: 1rem; }
+    input,button { font: inherit; min-height: 42px; padding: .5rem .75rem; border-radius: 6px; }
+    input { box-sizing: border-box; width:100%; border:1px solid #809594; margin-top: .36rem; }
+    button { margin-top: 1.4rem; color: white; background: #105f51; border: none; cursor: pointer; }
+    [role=status]:empty { display: none; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>__HEADING__</h1>
+  <form method="post" action="/api/books/create">
+    <label for="title">__TITLE__</label>
+    <input type="text" name="title" id="title" required maxlength="160">
+    <label for="city">__CITY__</label>
+    <input type="text" name="city" id="city" required maxlength="100">
+    <button type="submit">__SUBMIT__</button>
+    <p role="status"></p>
+  </form>
+</main>
+<script>
+  const form = document.querySelector('form');
+  const feedback = document.querySelector('[role=status]');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const book = Object.fromEntries(new FormData(form));
+    const reply = await fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(book)
+    });
+    feedback.textContent = reply.ok ? '__SAVED__' : '__FAILED__';
+    if (reply.ok) form.reset();
+  });
+</script>
+</body>
+</html>

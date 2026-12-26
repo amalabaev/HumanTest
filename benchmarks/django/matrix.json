@@ -1,0 +1,22 @@
+{
+  "version": "django-forms/1.0",
+  "gestures": ["click", "type", "enter-button", "enter-field"],
+  "repetitions": 2,
+  "profiles": {
+    "inline": {"locale":"fr","entry":"/ateliers/","list":"/ateliers/","form":"ModelForm.as_p","layout":"table"},
+    "direct": {"locale":"en","entry":"/venues/new/","list":"/venues/","form":"CreateView.as_div","layout":"table"},
+    "link": {"locale":"en","entry":"/venues/","list":"/venues/","form":"CreateView.as_div","layout":"table"},
+    "cards": {"locale":"fr","entry":"/lieux/nouveau/","list":"/lieux/","form":"CreateView.as_div","layout":"cards"}
+  },
+  "effects": {
+    "normal": {"added":1,"name":"equal","city":"equal","verdict":"confirmed"},
+    "city": {"added":1,"name":"equal","city":"different","verdict":"wrong-value"},
+    "double": {"added":2,"name":"equal","city":"equal","verdict":"duplicate"}
+  },
+  "contracts": [
+    "Every valid browser activation should yield one CSRF-accepted POST and one 302 redirect to the server-rendered list.",
+    "Every effect preserves the existing rows. Both public fields use the names name and city. A generated primary key is excluded from the intended values.",
+    "A durable exact creation requires one new row matching both POST values with no change to the previous rows and survival of a process restart.",
+    "A diagnosis of a wrong field requires a visible or permitted SQLite reread of a changed value. Duplicate requires two distinct new ids. Hidden or unobserved data remain uncertain."
+  ]
+}

@@ -1,0 +1,10 @@
+{% extends "catalog/base.html" %}
+{% block content %}
+  <p><a href="{% url 'directory' %}">{% if french %}Tous les lieux{% else %}All venues{% endif %}</a></p>
+  <h1>{% if french %}Nouveau lieu{% else %}New venue{% endif %}</h1>
+  <form method="post" action="{% url 'new' %}">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">{% if french %}Ajouter le lieu{% else %}Add venue{% endif %}</button>
+  </form>
+{% endblock %}

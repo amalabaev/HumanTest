@@ -1,0 +1,606 @@
+{
+  "schema": "humantest/validation-v1",
+  "version": "0.2.0",
+  "engineSHA256": "7712ff42eaac8de20019aba4455f2b4a5896ff8fb249969de2e27455c295b628",
+  "gallery": {
+    "dateUTC": "2026-12-25",
+    "chromium": "153.0.8010.12",
+    "demos": {
+      "apps": 12,
+      "attempts": 96,
+      "settings": {
+        "gestures": [
+          "click",
+          "type",
+          "enter-button",
+          "enter-field"
+        ],
+        "repetitions": 2,
+        "observationMs": 3200,
+        "settleMs": 640,
+        "fullWindow": true
+      },
+      "medianMsPerApp": 30532.0,
+      "minMs": 28921,
+      "maxMs": 30748
+    },
+    "restart": {
+      "disk": {
+        "initialPosts": 2,
+        "foundAfterRestart": 2,
+        "extraPosts": 0
+      },
+      "temporary": {
+        "initialPosts": 2,
+        "foundAfterRestart": 0,
+        "extraPosts": 0
+      }
+    },
+    "directory": {
+      "submissions": 8,
+      "extraSubmissions": 0,
+      "wrongCity": 2,
+      "postCommit500": 2,
+      "lookup": {
+        "found": 6,
+        "changed": 2
+      }
+    },
+    "library": {
+      "messageOnly": {
+        "confirmationVisible": true,
+        "posts": 1,
+        "stored": 1,
+        "omittedAt": [
+          1
+        ]
+      },
+      "before": {
+        "status": "issues",
+        "visible": 8,
+        "conforming": 6,
+        "extraSubmissions": 0,
+        "posts": 8,
+        "stored": 8,
+        "omittedAt": [
+          7,
+          8
+        ]
+      },
+      "after": {
+        "status": "pass",
+        "visible": 8,
+        "conforming": 8,
+        "extraSubmissions": 0,
+        "posts": 8,
+        "stored": 8,
+        "omittedAt": []
+      },
+      "replayBefore": {
+        "code": 1,
+        "regressionSHA256": "9d7688d6cc6beaf60a5f85780d959ab097e4f25769dcb4c63a0ac0041763d94d",
+        "posts": 8,
+        "stored": 8,
+        "omittedAt": [
+          7,
+          8
+        ]
+      },
+      "replayAfter": {
+        "code": 0,
+        "regressionSHA256": "9d7688d6cc6beaf60a5f85780d959ab097e4f25769dcb4c63a0ac0041763d94d",
+        "posts": 8,
+        "stored": 8,
+        "omittedAt": []
+      }
+    },
+    "components": {
+      "fluent-avant": {
+        "click": "confirmed",
+        "type": "confirmed",
+        "enter-button": "confirmed",
+        "enter-field": "duplicate"
+      },
+      "fluent-apres": {
+        "click": "confirmed",
+        "type": "confirmed",
+        "enter-button": "confirmed",
+        "enter-field": "confirmed"
+      },
+      "masque-avant": {
+        "click": "wrong-value",
+        "type": "confirmed",
+        "enter-button": "wrong-value",
+        "enter-field": "wrong-value"
+      },
+      "masque-apres": {
+        "click": "confirmed",
+        "type": "confirmed",
+        "enter-button": "confirmed",
+        "enter-field": "confirmed"
+      }
+    }
+  },
+  "sqliteWeb": {
+    "source": "url-only",
+    "oracleSHA256": "6167554c08dde11730410d01f2da2b429f384faa0adcaf1f56cabeafa3c8bb8e",
+    "reportedCases": 16,
+    "reportedTrials": 128,
+    "actualWrites": 128,
+    "durableExactCreations": 66,
+    "positiveClaims": 50,
+    "confirmedDurable": 42,
+    "supportedDuringWindow": 50,
+    "positiveWithoutDurableCreation": 8,
+    "retryWarnings": 8,
+    "substantiatedRetryWarnings": 8,
+    "noGrowthWarnings": 0,
+    "fields": {
+      "equal": 202,
+      "different": 26,
+      "hidden": 36,
+      "checked": 228,
+      "sameInLiveRows": 228,
+      "sameInPublicReads": 228,
+      "transmissionClaims": 260,
+      "sameInRequests": 260
+    },
+    "contradicted": 0,
+    "unsupported": 0,
+    "requestTallyDifferences": 0
+  },
+  "sqliteDirect": {
+    "source": "test-database",
+    "oracleSHA256": "6167554c08dde11730410d01f2da2b429f384faa0adcaf1f56cabeafa3c8bb8e",
+    "reportedCases": 16,
+    "reportedTrials": 128,
+    "actualWrites": 128,
+    "durableExactCreations": 66,
+    "positiveClaims": 58,
+    "confirmedDurable": 58,
+    "supportedDuringWindow": 58,
+    "positiveWithoutDurableCreation": 0,
+    "retryWarnings": 8,
+    "substantiatedRetryWarnings": 8,
+    "noGrowthWarnings": 8,
+    "fields": {
+      "equal": 210,
+      "different": 34,
+      "hidden": 20,
+      "checked": 244,
+      "sameInLiveRows": 244,
+      "sameInPublicReads": 244,
+      "transmissionClaims": 260,
+      "sameInRequests": 260
+    },
+    "contradicted": 0,
+    "unsupported": 0,
+    "requestTallyDifferences": 0
+  },
+  "django": {
+    "django": "5.2.20",
+    "csrfChecks": 4,
+    "cases": 24,
+    "trials": 192,
+    "posts": 192,
+    "acceptedWithCsrf": 192,
+    "confirmedExact": 64,
+    "verdicts": {
+      "confirmed": 64,
+      "wrong-value": 63,
+      "duplicate": 63,
+      "inconclusive": 2
+    },
+    "assessments": {
+      "supported": 190,
+      "limited": 2
+    },
+    "assertedFields": 380,
+    "verifiedFields": 380,
+    "restartsVerified": 24,
+    "initialRows": 24,
+    "liveRows": 280,
+    "coldRows": 280,
+    "issues": {},
+    "byMode": {
+      "url": {
+        "trials": 96,
+        "expected": {
+          "confirmed": 32,
+          "wrong-value": 32,
+          "duplicate": 32
+        },
+        "verdicts": {
+          "confirmed": 32,
+          "wrong-value": 31,
+          "duplicate": 31,
+          "inconclusive": 2
+        },
+        "assessments": {
+          "supported": 94,
+          "limited": 2
+        },
+        "reasons": {
+          "late-change": 2
+        },
+        "issues": {},
+        "assertedFields": 188,
+        "verifiedFields": 188
+      },
+      "sqlite": {
+        "trials": 96,
+        "expected": {
+          "confirmed": 32,
+          "wrong-value": 32,
+          "duplicate": 32
+        },
+        "verdicts": {
+          "confirmed": 32,
+          "wrong-value": 32,
+          "duplicate": 32
+        },
+        "assessments": {
+          "supported": 96
+        },
+        "reasons": {},
+        "issues": {},
+        "assertedFields": 192,
+        "verifiedFields": 192
+      }
+    },
+    "unresolved": [
+      {
+        "mode": "url",
+        "profile": "cards",
+        "effect": "city",
+        "gesture": "enter-button",
+        "repeat": 1,
+        "expected": "wrong-value",
+        "verdict": "inconclusive",
+        "reasons": [
+          "late-change"
+        ]
+      },
+      {
+        "mode": "url",
+        "profile": "cards",
+        "effect": "double",
+        "gesture": "click",
+        "repeat": 1,
+        "expected": "duplicate",
+        "verdict": "inconclusive",
+        "reasons": [
+          "late-change"
+        ]
+      }
+    ]
+  },
+  "djangoHidden": {
+    "django": "5.2.20",
+    "csrfChecks": 1,
+    "cases": 4,
+    "trials": 32,
+    "posts": 32,
+    "acceptedWithCsrf": 32,
+    "confirmedExact": 8,
+    "verdicts": {
+      "observed": 16,
+      "confirmed": 8,
+      "wrong-value": 8
+    },
+    "assessments": {
+      "bounded": 16,
+      "supported": 16
+    },
+    "assertedFields": 48,
+    "verifiedFields": 48,
+    "restartsVerified": 4,
+    "initialRows": 4,
+    "liveRows": 36,
+    "coldRows": 36,
+    "issues": {},
+    "byMode": {
+      "url": {
+        "trials": 16,
+        "expected": {
+          "confirmed": 8,
+          "wrong-value": 8
+        },
+        "verdicts": {
+          "observed": 16
+        },
+        "assessments": {
+          "bounded": 16
+        },
+        "reasons": {
+          "some-fields-hidden": 16
+        },
+        "issues": {},
+        "assertedFields": 16,
+        "verifiedFields": 16
+      },
+      "sqlite": {
+        "trials": 16,
+        "expected": {
+          "confirmed": 8,
+          "wrong-value": 8
+        },
+        "verdicts": {
+          "confirmed": 8,
+          "wrong-value": 8
+        },
+        "assessments": {
+          "supported": 16
+        },
+        "reasons": {},
+        "issues": {},
+        "assertedFields": 32,
+        "verifiedFields": 32
+      }
+    },
+    "unresolved": []
+  },
+  "djangoRepeat": {
+    "django": "5.2.20",
+    "csrfChecks": 1,
+    "cases": 3,
+    "trials": 24,
+    "posts": 24,
+    "acceptedWithCsrf": 24,
+    "confirmedExact": 8,
+    "verdicts": {
+      "confirmed": 8,
+      "wrong-value": 8,
+      "duplicate": 8
+    },
+    "assessments": {
+      "supported": 24
+    },
+    "assertedFields": 48,
+    "verifiedFields": 48,
+    "restartsVerified": 3,
+    "initialRows": 3,
+    "liveRows": 35,
+    "coldRows": 35,
+    "issues": {},
+    "byMode": {
+      "url": {
+        "trials": 24,
+        "expected": {
+          "confirmed": 8,
+          "wrong-value": 8,
+          "duplicate": 8
+        },
+        "verdicts": {
+          "confirmed": 8,
+          "wrong-value": 8,
+          "duplicate": 8
+        },
+        "assessments": {
+          "supported": 24
+        },
+        "reasons": {},
+        "issues": {},
+        "assertedFields": 48,
+        "verifiedFields": 48
+      }
+    },
+    "unresolved": []
+  },
+  "projection": {
+    "elapsedSeconds": 1805,
+    "newProcess": true,
+    "unchanged": true,
+    "initialPosts": 8,
+    "extraPosts": 0,
+    "webFound": 8,
+    "sqliteFound": 6,
+    "sqliteVisible": 8,
+    "differentCities": 2,
+    "gesture": "enter-field"
+  },
+  "python": {
+    "versions": {
+      "version": "0.2.0",
+      "node": "24.19.0",
+      "playwright": "1.63.0",
+      "chromium": "153.0.8010.12",
+      "Flask": "3.1.3",
+      "fastapi": "0.168.4",
+      "uvicorn": "0.58.0",
+      "Werkzeug": "3.1.9",
+      "pydantic": "2.14.4",
+      "python": "3.11.3",
+      "sqlite": "3.40.1"
+    },
+    "cases": 20,
+    "attempts": 160,
+    "posts": 160,
+    "rowsAdded": 192,
+    "collectionGets": 776,
+    "unrelated": 0,
+    "recheckPosts": 0,
+    "recheckSqliteReads": 320,
+    "initial": {
+      "confirmed": 32,
+      "wrong-value": 32,
+      "duplicate": 32,
+      "observed": 64
+    },
+    "recheck": {
+      "found": 64,
+      "changed": 64,
+      "multiple": 32
+    }
+  },
+  "pythonControls": [
+    {
+      "framework": "flask",
+      "lang": "fr",
+      "effect": "custom",
+      "posts": 1,
+      "collectionGets": 3,
+      "unrelated": 0,
+      "check": {
+        "confirmed": 1
+      },
+      "recheck": {
+        "found": 1
+      },
+      "recheckPosts": 0,
+      "unchanged": true
+    },
+    {
+      "framework": "flask",
+      "lang": "fr",
+      "effect": "unmounted",
+      "posts": 1,
+      "collectionGets": 0,
+      "unrelated": 0,
+      "check": {
+        "inconclusive": 1
+      },
+      "recheck": {
+        "found": 1
+      },
+      "recheckPosts": 0,
+      "unchanged": true
+    },
+    {
+      "framework": "fastapi",
+      "lang": "en",
+      "effect": "custom",
+      "posts": 1,
+      "collectionGets": 3,
+      "unrelated": 0,
+      "check": {
+        "confirmed": 1
+      },
+      "recheck": {
+        "found": 1
+      },
+      "recheckPosts": 0,
+      "unchanged": true
+    },
+    {
+      "framework": "fastapi",
+      "lang": "en",
+      "effect": "unmounted",
+      "posts": 1,
+      "collectionGets": 0,
+      "unrelated": 0,
+      "check": {
+        "inconclusive": 1
+      },
+      "recheck": {
+        "found": 1
+      },
+      "recheckPosts": 0,
+      "unchanged": true
+    }
+  ],
+  "semantic": {
+    "full": {
+      "passed": 110,
+      "total": 110,
+      "groups": {
+        "pagination": {
+          "passed": 4,
+          "total": 4
+        },
+        "dictionary": {
+          "passed": 5,
+          "total": 5
+        },
+        "reads": {
+          "passed": 15,
+          "total": 15
+        },
+        "html": {
+          "passed": 12,
+          "total": 12
+        },
+        "timing": {
+          "passed": 12,
+          "total": 12
+        },
+        "controls": {
+          "passed": 17,
+          "total": 17
+        },
+        "graph": {
+          "passed": 8,
+          "total": 8
+        },
+        "envelope": {
+          "passed": 14,
+          "total": 14
+        },
+        "storage": {
+          "passed": 13,
+          "total": 13
+        },
+        "relations": {
+          "passed": 10,
+          "total": 10
+        }
+      }
+    },
+    "settling": {
+      "passed": 2,
+      "total": 2,
+      "groups": {
+        "timing": {
+          "passed": 2,
+          "total": 2
+        }
+      }
+    }
+  },
+  "conventions": {
+    "variants": 766,
+    "attempts": 858,
+    "counts": {
+      "partial": 213,
+      "confirmed": 189,
+      "detected": 320,
+      "other-issue": 2,
+      "unseen": 41,
+      "false-pass": 1
+    },
+    "adverse": [
+      {
+        "name": "join-stale-detail",
+        "fault": "wrong",
+        "bucket": "false-pass",
+        "limit": true
+      }
+    ],
+    "byFault": {
+      "duplicate": {
+        "partial": 73,
+        "detected": 126,
+        "other-issue": 2
+      },
+      "exact": {
+        "partial": 88,
+        "confirmed": 189
+      },
+      "ghost": {
+        "unseen": 41,
+        "partial": 8
+      },
+      "wrong": {
+        "partial": 44,
+        "detected": 138,
+        "false-pass": 1
+      },
+      "wrong-email": {
+        "detected": 28
+      },
+      "wrong-name": {
+        "detected": 28
+      }
+    }
+  }
+}

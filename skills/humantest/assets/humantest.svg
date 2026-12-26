@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 36 36" role="img" aria-label="HumanTest">
+  <rect width="36" height="36" rx="10" fill="#133e39"/>
+  <g stroke-linecap="round" stroke-width="3.2" fill="none">
+    <path d="M10 9v18M26 9v18" stroke="#e9fff7"/>
+    <path d="M10 21h4l7-7h5" stroke="#b5f294"/>
+  </g>
+  <circle cx="10" cy="21" r="2.9" fill="#b5f294"/>
+  <circle cx="26" cy="14" r="2.9" fill="#b5f294"/>
+</svg>

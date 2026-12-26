@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>HumanTest · Du geste à la fiche enregistrée</title>
+<!--HEAD_STYLE-->
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="logo" viewBox="0 0 36 36">
+      <rect width="36" height="36" rx="10" fill="currentColor"/>
+      <g stroke-linecap="round" stroke-width="3.2" fill="none">
+        <path d="M10 9v18M26 9v18" stroke="#e9fff7"/>
+        <path d="M10 21h4l7-7h5" stroke="#b5f294"/>
+      </g>
+      <circle cx="10" cy="21" r="2.9" fill="#b5f294"/><circle cx="26" cy="14" r="2.9" fill="#b5f294"/>
+    </symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M3 17v4h18v-4"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7M4 12h15"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5V3H4Q3 3 3 4V16H5"/></symbol>
+    <symbol id="done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="click" viewBox="0 0 24 24"><path d="m6 4 14 9-6 1 3 6-3 1-3-6-5 4Z"/></symbol>
+    <symbol id="type" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M8 15h8"/></symbol>
+    <symbol id="enter-button" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M17 9v4H8m2.5-2.5L8 13l2.5 2.5"/></symbol>
+    <symbol id="enter-field" viewBox="0 0 24 24"><path d="M5 4v16M3 4h4M3 20h4M21 6v8H10m4-4-4 4 4 4"/></symbol>
+    <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 3l-4 18"/></symbol>
+  </defs>
+</svg>
+<header class="wrap bar">
+  <a class="brand" href="#intro"><svg aria-hidden="true"><use href="#logo"/></svg>HumanTest<span>v@@VERSION@@</span></a>
+  <nav aria-label="Navigation">
+    <a href="#installer" data-en="Install">Installer</a>
+    <a href="#preuves" data-en="Experiments">Essais</a>
+    <a href="#limites" data-en="Limits">Limites</a>
+  </nav>
+  <button type="button" id="language" lang="en" title="View in English">EN</button>
+</header>
+<main>
+  <div class="wrap hero" id="intro">
+    <section class="pitch" aria-labelledby="pitch-title">
+      <div class="kicker"><span class="signal"></span><span data-en="Web forms · local test">Formulaires web · test local</span></div>
+      <h1 id="pitch-title"><span data-en="Saved.">Enregistré.</span><br><em data-en="Really?">Vraiment&nbsp;?</em></h1>
+      <p class="intro" data-en="HumanTest compares click with Enter. It discovers where to read the data back, counts records and checks each field against the intended input.">HumanTest compare le clic et la touche Entrée. Il trouve où relire les données, compte les fiches et vérifie chaque champ par rapport à la saisie prévue.</p>
+      <div class="actions">
+        <a class="primary" download href="HumanTest-@@VERSION@@-skill.zip"><svg class="i"><use href="#down"/></svg><span data-en="Download skill">Télécharger le skill</span><small id="archive-size"></small></a>
+        <a class="secondary" href="#installer"><span data-en="Install">Installer</span><svg class="i"><use href="#next"/></svg></a>
+      </div>
+      <p class="detail" data-en="Node.js 22.13+ · Chromium · No AI API key required">Node.js 22.13+ · Chromium · Sans clé d’API d’IA</p>
+    </section>
+    <section class="lab" id="demo" aria-label="Comparaison des gestes">
+      <div class="lab-top">
+        <label class="case-title" for="scenario"><span data-en="Scenario">Scénario</span> <span id="case-index"></span></label>
+        <div class="select-box"><select id="scenario" aria-label="Choisir un scénario"></select><svg class="i"><use href="#chevron"/></svg></div>
+      </div>
+      <div class="gesture" id="choose" role="group" aria-label="Geste à comparer">
+        <button type="button" data-gesture="click"><svg class="i"><use href="#click"/></svg><span data-en="Click">Clic</span></button>
+        <button type="button" data-gesture="type"><svg class="i"><use href="#type"/></svg><span data-en="Type">Frappe</span></button>
+        <button type="button" data-gesture="enter-button"><svg class="i"><use href="#enter-button"/></svg><span data-en="Enter · button">Entrée · bouton</span></button>
+        <button type="button" data-gesture="enter-field" aria-pressed="true"><svg class="i"><use href="#enter-field"/></svg><span data-en="Enter · field">Entrée · champ</span></button>
+      </div>
+      <div id="trace" class="trace" aria-live="polite">
+        <div id="diagram" aria-hidden="true"></div>
+        <div class="numbers">
+          <div><b>1</b><span data-en="Gesture">Geste</span></div>
+          <div><b id="writes"></b><span id="write-label"></span></div>
+          <div><b id="records"></b><span id="row-label"></span></div>
+        </div>
+        <div class="result">
+          <div id="finding"></div>
+          <p id="explanation"></p>
+        </div>
+      </div>
+      <div class="lab-bottom">
+        <small id="lab-meta"></small>
+        <a id="report" href="examples/fr/doublon.html"><span data-en="Open report">Voir le rapport</span><svg class="i"><use href="#open"/></svg></a>
+      </div>
+    </section>
+  </div>
+  <div class="wrap evidence-bar">
+    <div><strong id="trial-total"></strong><span data-en="recorded trials">essais enregistrés</span></div>
+    <div><strong>12</strong><span data-en="local examples">cas locaux</span></div>
+    <div><strong>4</strong><span data-en="input gestures">gestes comparés</span></div>
+    <a class="more" href="examples/fr/all.html" data-report="all.html"><span data-en="See all measurements">Voir toutes les mesures</span><svg class="i"><use href="#open"/></svg></a>
+  </div>
+  <section class="wrap install split" id="installer">
+    <div>
+      <div class="kicker" data-en="Getting started">Prise en main</div>
+      <h2 data-en="One installation for your local projects.">Une installation pour tes projets locaux.</h2>
+      <p data-en="No SQL to write or project-specific field mapping. Start the test app and give your agent the project folder, form URL or an existing Playwright test.">Aucune requête SQL ni table de correspondance à écrire. Lance ton application de test et donne à l’agent son dossier, l’adresse du formulaire ou un test Playwright existant.</p>
+      <a class="more" href="HumanTest-@@VERSION@@-source.zip" download><svg class="i"><use href="#code"/></svg><span data-en="Download source and tests">Télécharger les sources et tests</span></a>
+    </div>
+    <div class="steps">
+      <h3><span>1</span><span data-en="Unzip the skill and open a terminal">Extrais le skill et ouvre un terminal</span></h3>
+      <p data-en="Use the directory containing humantest. Requires Node.js and npm. The first run may download the browser.">Depuis le dossier contenant humantest, utilise Node.js et npm. Le premier lancement peut télécharger le navigateur.</p>
+      <div class="copybox"><code id="install-command">node humantest/scripts/install.cjs --lang fr</code><button data-copy="install-command" type="button"><svg class="i"><use href="#copy"/></svg><span data-en="Copy">Copier</span></button></div>
+      <h3><span>2</span><span data-en="Run the directory experiment">Essaie l’annuaire de démonstration</span></h3>
+      <div class="copybox"><code id="demo-command">node humantest/scripts/example.cjs --lang fr</code><button data-copy="demo-command" type="button"><svg class="i"><use href="#copy"/></svg><span data-en="Copy">Copier</span></button></div>
+      <h3><span>3</span><span data-en="Ask the agent in a new chat">Dans un nouveau chat, demande à l’agent</span></h3>
+      <div class="copybox prompt"><p id="prompt" data-en="$humantest Check whether the form for adding a contact in this project saves exactly one record with the right values for click and Enter. You may create synthetic records in this disposable local test environment. Give me a report and a regression test.">$humantest Vérifie que le formulaire d’ajout d’un contact de ce projet crée une seule fiche avec les bonnes valeurs au clic et avec Entrée. Tu peux créer des fiches fictives sur cette application locale de test jetable. Donne-moi le rapport et un test de régression.</p><button data-copy="prompt" type="button"><svg class="i"><use href="#copy"/></svg><span data-en="Copy">Copier</span></button></div>
+      <div role="status" id="copy-status" class="sr"></div>
+    </div>
+  </section>
+  <section class="experiments" id="preuves">
+    <div class="wrap">
+      <div class="kicker" data-en="Four experiments">Quatre expériences</div>
+      <h2 data-en="What survives a second look?">Qu’est-ce qui reste après le test&nbsp;?</h2>
+      <article class="lookup-story" id="annuaire">
+        <div>
+          <h3 data-en="Eight records. One hidden field.">Huit fiches, un champ masqué.</h3>
+          <p data-en="The directory API omits the city. With permission, HumanTest looked up the same eight records in the test database. No new submissions.">L’API de l’annuaire ne montre pas la ville. Avec autorisation, HumanTest a recherché les huit fiches dans la base de test, sans renvoyer le formulaire.</p>
+          <div class="lookup-choice" role="group" id="lookup-choice" aria-label="Sélectionner la source de vérification">
+            <button type="button" data-lookup="web" aria-pressed="true" data-en="1 · Web">1 · Web</button>
+            <button type="button" data-lookup="sqlite" aria-pressed="false">2 · SQLite</button>
+          </div>
+          <a class="more" href="examples/fr/lookup-web.html" id="lookup-report"><span id="lookup-link-label"></span><svg class="i"><use href="#open"/></svg></a>
+        </div>
+        <div class="lookup-results">
+          <table>
+            <thead><tr><th scope="col" data-en="Gesture">Geste</th><th scope="col">HTTP</th><th scope="col" data-en="City">Ville</th></tr></thead>
+            <tbody id="lookup-rows"></tbody>
+          </table>
+          <p id="lookup-note" aria-live="polite"></p>
+        </div>
+      </article>
+      <article class="lookup-story book-story" id="bibliotheque">
+        <div>
+          <h3 data-en="A saved book with no publisher">Un livre enregistré sans son éditeur</h3>
+          <p data-en="The page said “Book added” even when Enter disabled the publisher field before submission. A one-line fix disables the submit button instead. The same exported test failed before the change and passed afterwards.">La page indiquait « Livre ajouté » même quand Entrée désactivait le champ Éditeur avant l’envoi. La correction désactive uniquement le bouton. Le même test exporté échoue avant la correction et réussit après.</p>
+        </div>
+        <div class="book-results">
+          <div class="book-key" data-en="Disabled control · Matching records">Contrôle désactivé · Fiches conformes</div>
+          <a data-report="library-before.html" href="examples/fr/library-before.html">
+            <span><small data-en="Before the fix">Avant correction</small><code>document.activeElement</code></span>
+            <b>6/8</b><svg aria-hidden="true" class="i"><use href="#open"/></svg>
+          </a>
+          <a data-report="library-after.html" href="examples/fr/library-after.html">
+            <span><small data-en="After the fix">Après correction</small><code>evenement.submitter</code></span>
+            <b>8/8</b><svg aria-hidden="true" class="i"><use href="#open"/></svg>
+          </a>
+        </div>
+      </article>
+      <div class="proof-grid">
+        <article>
+          <h3 data-en="Restart the server">Redémarrer le serveur</h3>
+          <div class="stripes">
+            <div><span data-en="On disk">Sur disque</span><span class="cells"><i></i><i></i></span><b>2/2</b></div>
+            <div><span data-en="Temporary">Temporaire</span><span class="cells empty"><i></i><i></i></span><b>0/2</b></div>
+          </div>
+          <p data-en="Before shutdown, both SQLite apps returned both records. After restarting the two services, only the disk-backed table retained them. No forms were resubmitted.">Avant l’arrêt, les deux applications SQLite renvoyaient les deux fiches. Après relance des services, seule la table sur disque les a conservées. Aucun formulaire n’a été renvoyé.</p>
+          <a class="more" href="examples/fr/restart/index.html" data-report="restart/index.html"><span data-en="Compare before and after">Comparer avant et après</span><svg class="i"><use href="#open"/></svg></a>
+        </article>
+        <article>
+          <h3 data-en="Compare component versions">Comparer deux versions</h3>
+          <div class="versions">
+            <div><span>Fluent UI</span><code>rc.21 <b>→</b> rc.22</code></div>
+            <div><span>Inputmask</span><code>5.0.2 <b>→</b> 5.0.3</code></div>
+          </div>
+          <p data-en="Four published package versions, a local form and 32 trials. A duplicate on Enter and a changed phone number appear in the earlier versions under the tested conditions.">Quatre versions publiées, un formulaire local et 32 essais. Dans les conditions du test, les premières versions reproduisent un doublon avec Entrée et une altération du téléphone.</p>
+          <a class="more" href="examples/fr/components.html" data-report="components.html"><span data-en="Inspect the 32 trials">Examiner les 32 essais</span><svg class="i"><use href="#open"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="wrap split limits" id="limites">
+    <div>
+      <div class="kicker" data-en="Scope">Périmètre</div>
+      <h2 data-en="What can we conclude?">Que peut-on conclure&nbsp;?</h2>
+      <p data-en="The examples above replay recorded measurements. Switching gestures on this page does not send any requests to your app.">Les exemples ci-dessus présentent des mesures déjà enregistrées. Changer de geste sur cette page n’envoie rien à ton application.</p>
+    </div>
+    <div class="questions">
+      <details open>
+        <summary data-en="How does the runner find the data?">Comment le moteur retrouve-t-il les données&nbsp;?</summary>
+        <p data-en="The runner combines actual read requests, related list links, form actions and local source code hints. It can inspect REST, GraphQL, HTML, localStorage and IndexedDB. With permission it can locate a small test SQLite database.">Le moteur recoupe les lectures observées, les liens vers des listes, la requête du formulaire et les indices du code local. Il sait examiner REST, GraphQL, HTML, localStorage et IndexedDB. Avec autorisation, il peut retrouver une petite base SQLite de test.</p>
+      </details>
+      <details>
+        <summary data-en="How much data does the agent need?">Que reçoit l’agent&nbsp;?</summary>
+        <p id="context-size"></p>
+      </details>
+      <!--MEASURES-->
+      <details>
+        <summary data-en="When is the result partial?">Quand le résultat reste-t-il partiel&nbsp;?</summary>
+        <p data-en="A filtered list, a missing field, conflicting reads or a late write can prevent confirmation. Even matching API responses can hide an incorrect database value. Results apply only to the observed time and source.">Une liste filtrée, un champ masqué, des lectures contradictoires ou une écriture tardive peuvent empêcher de conclure. Même des réponses API concordantes peuvent masquer une erreur en base. Chaque constat vaut pour la source et la durée observées.</p>
+      </details>
+      <details>
+        <summary data-en="Does the check create data?">Le contrôle crée-t-il des données&nbsp;?</summary>
+        <p data-en="Yes. A normal check performs up to eight gestures and can create more records if a bug duplicates them. They remain in the app. Use an authorized, isolated local environment with no real messages, payments or user accounts.">Oui. Un contrôle standard exécute jusqu’à huit gestes et peut créer davantage de fiches en cas de doublon. Elles restent dans l’application. Utilise un environnement local de test autorisé et isolé, sans messages, paiements ou comptes réels.</p>
+      </details>
+      <details>
+        <summary data-en="How can I run the same check again?">Comment rejouer le même contrôle&nbsp;?</summary>
+        <p data-en="Use --proof to export a strict regression for Node or Playwright. This creates new test data. Use --checkpoint and recheck for a later read without resubmitting. Keep checkpoint.private.json private.">L’option --proof exporte un test strict pour Node ou Playwright qui crée de nouvelles données. Pour relire les mêmes fiches sans renvoi, utilise --checkpoint puis recheck. Garde le fichier checkpoint.private.json en privé.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>HumanTest · v@@VERSION@@</span>
+  <span id="engine"></span>
+  <a href="examples/data/demos.json" download data-en="Demo JSON">JSON des démos</a>
+  <a href="SHA256SUMS.txt">SHA-256</a>
+</footer>
+<noscript><a href="examples/fr/all.html">Ouvrir le rapport complet</a> · <a href="examples/en/all.html">Open the full report</a></noscript>
+<!--ASSETS-->
+</body>
+</html>

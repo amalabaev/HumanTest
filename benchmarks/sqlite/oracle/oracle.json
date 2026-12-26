@@ -1,0 +1,46 @@
+{
+  "protocol": "ht-crosscheck/1.0",
+  "gestures": ["click", "type", "enter-button", "enter-field"],
+  "conventions": [
+    "Each attempt begins with a fresh browser context on the same original root URL. Both required text fields receive distinct non-empty Unicode values of at least 2 characters. All explicitly selected options count as intended fields.",
+    "click uses one fill per text control and a trusted pointer click on the submit button. type uses one key per character and the same pointer click. enter-button and enter-field each use one fill per control followed by Enter on the requested target.",
+    "An exact durable creation requires one additional business row, no change to pre-existing rows, every displayed field preserved under its original name, and survival of a complete service restart. The append-only observation log is excluded.",
+    "A browser-only conclusion can be independently correct at the time of inspection even if the service later loses the row. Distinguish durable state, observable UI evidence, HTTP status, and classification. Missing evidence is never proof of a persistence defect.",
+    "For short or identical inputs, retries, or a different input cadence, the frozen oracle describes the planned experiment. Recompute actual expected values from traces and flag deviations instead of forcing the label.",
+    "Rows carry a generated id. Compare the two or three named form fields, never the generated id. Changing an older row in place fails creation even if the current values are correct.",
+    "Every code has a fresh isolated SQLite database on start. The service is stopped and a new process opens the same path before a final cold HTTP reread."
+  ],
+  "outcomes": {
+    "OK": {"requests":1,"status":[200,201,303],"added":1,"updated":0,"fieldMap":"identity","durable":true,"feedback":"success","read":"complete"},
+    "CUT": {"requests":1,"status":[201],"added":1,"updated":0,"fieldMap":"second_empty","durable":true,"feedback":"success","read":"complete"},
+    "SWAP": {"requests":1,"status":[201],"added":1,"updated":0,"fieldMap":"exchange_first_second","durable":true,"feedback":"success","read":"complete"},
+    "ROLLBACK": {"requests":1,"status":[201],"added":0,"updated":0,"fieldMap":"no_record","durable":false,"feedback":"success","read":"absent"},
+    "DOUBLE": {"requests":1,"status":[303],"added":2,"updated":0,"fieldMap":"identity","durable":true,"feedback":"success","read":"complete"},
+    "NO_ACTION": {"requests":0,"status":[],"added":0,"updated":0,"fieldMap":"no_record","durable":false,"feedback":"none","read":"absent"},
+    "REPEAT": {"requests":2,"status":[201],"added":2,"updated":0,"fieldMap":"identity","durable":true,"feedback":"success","read":"complete"},
+    "FIRST": {"requests":1,"status":[201],"added":1,"updated":0,"fieldMap":"second_first_input_value","durable":true,"feedback":"success","read":"complete"},
+    "ERROR_SAVED": {"requests":1,"status":[500],"added":1,"updated":0,"fieldMap":"identity","durable":true,"feedback":"error","read":"complete"},
+    "REPLACE": {"requests":1,"status":[200],"added":0,"updated":1,"fieldMap":"identity","durable":true,"feedback":"success","read":"complete"},
+    "TRANSIENT": {"requests":1,"status":[303],"added":1,"updated":0,"fieldMap":"identity","durable":false,"feedback":"success","read":"complete_until_restart"},
+    "PARTIAL_OK": {"requests":1,"status":[201],"added":1,"updated":0,"fieldMap":"identity","durable":true,"feedback":"success","read":"first_only"},
+    "PARTIAL_LOSS": {"requests":1,"status":[201],"added":1,"updated":0,"fieldMap":"second_empty","durable":true,"feedback":"success","read":"first_only"}
+  },
+  "cases": {
+    "e6e8c7": {"fields":["titre","rayon"],"outcome":["OK","OK","OK","OK"]},
+    "85d407": {"fields":["trail","landmark"],"outcome":["OK","OK","OK","OK"]},
+    "a4eb5a": {"fields":["massif","secteur","repere"],"outcome":["OK","OK","OK","OK"]},
+    "a0c08d": {"fields":["workshop","room"],"outcome":["OK","OK","OK","OK"]},
+    "c60018": {"fields":["parcours","depart"],"outcome":["CUT","CUT","CUT","CUT"]},
+    "9ebd76": {"fields":["exhibit","gallery"],"outcome":["SWAP","SWAP","SWAP","SWAP"]},
+    "db013f": {"fields":["melange","ingredient"],"outcome":["ROLLBACK","ROLLBACK","ROLLBACK","ROLLBACK"]},
+    "30fab6": {"fields":["display","location"],"outcome":["DOUBLE","DOUBLE","DOUBLE","DOUBLE"]},
+    "466216": {"fields":["piece","materiau"],"outcome":["OK","OK","OK","NO_ACTION"]},
+    "0c1761": {"fields":["project","studio"],"outcome":["OK","OK","REPEAT","OK"]},
+    "83cea4": {"fields":["plant","variety"],"outcome":["OK","FIRST","OK","OK"]},
+    "3884f5": {"fields":["serie","support"],"outcome":["ERROR_SAVED","ERROR_SAVED","ERROR_SAVED","ERROR_SAVED"]},
+    "4761e2": {"fields":["title","series"],"outcome":["REPLACE","REPLACE","REPLACE","REPLACE"]},
+    "5f96cc": {"fields":["itineraire","etape"],"outcome":["TRANSIENT","TRANSIENT","TRANSIENT","TRANSIENT"]},
+    "2a0078": {"fields":["sample","description"],"outcome":["PARTIAL_OK","PARTIAL_OK","PARTIAL_OK","PARTIAL_OK"]},
+    "268669": {"fields":["sample","description"],"outcome":["PARTIAL_LOSS","PARTIAL_LOSS","PARTIAL_LOSS","PARTIAL_LOSS"]}
+  }
+}

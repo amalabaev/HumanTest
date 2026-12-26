@@ -1,0 +1,17 @@
+node_modules/
+*.log
+.humantest/
+test-results/
+playwright-report/
+coverage/
+.env
+.env.*
+.DS_Store
+artifacts/
+.cache/
+*.tsbuildinfo
+node-compile-cache/
+__pycache__/
+.venv/
+.ht-convention-runtime/
+*.pyc

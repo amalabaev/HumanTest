@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{% if french %}fr{% else %}en{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>{% if french %}Les ateliers du quartier{% else %}Open studios{% endif %}</title>
+  <style>
+    :root { font: 16px/1.5 system-ui, sans-serif; color: #18332d; background: #f5f8f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #183d36; color: white; padding: 1.2rem 5vw; font-size: 1.1rem; font-weight: 650; }
+    main { margin: 2.5rem auto; width: min(90%, 820px); }
+    h1, h2 { line-height: 1.2; letter-spacing: -.03em; }
+    h1 { font-size: 1.9rem; }
+    h2 { font-size: 1.35rem; margin: 0 0 .9rem; }
+    form, article, table { background: white; border: 1px solid #d6e1da; }
+    form, article { padding: 1.25rem; border-radius: .65rem; }
+    form { max-width: 470px; margin: 1rem 0 2.5rem; }
+    form p, form div { margin: 0 0 1rem; }
+    label { font-weight: 600; display: block; margin-bottom: .32rem; }
+    input, button { font: inherit; padding: .62rem .78rem; border-radius: .4rem; }
+    input { border: 1px solid #79928a; width: 100%; }
+    button { border: 0; background: #12614e; color: white; font-weight: 600; cursor: pointer; }
+    a { color: #035846; font-weight: 600; text-underline-offset: .2rem; }
+    ul.directory { list-style: none; display: grid; gap: 1rem; padding: 0; }
+    dl { display: flex; gap: .75rem; margin: 0; }
+    dt { color: #49645b; }
+    dd { margin: 0; }
+    table { width: 100%; text-align: left; border-collapse: collapse; margin-top: 1rem; }
+    th, td { padding: .85rem 1rem; border-bottom: 1px solid #d6e1da; }
+    th { background: #e3ece7; }
+    td, h2, dd { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header>{% if french %}Les ateliers du quartier{% else %}Open studios{% endif %}</header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

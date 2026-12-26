@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+.humantest/
+artifacts/
+skills/humantest/scripts/
+package-lock.json
+*.html
+*.ndjson

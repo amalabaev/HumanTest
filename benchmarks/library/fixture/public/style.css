@@ -1,0 +1,169 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #17372e;
+  background: #f9f8f4;
+  --sapin: #185445;
+  --secondaire: #52685f;
+  --bordure: #d1dbd4;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  background: var(--sapin);
+  color: #fff;
+}
+header a {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: min(62rem, 90%);
+  margin: auto;
+  padding: 1.4rem 0;
+  text-decoration: none;
+  font-weight: 700;
+  color: inherit;
+}
+header a::before {
+  content: '';
+  width: 1.3rem;
+  height: 1.6rem;
+  border-left: 0.35rem solid #edbb80;
+  border-right: 0.35rem solid #efdfbf;
+  background: linear-gradient(78deg, transparent 31%, #edd1ae 32% 68%, transparent 69%);
+}
+main {
+  width: min(62rem, 90%);
+  margin: clamp(2rem, 6vw, 4rem) auto;
+}
+.creation {
+  max-width: 34rem;
+}
+h1 {
+  margin: 0;
+  font:
+    600 clamp(2rem, 5vw, 2.6rem) / 1.2 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+p {
+  color: var(--secondaire);
+  line-height: 1.6;
+}
+.entete,
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.entete {
+  justify-content: space-between;
+  margin-bottom: 1.8rem;
+}
+.entete p {
+  margin: 0.35rem 0 0;
+}
+a {
+  color: var(--sapin);
+  text-underline-offset: 0.2em;
+}
+.bouton {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  text-decoration: none;
+  background: var(--sapin);
+  border: 0;
+  padding: 0.85rem 1.2rem;
+  border-radius: 0.45rem;
+}
+.bouton:hover {
+  background: #0d4133;
+}
+.bouton:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+:focus-visible {
+  outline: 3px solid #b15e18;
+  outline-offset: 3px;
+}
+form,
+.liste,
+.vide {
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 0.7rem;
+}
+.liste {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+thead {
+  background: #edf2ed;
+}
+tbody tr {
+  border-top: 1px solid var(--bordure);
+}
+tbody th {
+  width: 42%;
+  font-weight: 600;
+}
+.vide {
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+}
+.vide strong {
+  display: block;
+  font:
+    600 1.5rem Georgia,
+    serif;
+}
+.vide p {
+  margin: 0.7rem 0 0;
+}
+.succes {
+  padding: 0.8rem 1rem;
+  border-left: 0.25rem solid var(--sapin);
+  background: #edf2ed;
+  color: var(--sapin);
+}
+form {
+  margin-top: 1.5rem;
+  padding: clamp(1.1rem, 4vw, 2rem);
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+input {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.3rem;
+  padding: 0.75rem;
+  color: inherit;
+  border: 1px solid #8d9f96;
+  border-radius: 0.3rem;
+  font: inherit;
+}
+.actions {
+  margin-top: 1.8rem;
+  gap: 1.5rem;
+}

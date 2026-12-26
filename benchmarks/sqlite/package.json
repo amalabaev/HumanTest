@@ -1,0 +1,23 @@
+{
+  "name": "humantest-sqlite-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Contre-épreuve locale de lecture à l’écran et de conservation dans SQLite.",
+  "type": "commonjs",
+  "main": "index.cjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "smoke": "node run.cjs smoke",
+    "full": "node run.cjs full",
+    "compare": "node oracle/compare.cjs",
+    "test": "node --test oracle/compare.test.cjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "vue": "3.5.13"
+  }
+}

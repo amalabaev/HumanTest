@@ -1,0 +1,95 @@
+# Reproduire la validation
+
+Les [résultats mesurés](mesures.md) et les [compteurs JSON](mesures.json) correspondent au moteur identifié par son empreinte SHA-256. Un changement du moteur nécessite une nouvelle campagne pour le comparer à ces mesures.
+
+Les bancs utilisent des données synthétiques et des serveurs sur la boucle locale. Un test réussi peut correspondre à une anomalie volontaire que le moteur a bien identifiée ou à une conclusion partielle attendue. Les volumes ne s’additionnent pas. Des scénarios sont communs à plusieurs bancs.
+
+## Préparation du dépôt
+
+Utiliser Node.js 22.13 ou plus récent avec npm. L’installation des outils et du navigateur peut nécessiter le réseau. Les essais courants n’ont pas besoin de clés d’API, d’une connexion utilisateur ni d’une base externe.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+node skills/humantest/scripts/humantest.cjs setup
+node skills/humantest/scripts/humantest.cjs doctor --json
+npm run check
+npm run verify:build
+npm run smoke
+npm run format:check
+```
+
+`check` vérifie TypeScript, construit le moteur et lance les tests. Les fichiers de test utilisent jusqu’à trois processus en parallèle par défaut. Régler `HUMANTEST_TEST_CONCURRENCY=1` ou `2` si les ressources du poste sont limitées. `node tools/test.cjs acceptance/failed-commit` cible une famille sans reconstruire le moteur.
+
+`npm run verify:build` reconstruit le moteur en mémoire et contrôle la copie distribuée, le service de démonstration et les notices sans modifier les fichiers. Lancer cette vérification avant de créer les archives.
+
+`npm run smoke` utilise le moteur compilé. Un annuaire est créé dans un dossier temporaire avec un test Playwright, un descriptif OpenAPI et une base SQLite de test. Le moteur reçoit seulement le chemin de l’application. Le témoin compare indépendamment les huit envois, les lectures en base et l’absence d’envoi supplémentaire. Le mode `node tools/smoke.cjs --measure ../mesure-annuaire` conserve les rapports sans les repères privés, avec les délais normaux. Le script `node skills/humantest/scripts/example.cjs --lang fr` produit aussi une page de synthèse avec les deux rapports HTML.
+
+## Bancs reproductibles
+
+| Banc | Question | Itinéraire |
+| --- | --- | --- |
+| [Lectures et formulaires](../benchmarks/semantic/README.md) | Le moteur distingue-t-il une preuve, un indice et une projection incomplète sur 110 cas ? | `node benchmarks/semantic/run.cjs` puis `node benchmarks/semantic/run.cjs --settling` |
+| [Composants](../benchmarks/components/README.md) | Deux paires de versions publiées reproduisent-elles les écarts par geste ? | `node benchmarks/components/run.cjs ../comparaison-composants` |
+| [SQLite indépendant](../benchmarks/sqlite/README.md) | Les champs, envois, verdicts et avertissements concordent-ils avec les requêtes, les lignes actives et le disque après relance ? | Depuis `benchmarks/sqlite`, lancer `npm ci --ignore-scripts`, `npm test`, `npm run full` et `npm run full -- --sqlite` |
+| [Conventions](../benchmarks/conventions/README.md) | Les formats, relations, filtres et pages déclenchent-ils des certitudes injustifiées ? | `node benchmarks/conventions/conventions.cjs skills/humantest --suite retest --setup-offline --out ../conventions` |
+| [Django](../benchmarks/django/README.md) | Le contrôle retrouve-t-il les fiches créées avec de vrais formulaires, middleware CSRF et ORM ? | Banc optionnel en Python avec une version verrouillée de Django, dans un environnement virtuel séparé |
+| [Bibliothèque](../benchmarks/library/README.md) | Le test exporté distingue-t-il le formulaire défectueux de la version corrigée quand un simple message de confirmation reste visible dans les deux cas ? | `node benchmarks/library/run.cjs --out ../mesures-bibliotheque` |
+| [Salon et annuaire web](../benchmarks/projection/README.md) | Que vaut une confirmation quand une vue web séparée masque une erreur en base, même après redémarrage ? | `node benchmarks/projection/run.cjs record ../essai-salon` puis `node benchmarks/projection/run.cjs reopen ../essai-salon` |
+| [Flask et FastAPI](../benchmarks/python/README.md) | Après un POST qui renvoie une réponse 204 vide, la bonne collection est-elle découverte automatiquement ? La relecture en base confirme-t-elle les champs cachés sans soumettre le formulaire à nouveau ? | Banc optionnel avec les deux langues et un contrôle où la route n’est pas montée |
+
+Les bancs à démarrage rapide ne remplacent pas les essais complets de temporisation. Lancer les campagnes longues en série sur une machine peu puissante. Les dossiers de traces du banc SQLite contiennent des bases et des valeurs de test. Ils restent hors des distributions.
+
+## Interpréter les nombres
+
+Le banc SQLite compare 16 petites applications React, Vue, JavaScript et HTML. Chacune est testée huit fois. Une création durable dans le vocabulaire de ce banc est une ligne supplémentaire unique, exacte et encore lisible après un arrêt et une relance du service. Une confirmation HTTP décrit seulement la réponse visible pendant la fenêtre du test. Une erreur HTTP après écriture peut laisser une ligne exacte en base, avec un parcours global qui reste défaillant. Une réponse à chaque requête peut également masquer une table temporaire.
+
+Le banc de conventions inclut une API qui dissimule systématiquement l’erreur en base. C’est un cas où la relecture produit une confiance excessive si on l’interprète comme une garantie sur le disque. Le résumé du banc conserve cet écart séparément. Les résultats ne sont pas des taux de détection généralisables à des projets réels.
+
+## Rapprocher les observations
+
+Le script `tools/validation.py` remonte les compteurs de plusieurs bancs, sans recopier les valeurs des formulaires ni les chemins locaux. Il compare chaque empreinte de moteur avec la copie compilée du dépôt. Les options peuvent être utilisées séparément. Chaque dossier correspond à une campagne d’essais terminée.
+
+```sh
+node benchmarks/semantic/run.cjs --json > ../lectures.json
+node benchmarks/semantic/run.cjs --settling --json > ../delais.json
+node benchmarks/conventions/conventions.cjs skills/humantest --suite all --setup-offline --out ../conventions-toutes
+python tools/validation.py --semantic ../lectures.json --semantic ../delais.json --conventions ../conventions-toutes --out ../synthese.json
+```
+
+La campagne de conventions complète exerce 766 variantes. Les comparaisons SQLite permettent de rapprocher les deux modes sur un même jeu d’applications. Depuis la racine du dépôt préparé, exécuter par exemple les commandes suivantes.
+
+```sh
+npm --prefix benchmarks/sqlite run full -- --out ../../../sqlite-web
+npm --prefix benchmarks/sqlite run full -- --sqlite --out ../../../sqlite-direct
+python tools/validation.py --sqlite-web ../sqlite-web/comparison.json --sqlite-direct ../sqlite-direct/comparison.json
+```
+
+Après les campagnes Python, `--django` et `--django-hidden` acceptent les fichiers `comparison.json` des deux matrices Django. L’option répétable `--python` prend les fichiers de résultats Flask et FastAPI complets sans recouvrement. Pour associer les démonstrations, utiliser `--gallery` avec le dossier produit par `tools/measure.cjs`. L’option `--out` exige un nouveau fichier.
+
+Une passe complémentaire sur le profil de cartes HTML s’exécute avec `--profile cards --mode url` dans le banc Django. Le collecteur accepte son rapport via `--django-repeat`. Les lectures sans conclusion de la première campagne restent dans `django.unresolved`. La seconde passe est conservée séparément dans `djangoRepeat`, sans modifier les résultats initiaux.
+
+Le contrôle des routes Python facultatives s’exécute avec `--smoke --effect custom --effect unmounted` dans le banc Flask et FastAPI. Ajouter le résultat au collecteur avec `--python-controls`. Ces quatre clics sont comptés séparément des vingt scénarios complets.
+
+Pour associer la comparaison des deux vues de l’annuaire, utiliser `--projection` avec le fichier `reread-…-result.json` du salon. Le délai indique le nombre de secondes entre la fin du contrôle initial et le début des relectures. Le script conserve uniquement les compteurs et les indicateurs de contrôle.
+
+## Vérifier les archives
+
+À partir d’une source préparée, générer les archives avec Python 3.11 ou plus récent. Aucune dépendance Python n’est nécessaire pour cette étape. L’installateur et le moteur du skill ne demandent pas Python.
+
+```sh
+python tools/release.py --out ../livraison
+```
+
+Pour joindre les rapports mesurés et le guide interactif bilingue, exécuter la procédure complète dans des dossiers neufs. Elle refuse les mesures issues d’un moteur différent. La dernière étape des mesures rejoue une régression exportée en dehors du dépôt. Prévoir les caches npm et Chromium ou préparer `HUMANTEST_HOME` comme indiqué pour la [bibliothèque](../benchmarks/library/README.md).
+
+```sh
+node tools/measure.cjs ../mesures
+python tools/release.py --out ../livraison-complete --lab ../mesures
+node tools/verify-guide.cjs ../livraison-complete/HumanTest-0.2.0
+```
+
+Le ZIP léger contient uniquement `humantest/`. Les sources sont sous `HumanTest/`. Le kit complet conserve le guide, les deux archives, les rapports bilingues, les mesures publiques et les empreintes. Le programme de publication locale vérifie les chemins, le contenu et l’empreinte de chaque entrée. Il ne déploie rien.
+
+Pour tester la copie installée sans toucher au profil courant, utiliser des chemins temporaires avec `--skills-dir` et `HUMANTEST_HOME`. L’installateur refuse d’écraser une copie différente. Une fois l’archive extraite, appeler le moteur depuis un autre dossier, lancer `doctor` puis `demo restart`. Le second processus doit retrouver les deux fiches sur disque et aucune dans la table temporaire, sans effectuer de nouvelle soumission.
+
