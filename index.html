@@ -1,0 +1,2088 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>HumanTest · What did your form actually save?</title>
+<meta name="description" content="Compare click and Enter across 12 web forms. Inspect duplicates, missing fields and records saved despite HTTP 500. Try the interactive demo without installing anything.">
+<link rel="canonical" href="https://amalabaev.github.io/HumanTest/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amalabaev.github.io/HumanTest/">
+<meta property="og:title" content="HumanTest · What did your form actually save?">
+<meta property="og:description" content="Compare click and Enter across 12 web forms. Inspect duplicates, missing fields and records saved despite HTTP 500. Try the interactive demo without installing anything.">
+<meta property="og:image" content="https://amalabaev.github.io/HumanTest/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="HTTP 500. Saved anyway. One form submission left one row in SQLite.">
+<meta name="twitter:card" content="summary_large_image">
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  --page: #f6f7f2;
+  --ink: #123b36;
+  --slate: #465f59;
+  --line: #d3dfd6;
+  --deep: #103c36;
+  --muted: #57716a;
+  --green: #136954;
+  --lime: #c2f599;
+  --paper: #fff;
+  --font: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --mono: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding: 22px;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.52 var(--font);
+  text-rendering: optimizeLegibility;
+}
+.wrap {
+  width: min(1180px, 89.5%);
+  margin: auto;
+}
+a,
+button,
+select,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+select {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  color: inherit;
+}
+button {
+  background: none;
+}
+button:hover,
+select:hover,
+a:hover {
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid #1378df;
+  outline-offset: 4px;
+}
+.sr {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.symbols {
+  position: absolute;
+}
+svg {
+  display: block;
+}
+.i {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.85;
+  flex: none;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+code {
+  font-family: var(--mono);
+}
+.bar,
+.brand,
+nav,
+.actions,
+.primary,
+.more,
+.secondary,
+.lab-top,
+.lab-bottom,
+.lab-bottom a,
+.kicker,
+footer {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  height: 86px;
+  border-bottom: 1px solid var(--line);
+  gap: 40px;
+}
+.brand {
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -1.15px;
+  gap: 10px;
+  margin-right: auto;
+}
+.brand svg {
+  height: 37px;
+  width: 37px;
+}
+.brand span {
+  font: 12px var(--mono);
+  letter-spacing: -0.2px;
+  color: var(--green);
+  align-self: center;
+  margin-top: 5px;
+}
+nav {
+  gap: 34px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--slate);
+}
+nav a:hover,
+.secondary:hover,
+.more:hover,
+footer a:hover {
+  color: #007652;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#language {
+  border: 1px solid #bfcdc5;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 13px;
+  height: 34px;
+  padding: 0 13px;
+}
+#language:hover {
+  background: #e0ebdf;
+}
+.hero,
+.split {
+  display: grid;
+  grid-template-columns: 0.91fr 1.09fr;
+  gap: clamp(34px, 5vw, 80px);
+}
+.hero {
+  padding: 72px 0 68px;
+  align-items: center;
+}
+.kicker,
+.case-title {
+  font: 600 12px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  gap: 11px;
+  color: var(--green);
+}
+.signal {
+  height: 8px;
+  width: 8px;
+  border-radius: 30px;
+  background: #328665;
+  box-shadow: 0 0 0 4px #ddedda;
+  margin: 0 2px 0 4px;
+}
+h1 {
+  font-size: clamp(61px, 6.75vw, 100px);
+  line-height: 1.008;
+  letter-spacing: -0.065em;
+  font-weight: 730;
+  margin: 23px 0 27px;
+}
+h1 em {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  color: var(--green);
+  letter-spacing: -0.061em;
+}
+.intro {
+  font-size: clamp(17px, 1.43vw, 20px);
+  line-height: 1.54;
+  color: var(--slate);
+  max-width: 465px;
+  letter-spacing: -0.015em;
+}
+.actions {
+  margin: 34px 0 13px;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+.primary,
+.secondary,
+.more,
+.lab-bottom a {
+  font-weight: 625;
+  gap: 9px;
+  line-height: 1.28;
+}
+.primary {
+  background: var(--deep);
+  color: white;
+  border-radius: 12px;
+  padding: 17px 21px;
+  font-size: 16px;
+  box-shadow: 0 3px 1px #07282210;
+  transition: background 0.2s ease;
+}
+.primary small {
+  font: 12px var(--mono);
+  color: var(--lime);
+  margin-left: 6px;
+}
+.primary:hover {
+  background: #19634f;
+}
+.primary .i {
+  color: var(--lime);
+}
+.secondary,
+.more {
+  font-size: 15px;
+  display: inline-flex;
+}
+.more {
+  color: var(--green);
+}
+.more .i,
+.secondary .i {
+  width: 17px;
+  height: 17px;
+}
+.detail {
+  font-size: 13px;
+  color: var(--muted);
+}
+.lab {
+  min-width: 0;
+  position: relative;
+  padding: 25px 27px 21px;
+  background: #103d37;
+  color: #effcf4;
+  border-radius: 24px;
+  box-shadow:
+    0 18px 40px -29px #123a35a8,
+    inset 0 0 0 1px #18433e;
+  --tone: var(--lime);
+  --soft: #315b47;
+}
+.lab[data-state='failure'] {
+  --tone: #ffa68e;
+  --soft: #563f36;
+}
+.lab[data-state='warning'] {
+  --tone: #ffdc8b;
+  --soft: #554d36;
+}
+.lab[data-state='partial'] {
+  --tone: #b3d4ff;
+  --soft: #244961;
+}
+.lab-top,
+.lab-bottom {
+  justify-content: space-between;
+  gap: 11px;
+}
+.case-title {
+  color: #b4d2c7;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  font-size: 11px;
+}
+#case-index {
+  font-weight: 500;
+  color: #d5eee0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.select-box {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 72%;
+  position: relative;
+}
+.select-box .i {
+  pointer-events: none;
+  position: absolute;
+  right: 11px;
+  width: 16px;
+  height: 16px;
+  color: #c6e6d9;
+}
+select {
+  border: 1px solid #548076;
+  border-radius: 9px;
+  appearance: none;
+  background: #174a43;
+  max-width: 100%;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 9px 33px 9px 13px;
+  line-height: 1.2;
+  outline-offset: 3px;
+}
+select option {
+  background: #fff;
+  color: var(--ink);
+}
+.gesture {
+  display: grid;
+  grid-template-columns: 0.7fr 0.87fr 1.27fr 1.27fr;
+  background: #092f2a;
+  border-radius: 12px;
+  padding: 4px;
+  margin-top: 19px;
+  gap: 3px;
+}
+.gesture button {
+  border-radius: 9px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 3px;
+  font-size: 13px;
+  line-height: 1.19;
+  white-space: nowrap;
+  color: #d2e9de;
+  font-weight: 550;
+}
+.gesture button:hover {
+  background: #285951;
+}
+.gesture button[aria-pressed='true'] {
+  background: var(--lime);
+  color: #103a2f;
+  font-weight: 680;
+}
+.gesture button .i {
+  width: 17px;
+  height: 17px;
+}
+.trace {
+  min-width: 0;
+}
+#diagram {
+  margin-top: 9px;
+  background: radial-gradient(circle, #b7f6cc18 1px, transparent 1.2px) center/15px 15px;
+  mask-image: linear-gradient(to right, transparent 1%, #000 10%, #000 90%, transparent);
+}
+#diagram svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+#diagram .rail {
+  stroke: #639489;
+  stroke-width: 1.6;
+  fill: none;
+}
+#diagram .motion {
+  stroke: var(--tone);
+  stroke-width: 2;
+  stroke-dasharray: 12 280;
+  fill: none;
+  stroke-linecap: round;
+  animation: flow 2.7s ease 0.15s 2 backwards;
+}
+#diagram .focus {
+  color: var(--tone);
+}
+#diagram .soft {
+  fill: var(--soft);
+}
+@keyframes flow {
+  0% {
+    stroke-dashoffset: 14;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: -183;
+    opacity: 0;
+  }
+}
+.numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  text-align: center;
+  margin: 0 -1px 21px;
+}
+.numbers > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  gap: 2px;
+}
+.numbers b {
+  font: 600 25px/1.15 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.numbers span {
+  color: #c4ddd3;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.numbers > div:last-child b {
+  color: var(--tone);
+}
+.result {
+  border-top: 1px solid #3f6860;
+  padding-top: 16px;
+  min-height: 108px;
+}
+#finding {
+  line-height: 1.2;
+  color: var(--tone);
+  font-weight: 680;
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+#explanation {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.48;
+  color: #e2efeb;
+}
+.lab-bottom {
+  margin-top: 14px;
+}
+.lab-bottom small {
+  color: #b3d1c7;
+  line-height: 1.25;
+  font-size: 12px;
+}
+.lab-bottom a {
+  color: var(--lime);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.lab-bottom a:hover,
+.experiments a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.lab-bottom a .i {
+  width: 16px;
+  height: 16px;
+}
+.evidence-bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 4.5vw, 70px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 24px 0;
+}
+.evidence-bar div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.evidence-bar strong {
+  font-size: 29px;
+  letter-spacing: -1.25px;
+  line-height: 1.1;
+  font-weight: 650;
+}
+.evidence-bar div span {
+  font-size: 14px;
+  color: var(--slate);
+}
+.evidence-bar a {
+  margin-left: auto;
+}
+.split {
+  padding: 93px 0 100px;
+  align-items: start;
+}
+h2 {
+  font-size: clamp(35px, 3.65vw, 54px);
+  font-weight: 670;
+  line-height: 1.07;
+  letter-spacing: -0.05em;
+  margin: 17px 0 20px;
+  max-width: 900px;
+}
+.split > div:first-child p {
+  font-size: 17px;
+  color: var(--slate);
+  max-width: 420px;
+  line-height: 1.65;
+}
+.split > div:first-child .more {
+  margin-top: 24px;
+}
+h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.023em;
+  font-weight: 640;
+}
+.steps h3 {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 18px;
+  margin-top: 27px;
+}
+.steps h3:first-child {
+  margin: 0;
+}
+.steps h3 span:first-child {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  background: #ddefdf;
+  border-radius: 50%;
+  place-items: center;
+  flex: none;
+  font: 600 13px var(--mono);
+  color: var(--green);
+}
+.steps > p {
+  font-size: 14px;
+  color: var(--slate);
+  margin: 6px 0 14px 38px;
+  line-height: 1.54;
+}
+.copybox {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 12px 14px 17px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 12px 0 0 38px;
+  justify-content: space-between;
+}
+.copybox code {
+  white-space: pre-wrap;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.copybox button {
+  font-size: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: #eff4ef;
+  border-radius: 7px;
+  white-space: nowrap;
+  padding: 9px 10px;
+  font-weight: 600;
+  color: var(--green);
+}
+.copybox button:hover {
+  background: #d6e9d4;
+}
+.copybox .i {
+  width: 15px;
+  height: 15px;
+}
+.prompt {
+  align-items: flex-start;
+}
+.prompt p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.repo {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  font-weight: 650;
+  gap: 5px;
+}
+.repo .i {
+  width: 15px;
+  height: 15px;
+}
+.repo:hover {
+  text-decoration: underline;
+}
+#install-methods {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  background: #e0eae1;
+  border-radius: 12px;
+}
+#install-methods button {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 9px;
+}
+#install-methods button[aria-pressed='true'] {
+  background: var(--deep);
+  color: white;
+}
+.steps .expected {
+  margin-top: 16px;
+}
+.experiments {
+  background: #123d37;
+  color: #f5faf5;
+  padding: 75px 0;
+}
+.experiments .kicker,
+.experiments .more,
+.experiments .more:hover {
+  color: var(--lime);
+}
+.experiments h2 {
+  margin-bottom: 41px;
+}
+.lookup-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(38px, 6vw, 95px);
+  align-items: start;
+  border-top: 1px solid #46716a;
+  padding: 32px 0 50px;
+}
+.lookup-story h3 {
+  font-size: clamp(22px, 2.1vw, 28px);
+  letter-spacing: -0.035em;
+}
+.lookup-story p {
+  font-size: 16px;
+  line-height: 1.62;
+  color: #c7dfd6;
+  margin: 16px 0 21px;
+}
+.lookup-choice {
+  display: flex;
+  align-items: center;
+  background: #0b2e2a;
+  padding: 4px;
+  border-radius: 11px;
+  width: fit-content;
+  margin-bottom: 19px;
+}
+.lookup-choice button {
+  border: 0;
+  border-radius: 8px;
+  font: 600 15px/1.2 var(--font);
+  min-height: 42px;
+  background: transparent;
+  color: #d9f6e8;
+  padding: 10px 22px;
+}
+.lookup-choice button[aria-pressed='true'] {
+  background: var(--lime);
+  color: #10382e;
+}
+.lookup-choice button:hover:not([aria-pressed='true']) {
+  background: #23534a;
+}
+.lookup-results {
+  background: #0e332e;
+  border-radius: 14px;
+  padding: 16px 23px 17px;
+}
+.lookup-results table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+  text-align: left;
+}
+.lookup-results th,
+.lookup-results td {
+  padding: 10px 0;
+  border-bottom: 1px solid #2f554d;
+  font-weight: 500;
+}
+.lookup-results thead th {
+  font: 600 11px/1.2 var(--mono);
+  color: #acd2be;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.lookup-results tr > :nth-child(2) {
+  text-align: center;
+  font-family: var(--mono);
+  padding-inline: 5px;
+}
+.lookup-results tr > :last-child {
+  text-align: right;
+}
+.lookup-results td[data-bad] {
+  color: #ffb59e;
+}
+.lookup-results td[data-good] {
+  color: var(--lime);
+}
+.lookup-results td[data-unknown] {
+  color: #b6ceca;
+}
+.lookup-results p {
+  font-size: 14px;
+  margin: 15px 0 0;
+  line-height: 1.45;
+  min-height: 2.9em;
+}
+.book-story p {
+  margin-bottom: 0;
+}
+.book-results {
+  min-width: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.book-key {
+  color: #c7dfd6;
+  margin: 4px 0 12px;
+}
+.book-results a {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 17px);
+  border-top: 1px solid #46716a;
+  padding: 13px 0;
+  text-decoration: none;
+}
+.book-results a:last-child {
+  border-bottom: 1px solid #46716a;
+}
+.book-results a:hover small,
+.book-results a:focus-visible small {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.book-results small {
+  display: block;
+  color: #c7dfd6;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.book-results code {
+  color: #fff;
+  font-size: clamp(12px, 1.2vw, 15px);
+  overflow-wrap: anywhere;
+}
+.book-results b {
+  color: #edffbb;
+  font-size: 23px;
+  letter-spacing: -0.03em;
+}
+.book-results a:first-of-type b {
+  color: #ffb8a4;
+}
+.book-results .i {
+  color: #deefdc;
+}
+.proof-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(38px, 6vw, 95px);
+}
+.proof-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  border-top: 1px solid #46716a;
+  padding-top: 26px;
+}
+.proof-grid h3 {
+  font-size: 24px;
+  letter-spacing: -0.035em;
+}
+.stripes,
+.versions {
+  margin: 23px 0;
+  width: 100%;
+  display: grid;
+  gap: 11px;
+}
+.stripes > div,
+.versions > div {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  line-height: 24px;
+  font-size: 15px;
+}
+.stripes span:first-child {
+  flex: 0 0 111px;
+}
+.cells {
+  display: flex;
+  flex: 1;
+  gap: 5px;
+  height: 11px;
+}
+.cells i {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--lime);
+}
+.cells.empty i {
+  background: repeating-linear-gradient(-45deg, #60817a, #60817a 1px, transparent 1px, transparent 4px);
+  border: 1px solid #60817a;
+}
+.stripes b,
+.versions code {
+  font: 500 15px/24px var(--mono);
+  color: #d6f4e1;
+}
+.versions code {
+  margin-left: auto;
+}
+.versions b {
+  color: var(--lime);
+  padding: 0 7px;
+  font-family: var(--font);
+}
+.proof-grid p {
+  font-size: 16px;
+  line-height: 1.62;
+  color: #c7dfd6;
+  max-width: 493px;
+  margin-bottom: 23px;
+}
+.proof-grid .more {
+  margin-top: auto;
+}
+.limits {
+  padding-bottom: 80px;
+}
+.questions {
+  border-top: 1px solid #bfcdc5;
+}
+details {
+  border-bottom: 1px solid #bfcdc5;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 625;
+  padding: 19px 0;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: '+';
+  font: 400 25px/1 var(--font);
+  color: var(--green);
+}
+details[open] summary:after {
+  content: '−';
+}
+details p {
+  font-size: 15.5px;
+  color: var(--slate);
+  line-height: 1.6;
+  margin: -4px 26px 19px 0;
+}
+footer {
+  gap: 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding: 26px 0 40px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+footer span:first-child {
+  font-weight: 620;
+}
+footer a {
+  color: var(--green);
+}
+#engine {
+  margin-right: auto;
+}
+@media (min-width: 1150px) {
+  .lab {
+    min-height: 476px;
+    display: flex;
+    flex-direction: column;
+  }
+  .lab-bottom {
+    margin-top: auto;
+    padding-top: 15px;
+  }
+}
+@media (max-width: 1120px) {
+  .wrap {
+    width: 92%;
+  }
+  .hero,
+  .split {
+    gap: 32px;
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+  .hero {
+    padding: 59px 0;
+  }
+  .actions {
+    gap: 18px;
+  }
+  .primary {
+    font-size: 15px;
+    padding: 15px 17px;
+  }
+  .lab {
+    padding: 22px;
+  }
+  .gesture button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .gesture button .i {
+    width: 15px;
+    height: 15px;
+  }
+  .select-box {
+    max-width: 65%;
+  }
+  .evidence-bar {
+    gap: 2.8vw;
+  }
+  .evidence-bar div {
+    gap: 8px;
+  }
+  .evidence-bar div span {
+    font-size: 13px;
+  }
+  .more,
+  .secondary {
+    font-size: 14px;
+  }
+}
+@media (max-width: 920px) {
+  .wrap {
+    width: min(90%, 692px);
+  }
+  .bar {
+    height: 74px;
+    gap: 25px;
+  }
+  nav {
+    gap: 22px;
+  }
+  .hero,
+  .split {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero {
+    padding: 49px 0 42px;
+  }
+  .pitch {
+    text-align: center;
+  }
+  .pitch .kicker,
+  .actions {
+    justify-content: center;
+  }
+  h1 {
+    font-size: clamp(66px, 10vw, 86px);
+  }
+  .intro {
+    margin: auto;
+    font-size: 18px;
+    max-width: 545px;
+  }
+  .actions {
+    margin: 26px 0 14px;
+  }
+  .lab {
+    padding: 24px 30px;
+  }
+  #diagram {
+    max-width: 100%;
+  }
+  .gesture button {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .evidence-bar {
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 0;
+    flex-wrap: wrap;
+  }
+  .evidence-bar div {
+    flex-direction: column;
+    align-items: start;
+  }
+  .split {
+    padding: 65px 0;
+  }
+  .split > div:first-child p {
+    max-width: 580px;
+  }
+  .lookup-story {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-bottom: 33px;
+    break-inside: avoid;
+  }
+  .proof-grid {
+    grid-template-columns: 1fr;
+  }
+  .experiments {
+    padding: 58px 0;
+  }
+  .proof-grid p {
+    max-width: 100%;
+  }
+  .limits {
+    gap: 28px;
+  }
+  footer {
+    gap: 13px 24px;
+  }
+}
+@media (max-width: 640px) {
+  .repo .i {
+    display: none;
+  }
+  .wrap {
+    width: calc(100% - 36px);
+  }
+  .bar {
+    gap: 18px;
+    height: 67px;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .brand svg {
+    width: 33px;
+    height: 33px;
+  }
+  .brand span {
+    font-size: 11px;
+  }
+  nav {
+    display: none;
+  }
+  .pitch {
+    text-align: left;
+  }
+  .pitch .kicker,
+  .actions {
+    justify-content: flex-start;
+  }
+  .hero {
+    padding: 34px 0 29px;
+    gap: 28px;
+  }
+  .intro {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .kicker {
+    font-size: 11px;
+  }
+  h1 {
+    font-size: clamp(51px, 13.8vw, 70px);
+    margin: 18px 0 19px;
+  }
+  .actions {
+    margin: 24px 0 12px;
+    gap: 19px;
+  }
+  .primary {
+    font-size: 15px;
+    padding: 14px 17px;
+  }
+  .primary small {
+    display: none;
+  }
+  .detail {
+    font-size: 12px;
+  }
+  .lab {
+    border-radius: 18px;
+    padding: 18px 15px;
+  }
+  .case-title {
+    font-size: 10px;
+    gap: 5px;
+    flex-direction: column;
+    align-items: start;
+  }
+  .select-box {
+    max-width: 75%;
+  }
+  select {
+    font-size: 13px;
+    padding: 10px 27px 10px 10px;
+  }
+  .gesture {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-top: 15px;
+  }
+  .gesture button {
+    font-size: 13px;
+    padding: 10px 0;
+  }
+  #diagram {
+    margin-top: 14px;
+  }
+  .numbers {
+    margin: 4px 0 17px;
+  }
+  .numbers span {
+    font-size: 12px;
+  }
+  .numbers b {
+    font-size: 22px;
+  }
+  #finding {
+    font-size: 19px;
+  }
+  #explanation {
+    font-size: 14px;
+  }
+  .result {
+    min-height: 0;
+  }
+  .lab-bottom {
+    margin-top: 18px;
+  }
+  .lab-bottom small {
+    font-size: 11px;
+  }
+  .lab-bottom a {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .evidence-bar {
+    display: grid;
+    gap: 19px 11px;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    padding: 21px 0;
+  }
+  .evidence-bar div {
+    gap: 6px;
+  }
+  .evidence-bar div span {
+    line-height: 1.28;
+    font-size: 12px;
+  }
+  .evidence-bar a {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .evidence-bar strong {
+    font-size: 25px;
+  }
+  h2 {
+    font-size: 35px;
+    margin: 13px 0 16px;
+  }
+  .split {
+    gap: 28px;
+    padding: 48px 0;
+  }
+  .split > div:first-child p {
+    font-size: 16px;
+  }
+  .split > div:first-child .more {
+    margin-top: 17px;
+  }
+  .steps h3 {
+    font-size: 17px;
+  }
+  .steps > p,
+  .copybox {
+    margin-left: 0;
+  }
+  .copybox {
+    padding: 14px 12px;
+    align-items: start;
+  }
+  .copybox button span {
+    display: none;
+  }
+  .copybox button {
+    padding: 10px;
+  }
+  .copybox code {
+    font-size: 13px;
+  }
+  .proof-grid {
+    gap: 33px;
+  }
+  .experiments {
+    padding: 44px 0;
+  }
+  .proof-grid h3 {
+    font-size: 21px;
+  }
+  .proof-grid p {
+    font-size: 15px;
+  }
+  .lookup-results {
+    padding: 10px 14px 14px;
+  }
+  .lookup-results table {
+    font-size: 13px;
+  }
+  .lookup-results p {
+    font-size: 13px;
+  }
+  .lookup-choice button {
+    padding-inline: 17px;
+    font-size: 14px;
+  }
+  .lookup-story p {
+    font-size: 15px;
+  }
+  .stripes > div,
+  .versions > div {
+    gap: 14px;
+  }
+  .stripes span:first-child {
+    flex-basis: 85px;
+  }
+  summary {
+    font-size: 16px;
+  }
+  .questions p {
+    font-size: 15px;
+  }
+  footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px 16px;
+  }
+  #engine {
+    font-size: 11px;
+    margin: 0;
+    text-align: right;
+  }
+}
+@media (max-width: 359px) {
+  .brand span {
+    display: none;
+  }
+  .wrap {
+    width: calc(100% - 28px);
+  }
+  .actions {
+    gap: 10px;
+  }
+  .secondary {
+    font-size: 13px;
+  }
+  .primary {
+    padding: 13px 12px;
+    font-size: 14px;
+  }
+  .lab {
+    padding: 16px 12px;
+  }
+  .gesture button {
+    font-size: 12px;
+  }
+  .copybox {
+    flex-wrap: wrap;
+  }
+  .primary .i {
+    width: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  #diagram .motion {
+    animation: none;
+  }
+}
+@media print {
+  .wrap {
+    width: 100%;
+  }
+  body {
+    font-size: 11pt;
+  }
+  nav,
+  #language,
+  .actions,
+  .copybox button,
+  .more,
+  .lab-bottom a,
+  footer a {
+    display: none;
+  }
+  .hero,
+  .split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 25px 0;
+  }
+  .lab,
+  .experiments {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .lab,
+  .proof-grid article,
+  .steps,
+  details {
+    break-inside: avoid;
+  }
+  #diagram {
+    max-width: 450px;
+    margin: auto;
+  }
+  .numbers {
+    max-width: 450px;
+    margin: 0 auto 16px;
+  }
+  .experiments {
+    padding: 24px;
+  }
+  h1 {
+    font-size: 44pt;
+  }
+  h2 {
+    font-size: 27pt;
+  }
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="logo" viewBox="0 0 36 36">
+      <rect width="36" height="36" rx="10" fill="currentColor"/>
+      <g stroke-linecap="round" stroke-width="3.2" fill="none">
+        <path d="M10 9v18M26 9v18" stroke="#e9fff7"/>
+        <path d="M10 21h4l7-7h5" stroke="#b5f294"/>
+      </g>
+      <circle cx="10" cy="21" r="2.9" fill="#b5f294"/><circle cx="26" cy="14" r="2.9" fill="#b5f294"/>
+    </symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M3 17v4h18v-4"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7M4 12h15"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5V3H4Q3 3 3 4V16H5"/></symbol>
+    <symbol id="done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="click" viewBox="0 0 24 24"><path d="m6 4 14 9-6 1 3 6-3 1-3-6-5 4Z"/></symbol>
+    <symbol id="type" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M8 15h8"/></symbol>
+    <symbol id="enter-button" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M17 9v4H8m2.5-2.5L8 13l2.5 2.5"/></symbol>
+    <symbol id="enter-field" viewBox="0 0 24 24"><path d="M5 4v16M3 4h4M3 20h4M21 6v8H10m4-4-4 4 4 4"/></symbol>
+    <symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 3l-4 18"/></symbol>
+  </defs>
+</svg>
+<header class="wrap bar">
+  <a class="brand" href="#intro"><svg aria-hidden="true"><use href="#logo"/></svg>HumanTest<span>v0.2.0</span></a>
+  <nav aria-label="Navigation">
+    <a href="#installer" data-en="Install">Installer</a>
+    <a href="#preuves" data-en="Experiments">Essais</a>
+    <a href="#limites" data-en="Limits">Limites</a>
+  </nav>
+  <a class="repo" href="https://github.com/amalabaev/HumanTest">GitHub<svg class="i" aria-hidden="true"><use href="#open"/></svg></a>
+  <button type="button" id="language" lang="en" title="View in English">EN</button>
+</header>
+<main>
+  <div class="wrap hero" id="intro">
+    <section class="pitch" aria-labelledby="pitch-title">
+      <div class="kicker"><span class="signal"></span><span data-en="Agent skill · Web forms">Skill pour agents · Formulaires web</span></div>
+      <h1 id="pitch-title"><span data-en="Saved.">Enregistré.</span><br><em data-en="Really?">Vraiment&nbsp;?</em></h1>
+      <p class="intro" data-en="HumanTest checks what a form actually saved. Compare a click with pressing Enter, then see which records and fields your app returned.">HumanTest vérifie ce qu’un formulaire a enregistré. Compare le clic et la touche Entrée, puis regarde les fiches et les valeurs que ton application renvoie.</p>
+      <div class="actions">
+        <a class="primary" download href="https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-skill.zip"><svg class="i"><use href="#down"/></svg><span data-en="Download skill">Télécharger le skill</span><small id="archive-size"></small></a>
+        <a class="secondary" href="#installer"><span data-en="Install with npx">Installer avec npx</span><svg class="i"><use href="#next"/></svg></a>
+      </div>
+      <p class="detail" data-en="Explore real test results here. No install or API key needed.">Explore ici les résultats de tests réels, sans installation ni clé d’API.</p>
+    </section>
+    <section class="lab" id="demo" aria-label="Comparaison des gestes">
+      <div class="lab-top">
+        <label class="case-title" for="scenario"><span data-en="Scenario">Scénario</span> <span id="case-index"></span></label>
+        <div class="select-box"><select id="scenario" aria-label="Choisir un scénario"></select><svg class="i"><use href="#chevron"/></svg></div>
+      </div>
+      <div class="gesture" id="choose" role="group" aria-label="Geste à comparer">
+        <button type="button" data-gesture="click"><svg class="i"><use href="#click"/></svg><span data-en="Click">Clic</span></button>
+        <button type="button" data-gesture="type"><svg class="i"><use href="#type"/></svg><span data-en="Type">Frappe</span></button>
+        <button type="button" data-gesture="enter-button"><svg class="i"><use href="#enter-button"/></svg><span data-en="Enter · button">Entrée · bouton</span></button>
+        <button type="button" data-gesture="enter-field" aria-pressed="true"><svg class="i"><use href="#enter-field"/></svg><span data-en="Enter · field">Entrée · champ</span></button>
+      </div>
+      <div id="trace" class="trace" aria-live="polite">
+        <div id="diagram" aria-hidden="true"></div>
+        <div class="numbers">
+          <div><b>1</b><span data-en="Gesture">Geste</span></div>
+          <div><b id="writes"></b><span id="write-label"></span></div>
+          <div><b id="records"></b><span id="row-label"></span></div>
+        </div>
+        <div class="result">
+          <div id="finding"></div>
+          <p id="explanation"></p>
+        </div>
+      </div>
+      <div class="lab-bottom">
+        <small id="lab-meta"></small>
+        <a id="report" href="examples/fr/doublon.html"><span data-en="Open report">Voir le rapport</span><svg class="i"><use href="#open"/></svg></a>
+      </div>
+    </section>
+  </div>
+  <div class="wrap evidence-bar">
+    <div><strong id="trial-total"></strong><span data-en="recorded trials">essais enregistrés</span></div>
+    <div><strong>12</strong><span data-en="local examples">cas locaux</span></div>
+    <div><strong>4</strong><span data-en="input gestures">gestes comparés</span></div>
+    <a class="more" href="examples/fr/all.html" data-report="all.html"><span data-en="See all measurements">Voir toutes les mesures</span><svg class="i"><use href="#open"/></svg></a>
+  </div>
+  <section class="wrap install split" id="installer">
+    <div>
+      <div class="kicker" data-en="Getting started">Prise en main</div>
+      <h2 data-en="Run your first test.">Lance ton premier test.</h2>
+      <p data-en="Try a disposable contact form first. For your own test app, give your agent the project folder, form URL or a Playwright test. HumanTest looks for a way to read the records back on its own.">Commence par un annuaire jetable. Pour ton application de test, indique le dossier, l’adresse du formulaire ou un test Playwright. HumanTest cherche lui-même où relire les fiches.</p>
+      <a class="more" href="https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-source.zip" download><svg class="i"><use href="#code"/></svg><span data-en="Download source and tests">Télécharger les sources et tests</span></a>
+    </div>
+    <div class="steps">
+      <div id="install-methods" role="group" aria-label="Mode d’installation">
+    <button type="button" data-method="skills">npx skills</button>
+    <button type="button" data-method="zip" data-en="Skill ZIP">ZIP du skill</button>
+  </div>
+      <h3><span>1</span><span id="step-one"></span></h3>
+      <p id="install-hint"></p>
+      <div class="copybox"><code id="install-command"></code><button data-copy="install-command" type="button"><svg class="i"><use href="#copy"/></svg><span data-en="Copy">Copier</span></button></div>
+      <h3><span>2</span><span id="step-two"></span></h3>
+      <p id="demo-hint"></p>
+      <div class="copybox" id="demo-box"><code id="demo-command"></code><button data-copy="demo-command" type="button"><svg class="i"><use href="#copy"/></svg><span data-en="Copy">Copier</span></button></div>
+      <p class="expected" data-en="Open the printed index.html path. Expect eight records and two wrong cities. Playwright and Chromium may download on first use.">Ouvre le fichier index.html indiqué. Tu dois retrouver huit fiches et deux villes incorrectes. Le premier lancement peut télécharger Playwright et Chromium.</p>
+      <h3><span>3</span><span data-en="Try your own test app in a new Codex chat">Essaie ton appli de test dans un nouveau chat Codex</span></h3>
+      <div class="copybox prompt"><p id="prompt" data-en="$humantest Check whether the form for adding a contact in this project saves exactly one record with the right values for click and Enter. You may create synthetic records in this disposable local test environment. Give me a report and a regression test.">$humantest Vérifie que le formulaire d’ajout d’un contact de ce projet crée une seule fiche avec les bonnes valeurs au clic et avec Entrée. Tu peux créer des fiches fictives sur cette application locale de test jetable. Donne-moi le rapport et un test de régression.</p><button data-copy="prompt" type="button"><svg class="i"><use href="#copy"/></svg><span data-en="Copy">Copier</span></button></div>
+      <div role="status" id="copy-status" class="sr"></div>
+    </div>
+  </section>
+  <section class="experiments" id="preuves">
+    <div class="wrap">
+      <div class="kicker" data-en="Four experiments">Quatre expériences</div>
+      <h2 data-en="What survives a second look?">Qu’est-ce qui reste après le test&nbsp;?</h2>
+      <article class="lookup-story" id="annuaire">
+        <div>
+          <h3 data-en="Eight records. One hidden field.">Huit fiches, un champ masqué.</h3>
+          <p data-en="The directory API omits the city. With permission, HumanTest looked up the same eight records in the test database. No new submissions.">L’API de l’annuaire ne montre pas la ville. Avec autorisation, HumanTest a recherché les huit fiches dans la base de test, sans renvoyer le formulaire.</p>
+          <div class="lookup-choice" role="group" id="lookup-choice" aria-label="Sélectionner la source de vérification">
+            <button type="button" data-lookup="web" aria-pressed="true" data-en="1 · Web">1 · Web</button>
+            <button type="button" data-lookup="sqlite" aria-pressed="false">2 · SQLite</button>
+          </div>
+          <a class="more" href="examples/fr/lookup-web.html" id="lookup-report"><span id="lookup-link-label"></span><svg class="i"><use href="#open"/></svg></a>
+        </div>
+        <div class="lookup-results">
+          <table>
+            <thead><tr><th scope="col" data-en="Gesture">Geste</th><th scope="col">HTTP</th><th scope="col" data-en="City">Ville</th></tr></thead>
+            <tbody id="lookup-rows"></tbody>
+          </table>
+          <p id="lookup-note" aria-live="polite"></p>
+        </div>
+      </article>
+      <article class="lookup-story book-story" id="bibliotheque">
+        <div>
+          <h3 data-en="A saved book with no publisher">Un livre enregistré sans son éditeur</h3>
+          <p data-en="The page said “Book added” even when Enter disabled the publisher field before submission. A one-line fix disables the submit button instead. The same exported test failed before the change and passed afterwards.">La page indiquait « Livre ajouté » même quand Entrée désactivait le champ Éditeur avant l’envoi. La correction désactive uniquement le bouton. Le même test exporté échoue avant la correction et réussit après.</p>
+        </div>
+        <div class="book-results">
+          <div class="book-key" data-en="Disabled control · Matching records">Contrôle désactivé · Fiches conformes</div>
+          <a data-report="library-before.html" href="examples/fr/library-before.html">
+            <span><small data-en="Before the fix">Avant correction</small><code>document.activeElement</code></span>
+            <b>6/8</b><svg aria-hidden="true" class="i"><use href="#open"/></svg>
+          </a>
+          <a data-report="library-after.html" href="examples/fr/library-after.html">
+            <span><small data-en="After the fix">Après correction</small><code>evenement.submitter</code></span>
+            <b>8/8</b><svg aria-hidden="true" class="i"><use href="#open"/></svg>
+          </a>
+        </div>
+      </article>
+      <div class="proof-grid">
+        <article>
+          <h3 data-en="Restart the server">Redémarrer le serveur</h3>
+          <div class="stripes">
+            <div><span data-en="On disk">Sur disque</span><span class="cells"><i></i><i></i></span><b>2/2</b></div>
+            <div><span data-en="Temporary">Temporaire</span><span class="cells empty"><i></i><i></i></span><b>0/2</b></div>
+          </div>
+          <p data-en="Before shutdown, both SQLite apps returned both records. After restarting the two services, only the disk-backed table retained them. No forms were resubmitted.">Avant l’arrêt, les deux applications SQLite renvoyaient les deux fiches. Après relance des services, seule la table sur disque les a conservées. Aucun formulaire n’a été renvoyé.</p>
+          <a class="more" href="examples/fr/restart/index.html" data-report="restart/index.html"><span data-en="Compare before and after">Comparer avant et après</span><svg class="i"><use href="#open"/></svg></a>
+        </article>
+        <article>
+          <h3 data-en="Compare component versions">Comparer deux versions</h3>
+          <div class="versions">
+            <div><span>Fluent UI</span><code>rc.21 <b>→</b> rc.22</code></div>
+            <div><span>Inputmask</span><code>5.0.2 <b>→</b> 5.0.3</code></div>
+          </div>
+          <p data-en="Four published package versions, a local form and 32 trials. A duplicate on Enter and a changed phone number appear in the earlier versions under the tested conditions.">Quatre versions publiées, un formulaire local et 32 essais. Dans les conditions du test, les premières versions reproduisent un doublon avec Entrée et une altération du téléphone.</p>
+          <a class="more" href="examples/fr/components.html" data-report="components.html"><span data-en="Inspect the 32 trials">Examiner les 32 essais</span><svg class="i"><use href="#open"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="wrap split limits" id="limites">
+    <div>
+      <div class="kicker" data-en="Scope">Périmètre</div>
+      <h2 data-en="What can we conclude?">Que peut-on conclure&nbsp;?</h2>
+      <p data-en="The examples above replay recorded measurements. Switching gestures on this page does not send any requests to your app.">Les exemples ci-dessus présentent des mesures déjà enregistrées. Changer de geste sur cette page n’envoie rien à ton application.</p>
+    </div>
+    <div class="questions">
+      <details open>
+        <summary data-en="How does the runner find the data?">Comment le moteur retrouve-t-il les données&nbsp;?</summary>
+        <p data-en="The runner combines actual read requests, related list links, form actions and local source code hints. It can inspect REST, GraphQL, HTML, localStorage and IndexedDB. With permission it can locate a small test SQLite database.">Le moteur recoupe les lectures observées, les liens vers des listes, la requête du formulaire et les indices du code local. Il sait examiner REST, GraphQL, HTML, localStorage et IndexedDB. Avec autorisation, il peut retrouver une petite base SQLite de test.</p>
+      </details>
+      <details>
+        <summary data-en="How much data does the agent need?">Que reçoit l’agent&nbsp;?</summary>
+        <p id="context-size"></p>
+      </details>
+      <details id="measures">
+    <summary data-en="What did the SQLite check add?">Qu’a apporté la lecture SQLite&nbsp;?</summary>
+    <p data-en="We ran 128 trials per mode across 16 local apps. An independent check found 66 exact new records still present after restart. HumanTest confirmed 42 of them using web reads alone and 58 with access to the test database. These figures describe this experiment only.">Sur 16 applications locales, nous avons exécuté 128 essais par mode. Une vérification indépendante a retrouvé 66 créations conformes après redémarrage. HumanTest en avait confirmé 42 avec le web seul et 58 avec accès à la base de test. Ces chiffres ne valent que pour cette expérience.</p>
+    <p><a href="examples/data/validation.json" download data-en="Download measurements (JSON)">Télécharger les mesures (JSON)</a></p>
+  </details><details id="projection">
+      <summary data-en="Can the same error survive a restart?">Une erreur peut-elle rester invisible après redémarrage&nbsp;?</summary>
+      <p data-en="Yes. Our test directory serves a separate copy of each submission. Even after restart, all eight records appeared correct on the web. With access to the test database, HumanTest found two incorrect cities. Both came from pressing Enter in a field. Neither readback made another submission.">Oui. Dans un salon fictif, la liste des exposants publie une copie des saisies. Même après redémarrage, les huit fiches semblent conformes sur le web. Avec l’autorisation de lire la base de test, HumanTest a trouvé deux villes incorrectes. Elles correspondent aux deux validations par Entrée dans un champ. Ces deux relectures n’ont rien renvoyé au formulaire.</p>
+    </details>
+      <details>
+        <summary data-en="When is the result partial?">Quand le résultat reste-t-il partiel&nbsp;?</summary>
+        <p data-en="A filtered list, a missing field, conflicting reads or a late write can prevent confirmation. Even matching API responses can hide an incorrect database value. Results apply only to the observed time and source.">Une liste filtrée, un champ masqué, des lectures contradictoires ou une écriture tardive peuvent empêcher de conclure. Même des réponses API concordantes peuvent masquer une erreur en base. Chaque constat vaut pour la source et la durée observées.</p>
+      </details>
+      <details>
+        <summary data-en="Does the check create data?">Le contrôle crée-t-il des données&nbsp;?</summary>
+        <p data-en="Yes. A normal check performs up to eight gestures and can create more records if a bug duplicates them. They remain in the app. Use an authorized, isolated local environment with no real messages, payments or user accounts.">Oui. Un contrôle standard exécute jusqu’à huit gestes et peut créer davantage de fiches en cas de doublon. Elles restent dans l’application. Utilise un environnement local de test autorisé et isolé, sans messages, paiements ou comptes réels.</p>
+      </details>
+      <details>
+        <summary data-en="How can I run the same check again?">Comment rejouer le même contrôle&nbsp;?</summary>
+        <p data-en="Use --proof to export a strict regression for Node or Playwright. This creates new test data. Use --checkpoint and recheck for a later read without resubmitting. Keep checkpoint.private.json private.">L’option --proof exporte un test strict pour Node ou Playwright qui crée de nouvelles données. Pour relire les mêmes fiches sans renvoi, utilise --checkpoint puis recheck. Garde le fichier checkpoint.private.json en privé.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>HumanTest · v0.2.0</span>
+  <span id="engine"></span>
+  <a href="examples/data/demos.json" download data-en="Demo JSON">JSON des démos</a>
+  <a href="https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/SHA256SUMS.txt">SHA-256</a>
+</footer>
+<noscript><a href="examples/fr/all.html">Ouvrir le rapport complet</a> · <a href="examples/en/all.html">Open the full report</a></noscript>
+<script>const DATA={"context":{"reportBytes":93276,"summaryBytes":22622},"version":"0.2.0","sizes":{"skill":279171,"source":1432244},"chromium":"153.0.8010.12","recorded":"2026-12-25T11:23:47.523Z","attempts":96,"samples":{"contacts":{"status":"pass","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-field","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]}],"fresh":{"found":8,"total":8}},"doublon":{"status":"issues","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-field","attempts":2,"result":"duplicate","submits":2,"writes":2,"accepted":2,"records":2,"equal":3,"total":3,"channel":"rest","errors":[]}],"fresh":{"found":6,"total":8}},"dedoublonne":{"status":"pass","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-field","attempts":2,"result":"extra-signals","submits":2,"writes":2,"accepted":2,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]}],"fresh":{"found":8,"total":8}},"altere":{"status":"issues","trials":[{"gesture":"click","attempts":2,"result":"wrong-value","submits":1,"writes":1,"accepted":1,"records":1,"equal":2,"total":3,"channel":"rest","errors":[]},{"gesture":"type","attempts":2,"result":"wrong-value","submits":1,"writes":1,"accepted":1,"records":1,"equal":2,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-button","attempts":2,"result":"wrong-value","submits":1,"writes":1,"accepted":1,"records":1,"equal":2,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-field","attempts":2,"result":"wrong-value","submits":1,"writes":1,"accepted":1,"records":1,"equal":2,"total":3,"channel":"rest","errors":[]}],"fresh":{"found":0,"total":8}},"retard":{"status":"pass","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-field","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]}],"fresh":{"found":8,"total":8}},"brouillons":{"status":"pass","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":0,"accepted":0,"records":1,"equal":2,"total":2,"channel":"local-storage","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":0,"accepted":0,"records":1,"equal":2,"total":2,"channel":"local-storage","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":0,"accepted":0,"records":1,"equal":2,"total":2,"channel":"local-storage","errors":[]},{"gesture":"enter-field","attempts":2,"result":"confirmed","submits":1,"writes":0,"accepted":0,"records":1,"equal":2,"total":2,"channel":"local-storage","errors":[]}],"fresh":null},"fantome":{"status":"partial","trials":[{"gesture":"click","attempts":2,"result":"unseen","submits":1,"writes":1,"accepted":1,"records":0,"equal":0,"total":3,"channel":"rest","errors":[]},{"gesture":"type","attempts":2,"result":"unseen","submits":1,"writes":1,"accepted":1,"records":0,"equal":0,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-button","attempts":2,"result":"unseen","submits":1,"writes":1,"accepted":1,"records":0,"equal":0,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-field","attempts":2,"result":"unseen","submits":1,"writes":1,"accepted":1,"records":0,"equal":0,"total":3,"channel":"rest","errors":[]}],"fresh":{"found":0,"total":8}},"classique":{"status":"pass","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"html","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"html","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"html","errors":[]},{"gesture":"enter-field","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"html","errors":[]}],"fresh":{"found":8,"total":8}},"incomplet":{"status":"partial","trials":[{"gesture":"click","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":1,"records":null,"equal":0,"total":3,"channel":"form-only","errors":[]},{"gesture":"type","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":1,"records":null,"equal":0,"total":3,"channel":"form-only","errors":[]},{"gesture":"enter-button","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":1,"records":null,"equal":0,"total":3,"channel":"form-only","errors":[]},{"gesture":"enter-field","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":1,"records":null,"equal":0,"total":3,"channel":"form-only","errors":[]}],"fresh":null},"ecrasement":{"status":"issues","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-field","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]}],"fresh":{"found":1,"total":8}},"erreur":{"status":"partial","trials":[{"gesture":"click","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":0,"records":1,"equal":3,"total":3,"channel":"rest","errors":[500]},{"gesture":"type","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":0,"records":1,"equal":3,"total":3,"channel":"rest","errors":[500]},{"gesture":"enter-button","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":0,"records":1,"equal":3,"total":3,"channel":"rest","errors":[500]},{"gesture":"enter-field","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":0,"records":1,"equal":3,"total":3,"channel":"rest","errors":[500]}],"fresh":{"found":8,"total":8}},"sqlite":{"status":"issues","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"sqlite","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"sqlite","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"sqlite","errors":[]},{"gesture":"enter-field","attempts":2,"result":"wrong-value","submits":1,"writes":1,"accepted":1,"records":1,"equal":2,"total":3,"channel":"sqlite","errors":[]}],"fresh":{"found":6,"total":8}}},"inspection":[{"gesture":"click","code":204,"count":2,"ok":true},{"gesture":"type","code":204,"count":2,"ok":false},{"gesture":"enter-button","code":500,"count":2,"ok":true},{"gesture":"enter-field","code":204,"count":2,"ok":true}]};
+'use strict';
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const all = (s) => [...document.querySelectorAll(s)];
+  const flags = all('[data-en]').map((node) => [node, node.textContent, node.dataset.en]);
+  const t = (fr, en) => (language === 'fr' ? fr : en);
+  const languageButton = $('language');
+  const online = Boolean($('install-methods'));
+  const query = new URLSearchParams(location.search);
+  const fromQuery = (key, choices, fallback) => (choices.includes(query.get(key)) ? query.get(key) : fallback);
+  let language = fromQuery('lang', ['fr', 'en'], online ? 'en' : 'fr');
+  let method = online ? fromQuery('install', ['skills', 'zip'], 'skills') : 'zip';
+  let gesture = fromQuery(
+    'gesture',
+    all('[data-gesture]').map((b) => b.dataset.gesture),
+    'enter-field',
+  );
+  let lookup = fromQuery('source', ['web', 'sqlite'], 'web');
+  const cases = [
+    ['doublon', 'Double création', 'Duplicate creation'],
+    ['dedoublonne', 'Deux envois, une fiche', 'Two sends, one record'],
+    ['erreur', 'Erreur après écriture', 'Error after saving'],
+    ['ecrasement', 'Fiches écrasées', 'Overwritten records'],
+    ['altere', 'Ville remplacée', 'Changed city'],
+    ['fantome', 'Succès sans trace', 'Save with no visible record'],
+    ['sqlite', 'SQLite sans liste publique', 'SQLite with no list API'],
+    ['brouillons', 'Brouillons locaux', 'Local drafts'],
+    ['classique', 'Liste HTML', 'HTML list'],
+    ['retard', 'Écriture différée', 'Delayed write'],
+    ['incomplet', 'Lecture indisponible', 'Read unavailable'],
+    ['contacts', 'Cas de référence', 'Baseline'],
+  ];
+  let scenario = fromQuery(
+    'case',
+    cases.map(([id]) => id),
+    'doublon',
+  );
+  // Only public scenario identifiers belong in shareable URLs.
+  function share() {
+    if (!online || !/^https?:$/.test(location.protocol)) return;
+    const url = new URL(location.pathname, location.origin);
+    if (language !== 'en') url.searchParams.set('lang', language);
+    if (scenario !== 'doublon') url.searchParams.set('case', scenario);
+    if (gesture !== 'enter-field') url.searchParams.set('gesture', gesture);
+    if (lookup !== 'web') url.searchParams.set('source', lookup);
+    if (method !== 'skills') url.searchParams.set('install', method);
+    url.hash = location.hash;
+    history.replaceState(null, '', url);
+  }
+  function install() {
+    const zip = method === 'zip';
+    for (const b of all('[data-method]')) b.setAttribute('aria-pressed', String(b.dataset.method === method));
+    if (online)
+      $('install-methods').setAttribute('aria-label', t('Mode d’installation', 'Installation method'));
+    $('step-one').textContent = zip
+      ? t('Extrais le ZIP et lance le test', 'Unzip the skill and run the test')
+      : t('Ajoute le skill au projet', 'Add the skill to your project');
+    $('install-hint').textContent = zip
+      ? t(
+          'Avec Node.js 22.13+ et npm, ouvre un terminal dans le dossier qui contient humantest. L’installation est personnelle pour Codex.',
+          'Use Node.js 22.13+ and npm in the directory containing humantest. This installs the skill for your Codex user.',
+        )
+      : t(
+          'Avec Git, npm et Node.js 22.20+, utilise un dépôt de test neuf. Choisis le projet si la CLI le demande.',
+          'Use Git, npm and Node.js 22.20+ in a fresh test repository. Choose project scope if prompted.',
+        );
+    $('install-command').textContent = zip
+      ? 'node humantest/scripts/install.cjs --demo --lang ' + language
+      : 'npx skills add amalabaev/HumanTest --skill humantest -a codex';
+    $('step-two').textContent = zip
+      ? t('Consulte le bilan', 'Read the report')
+      : t('Prépare Chromium et lance le test', 'Set up Chromium and run the test');
+    $('demo-hint').textContent = zip
+      ? t(
+          'Pour rejouer la démo plus tard, utilise cette commande.',
+          'To repeat the demo later, use this command.',
+        )
+      : t('Exécute ces deux lignes dans le même dossier.', 'Run both lines from the same folder.');
+    $('demo-command').textContent = zip
+      ? 'node humantest/scripts/example.cjs --lang ' + language
+      : 'node .agents/skills/humantest/scripts/humantest.cjs setup --lang ' +
+        language +
+        '\nnode .agents/skills/humantest/scripts/example.cjs --lang ' +
+        language;
+  }
+  const source = (key) =>
+    ({
+      rest: t('API REST', 'REST API'),
+      html: 'HTML',
+      sqlite: 'SQLite',
+      'local-storage': 'localStorage',
+      'form-only': t('Formulaire', 'Form only'),
+      none: t('Sans lecture', 'No read'),
+    })[key] || '';
+  const term = (n, one, many) => (n === 1 ? one : many);
+  const testFolder = () => 'examples/' + language + '/';
+  function describe(mode, fact, sample) {
+    if (mode === 'ecrasement')
+      return [
+        'failure',
+        t('Seule la dernière fiche reste visible', 'Only the last record stays visible'),
+        t(
+          'Chaque geste semblait réussi. Dans une session neuve, HumanTest ne retrouve que ' +
+            sample.fresh.found +
+            ' des ' +
+            sample.fresh.total +
+            ' fiches.',
+          'Each gesture appeared to work. A fresh session finds just ' +
+            sample.fresh.found +
+            ' of the ' +
+            sample.fresh.total +
+            ' records.',
+        ),
+      ];
+    if (mode === 'erreur')
+      return [
+        'warning',
+        t('Erreur ' + fact.errors[0] + ', fiche retrouvée', 'HTTP ' + fact.errors[0] + ', record found'),
+        t(
+          'Malgré l’erreur, les trois champs sont présents. Un nouvel envoi pourrait créer un doublon.',
+          'All three fields are present despite the error. Sending the form again could create a duplicate.',
+        ),
+      ];
+    if (fact.result === 'duplicate')
+      return [
+        'failure',
+        t('Une action, deux fiches', 'One action, two records'),
+        t(
+          'Entrée dans le champ provoque deux envois. La liste contient deux fiches avec les trois valeurs attendues.',
+          'Enter in the field triggers two requests. The list contains two records with all three expected values.',
+        ),
+      ];
+    if (fact.result === 'extra-signals')
+      return [
+        'warning',
+        t('Deux envois, une seule fiche', 'Two requests, just one record'),
+        t(
+          'Le serveur dédoublonne les envois. La liste ne contient qu’une fiche, malgré les deux requêtes acceptées.',
+          'The server deduplicates the writes. Only one record appears in the list despite two accepted requests.',
+        ),
+      ];
+    if (fact.result === 'wrong-value')
+      return [
+        'failure',
+        t('La ville a changé', 'The city changed'),
+        mode === 'sqlite'
+          ? t(
+              'La ville est correcte dans la requête. Dans la base SQLite de test, deux champs sur trois correspondent.',
+              'The correct city was sent. In the test SQLite database, two of three fields match.',
+            )
+          : t(
+              'La ville envoyée diffère de celle retrouvée dans l’API. Le nom et l’e-mail correspondent.',
+              'The city in the request differs from the stored city returned by the API. Name and email match.',
+            ),
+      ];
+    if (fact.result === 'unseen')
+      return [
+        'partial',
+        t('Fiche introuvable pendant le test', 'No record seen during the test'),
+        t(
+          'Le serveur a accepté la requête. La liste ne montre aucune fiche correspondante pendant la période observée.',
+          'The server accepted the request. No matching record appeared in the list during the observation window.',
+        ),
+      ];
+    if (fact.result === 'inconclusive')
+      return [
+        'partial',
+        t('Enregistrement impossible à confirmer', 'Save could not be confirmed'),
+        t(
+          'La création est acceptée, puis la lecture échoue. Le nombre de fiches reste inconnu.',
+          'The creation request succeeded but the read failed. The number of records is unknown.',
+        ),
+      ];
+    if (mode === 'brouillons')
+      return [
+        'ok',
+        t('Le brouillon reste dans ce navigateur', 'Draft retained in this browser'),
+        t(
+          'Après fermeture du formulaire, les deux champs correspondent toujours dans localStorage. Aucune écriture serveur.',
+          'Both fields still match in localStorage after closing the form. There was no server write.',
+        ),
+      ];
+    if (mode === 'retard')
+      return [
+        'ok',
+        t('La fiche apparaît après un délai', 'The record appears after a delay'),
+        t(
+          'La réponse HTTP 202 précède l’écriture. Les relectures suivantes retrouvent les trois champs attendus.',
+          'The HTTP 202 response precedes the write. Later reads found all three expected fields.',
+        ),
+      ];
+    if (mode === 'sqlite')
+      return [
+        'ok',
+        t('Une fiche confirmée dans SQLite', 'One record verified in SQLite'),
+        t(
+          'Aucune liste de lecture sur le site. La base de test autorisée contient les trois valeurs attendues.',
+          'The app exposes no list view. The authorized test database holds all three expected values.',
+        ),
+      ];
+    if (mode === 'classique')
+      return [
+        'ok',
+        t('Une fiche dans la liste HTML', 'One record in the HTML list'),
+        t(
+          'HumanTest recharge la page du serveur et vérifie les trois champs dans la liste, scripts désactivés.',
+          'HumanTest reloads the server page and checks all three fields in the list with scripts disabled.',
+        ),
+      ];
+    return [
+      'ok',
+      t('Une seule fiche conforme', 'One matching record'),
+      t(
+        'Les ' +
+          fact.total +
+          ' champs relus correspondent à la saisie. ' +
+          (['doublon', 'dedoublonne'].includes(mode)
+            ? 'Compare avec Entrée dans le champ.'
+            : 'La fiche reste visible en session neuve.'),
+        'All ' +
+          fact.total +
+          ' fields match the intended input. ' +
+          (['doublon', 'dedoublonne'].includes(mode)
+            ? 'Compare with Enter in the field.'
+            : 'The record remains visible in a fresh session.'),
+      ),
+    ];
+  }
+  function draw(f) {
+    const start = 84,
+      mid = 252,
+      end = 420,
+      center = 53;
+    const many = (n) => (n === 2 ? [29, 77] : [center]);
+    const writes = many(f.writes),
+      rows = many(f.records);
+    const rail = (x, y, X, Y, dashed = false) => {
+      const d = 'M' + x + ' ' + y + ' C' + (x + 48) + ' ' + y + ' ' + (X - 48) + ' ' + Y + ' ' + X + ' ' + Y;
+      return (
+        '<path class="rail" d="' +
+        d +
+        '" ' +
+        (dashed ? 'stroke-dasharray="4 5"' : '') +
+        '/>' +
+        (dashed ? '' : '<path class="motion" d="' + d + '"/>')
+      );
+    };
+    const box = (x, y, content, tone = false, ghost = false) => {
+      const color = tone ? 'var(--tone)' : '#d1efe1';
+      return (
+        '<g transform="translate(' +
+        x +
+        ' ' +
+        y +
+        ')" stroke="' +
+        color +
+        '" stroke-width="1.65" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<rect x="-26" y="-19" width="52" height="38" rx="9" fill="' +
+        (ghost ? '#103d37' : tone ? 'var(--soft)' : '#1c534b') +
+        '" stroke="' +
+        (tone ? 'var(--tone)' : '#73a89a') +
+        '" stroke-width="1.15"' +
+        (ghost ? ' stroke-dasharray="4 4"' : '') +
+        '/>' +
+        content +
+        '</g>'
+      );
+    };
+    const request = '<path d="m-13 -4 17 -5 9 9-9 9-17 -5Z"/><path d="M-7 0H6m-3-3 3 3-3 3"/>';
+    const record = '<circle cx="-7" cy="-3" r="3"/><path d="M-12 6c0-6 10-6 10 0M2 -4h10M2 1h10M2 6h7"/>';
+    const question = '<path d="M-4-5a4 4 0 1 1 6 4Q0 0 0 3M0 8h.1"/>';
+    const action = '<use href="#' + f.gesture + '" x="-12" y="-12" width="24" height="24" />';
+    let s = '<svg viewBox="0 0 504 106" xmlns="http://www.w3.org/2000/svg">';
+    for (const y of writes) s += rail(start + 26, center, mid - 26, y, !f.writes);
+    for (const [i, y] of writes.entries()) s += rail(mid + 26, y, end - 26, rows[i] ?? center, !f.records);
+    s += box(start, center, action);
+    for (const y of writes)
+      s += box(
+        mid,
+        y,
+        f.writes ? request : '<path d="M-7 0H7"/>',
+        f.writes > 1 || !!f.errors.length,
+        !f.writes,
+      );
+    for (const y of rows)
+      s += box(
+        end,
+        y,
+        f.records === null ? question : f.records === 0 ? '<path d="M-8 0H8"/>' : record,
+        true,
+        !f.records,
+      );
+    $('diagram').innerHTML = s + '</svg>';
+  }
+  function display() {
+    const sample = DATA.samples[scenario];
+    const fact = sample.trials.find((f) => f.gesture === gesture);
+    const [status, title, explanation] = describe(scenario, fact, sample);
+    $('demo').dataset.state = status;
+    $('scenario').value = scenario;
+    const current = cases.findIndex((c) => c[0] === scenario) + 1;
+    $('case-index').textContent = String(current).padStart(2, '0') + '/' + cases.length;
+    for (const b of all('[data-gesture]'))
+      b.setAttribute('aria-pressed', String(b.dataset.gesture === gesture));
+    $('writes').textContent = fact.writes;
+    $('records').textContent = fact.records === null ? '?' : fact.records;
+    $('write-label').textContent =
+      fact.writes === 0
+        ? t('Envoi serveur', 'Server writes')
+        : t(term(fact.writes, 'Requête', 'Requêtes'), term(fact.writes, 'Request', 'Requests'));
+    $('row-label').textContent =
+      fact.records === null
+        ? t('Fiches visibles', 'Records read')
+        : t(
+            fact.records < 2 ? 'Fiche relue' : 'Fiches relues',
+            term(fact.records, 'Record read', 'Records read'),
+          );
+    $('finding').textContent = title;
+    $('explanation').textContent = explanation;
+    $('lab-meta').textContent =
+      fact.attempts + t(' essais identiques · ', ' identical trials · ') + source(fact.channel);
+    $('report').href = testFolder() + scenario + '.html';
+    draw(fact);
+  }
+  function showLookup() {
+    const web = lookup === 'web';
+    const labels = {
+      click: t('Clic', 'Click'),
+      type: t('Frappe', 'Typing'),
+      'enter-button': t('Entrée · bouton', 'Enter · button'),
+      'enter-field': t('Entrée · champ', 'Enter · field'),
+    };
+    $('lookup-choice').setAttribute('aria-label', t('Source de vérification', 'Verification source'));
+    for (const b of all('[data-lookup]')) b.setAttribute('aria-pressed', String(b.dataset.lookup === lookup));
+    $('lookup-report').href = testFolder() + 'lookup-' + lookup + '.html';
+    $('lookup-link-label').textContent = web
+      ? t('Voir le contrôle web', 'View web check')
+      : t('Voir le contrôle SQLite', 'View SQLite check');
+    $('lookup-rows').replaceChildren(
+      ...DATA.inspection.map((item) => {
+        const tr = document.createElement('tr');
+        const name = document.createElement('th');
+        name.scope = 'row';
+        name.textContent = labels[item.gesture];
+        tr.append(name);
+        const code = tr.insertCell();
+        code.textContent = item.code;
+        if (item.code >= 400) code.dataset.bad = '';
+        const result = tr.insertCell();
+        result.dataset[web ? 'unknown' : item.ok ? 'good' : 'bad'] = '';
+        result.textContent = web
+          ? t('Inconnue', 'Unknown')
+          : item.count + ' × ' + (item.ok ? t('conforme', 'matched') : t('différente', 'different'));
+        return tr;
+      }),
+    );
+    $('lookup-note').textContent = web
+      ? t(
+          'Deux essais par geste. La réponse 500 ne dit pas si la fiche a été créée. Passe à SQLite pour le vérifier.',
+          'Two trials per gesture. HTTP 500 leaves the save uncertain. Select SQLite to check what was stored.',
+        )
+      : t(
+          'Deux villes diffèrent après la frappe. Les deux fiches associées aux erreurs 500 sont en base.',
+          'Two cities differ after typing. Both records associated with HTTP 500 are in the database.',
+        );
+  }
+  function translate() {
+    document.documentElement.lang = language;
+    document.title = 'HumanTest · ' + t('Du geste à la fiche enregistrée', 'From input to saved record');
+    languageButton.lang = t('en', 'fr');
+    languageButton.title = t('View in English', 'Voir en français');
+    languageButton.textContent = t('EN', 'FR');
+    $('demo').setAttribute('aria-label', t('Comparaison des gestes', 'Compare gestures'));
+    $('choose').setAttribute('aria-label', t('Geste à comparer', 'Gesture to compare'));
+    $('scenario').setAttribute('aria-label', t('Choisir un scénario', 'Choose a scenario'));
+    for (const [node, fr, en] of flags) node.textContent = t(fr, en);
+    for (const a of all('[data-report]')) a.href = testFolder() + a.dataset.report;
+    $('scenario').replaceChildren(...cases.map(([id, fr, en]) => new Option(t(fr, en), id)));
+    install();
+    if (DATA.sizes.skill)
+      $('archive-size').textContent = Math.round(DATA.sizes.skill / 1024) + t(' Kio', ' KiB');
+    $('trial-total').textContent = DATA.attempts;
+    const size = (value) => value.toLocaleString(language === 'fr' ? 'fr-FR' : 'en-US');
+    $('context-size').textContent = t(
+      'Le moteur fonctionne localement, sans clé d’API. Sur les douze exemples, les bilans --summary totalisent ' +
+        size(DATA.context.summaryBytes) +
+        ' octets contre ' +
+        size(DATA.context.reportBytes) +
+        ' pour les rapports complets. Les deux formats sont mesurés en JSON compact. Les détails restent disponibles sur le disque.',
+      'The runner works locally without an API key. Across the twelve examples, --summary totals ' +
+        size(DATA.context.summaryBytes) +
+        ' bytes versus ' +
+        size(DATA.context.reportBytes) +
+        ' for full reports. Both are measured as compact JSON. Full details stay available on disk.',
+    );
+    $('engine').textContent = 'Chromium ' + DATA.chromium;
+    for (const b of all('[data-copy]'))
+      b.setAttribute(
+        'aria-label',
+        b.dataset.copy === 'prompt'
+          ? t('Copier la demande', 'Copy prompt')
+          : b.dataset.copy === 'install-command'
+            ? t('Copier la commande d’installation', 'Copy installation command')
+            : t('Copier la commande de démonstration', 'Copy demo command'),
+      );
+    display();
+    showLookup();
+  }
+  if (online) {
+    document.querySelector('.actions .primary').addEventListener('click', () => {
+      method = 'zip';
+      install();
+      share();
+      $('installer').scrollIntoView();
+    });
+    document.querySelector('.actions .secondary').addEventListener('click', () => {
+      method = 'skills';
+      install();
+      share();
+    });
+  }
+  for (const button of all('[data-method]'))
+    button.addEventListener('click', () => {
+      method = button.dataset.method;
+      install();
+      share();
+    });
+  for (const button of all('[data-lookup]'))
+    button.addEventListener('click', () => {
+      lookup = button.dataset.lookup;
+      showLookup();
+      share();
+    });
+  $('scenario').addEventListener('change', (event) => {
+    scenario = event.target.value;
+    display();
+    share();
+  });
+  for (const button of all('[data-gesture]'))
+    button.addEventListener('click', () => {
+      gesture = button.dataset.gesture;
+      display();
+      share();
+    });
+  languageButton.addEventListener('click', () => {
+    language = t('en', 'fr');
+    translate();
+    share();
+  });
+  for (const b of all('[data-copy]'))
+    b.addEventListener('click', async () => {
+      const text = $(b.dataset.copy).textContent,
+        status = $('copy-status');
+      let success = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        success = true;
+      } catch {}
+      if (!success) {
+        const range = document.createRange(),
+          selection = window.getSelection();
+        range.selectNodeContents($(b.dataset.copy));
+        selection.removeAllRanges();
+        selection.addRange(range);
+        try {
+          success = document.execCommand('copy');
+        } catch {}
+        if (success) selection.removeAllRanges();
+      }
+      const label = success ? t('Copié', 'Copied') : t('Sélectionné', 'Selected');
+      status.textContent = label;
+      b.querySelector('span').textContent = label;
+      if (success) b.querySelector('use').setAttribute('href', '#done');
+      setTimeout(() => {
+        b.querySelector('span').textContent = t('Copier', 'Copy');
+        b.querySelector('use').setAttribute('href', '#copy');
+        status.textContent = '';
+      }, 2200);
+    });
+  translate();
+})();
+
+</script>
+</body>
+</html>

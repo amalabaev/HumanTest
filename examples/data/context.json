@@ -1,0 +1,67 @@
+{
+  "unit": "utf8-json-bytes",
+  "reportBytes": 93276,
+  "summaryBytes": 22622,
+  "apps": [
+    {
+      "name": "contacts",
+      "reportBytes": 8072,
+      "summaryBytes": 1427
+    },
+    {
+      "name": "doublon",
+      "reportBytes": 8125,
+      "summaryBytes": 1734
+    },
+    {
+      "name": "dedoublonne",
+      "reportBytes": 8120,
+      "summaryBytes": 1459
+    },
+    {
+      "name": "altere",
+      "reportBytes": 8538,
+      "summaryBytes": 3002
+    },
+    {
+      "name": "retard",
+      "reportBytes": 8070,
+      "summaryBytes": 1427
+    },
+    {
+      "name": "brouillons",
+      "reportBytes": 4697,
+      "summaryBytes": 1357
+    },
+    {
+      "name": "fantome",
+      "reportBytes": 8445,
+      "summaryBytes": 3072
+    },
+    {
+      "name": "classique",
+      "reportBytes": 7889,
+      "summaryBytes": 1415
+    },
+    {
+      "name": "incomplet",
+      "reportBytes": 6315,
+      "summaryBytes": 1640
+    },
+    {
+      "name": "ecrasement",
+      "reportBytes": 7973,
+      "summaryBytes": 2381
+    },
+    {
+      "name": "erreur",
+      "reportBytes": 8521,
+      "summaryBytes": 1738
+    },
+    {
+      "name": "sqlite",
+      "reportBytes": 8511,
+      "summaryBytes": 1970
+    }
+  ]
+}

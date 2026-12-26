@@ -1,0 +1,547 @@
+{
+  "schema": "humantest/restart-demo-v1",
+  "version": "0.2.0",
+  "language": "fr",
+  "ok": true,
+  "cases": [
+    {
+      "storage": "disk",
+      "initial": {
+        "schema": "humantest/v1",
+        "version": "0.2.0",
+        "generatedAt": "2026-12-25T11:23:57.125Z",
+        "language": "fr",
+        "chromium": "153.0.8010.12",
+        "elapsedMs": 8526,
+        "settings": {
+          "gestures": [
+            "click",
+            "enter-field"
+          ],
+          "repetitions": 1,
+          "observationMs": 3200,
+          "settleMs": 640,
+          "fullWindow": true
+        },
+        "runs": [
+          {
+            "label": "local",
+            "kind": "local",
+            "results": [
+              {
+                "gesture": "click",
+                "trials": [
+                  {
+                    "gesture": "click",
+                    "repeat": 1,
+                    "transmission": [
+                      {
+                        "key": "f1",
+                        "kind": "title",
+                        "state": "equal"
+                      },
+                      {
+                        "key": "f2",
+                        "kind": "city",
+                        "state": "equal"
+                      }
+                    ],
+                    "outcome": "confirmed",
+                    "reasons": [],
+                    "evidence": {
+                      "level": "rest",
+                      "origin": "observed-list",
+                      "basis": "token",
+                      "finding": "match",
+                      "count": 1,
+                      "collection": true,
+                      "stableReads": 3,
+                      "fields": [
+                        {
+                          "key": "f1",
+                          "kind": "title",
+                          "state": "equal"
+                        },
+                        {
+                          "key": "f2",
+                          "kind": "city",
+                          "state": "equal"
+                        }
+                      ]
+                    },
+                    "signals": {
+                      "submissions": 1,
+                      "writes": 1,
+                      "accepted": 1,
+                      "rejected": 0,
+                      "failed": 0,
+                      "readAttempts": 3,
+                      "blocked": 0
+                    },
+                    "elapsedMs": 3777,
+                    "firstSeenMs": 198,
+                    "observedMs": 3112
+                  }
+                ],
+                "consistent": true,
+                "outcome": "confirmed",
+                "repeats": 1,
+                "severity": "pass"
+              },
+              {
+                "gesture": "enter-field",
+                "trials": [
+                  {
+                    "gesture": "enter-field",
+                    "repeat": 1,
+                    "transmission": [
+                      {
+                        "key": "f1",
+                        "kind": "title",
+                        "state": "equal"
+                      },
+                      {
+                        "key": "f2",
+                        "kind": "city",
+                        "state": "equal"
+                      }
+                    ],
+                    "outcome": "confirmed",
+                    "reasons": [],
+                    "evidence": {
+                      "level": "rest",
+                      "origin": "observed-list",
+                      "basis": "token",
+                      "finding": "match",
+                      "count": 1,
+                      "collection": true,
+                      "stableReads": 3,
+                      "fields": [
+                        {
+                          "key": "f1",
+                          "kind": "title",
+                          "state": "equal"
+                        },
+                        {
+                          "key": "f2",
+                          "kind": "city",
+                          "state": "equal"
+                        }
+                      ]
+                    },
+                    "signals": {
+                      "submissions": 1,
+                      "writes": 1,
+                      "accepted": 1,
+                      "rejected": 0,
+                      "failed": 0,
+                      "readAttempts": 3,
+                      "blocked": 0
+                    },
+                    "elapsedMs": 3737,
+                    "firstSeenMs": 160,
+                    "observedMs": 3120
+                  }
+                ],
+                "consistent": true,
+                "outcome": "confirmed",
+                "repeats": 1,
+                "severity": "pass"
+              }
+            ],
+            "status": "pass",
+            "elapsedMs": 8525,
+            "followUp": {
+              "attempts": 2,
+              "reads": 2,
+              "elapsedMs": 993,
+              "results": [
+                {
+                  "gesture": "click",
+                  "repeat": 1,
+                  "level": "rest",
+                  "fields": [
+                    {
+                      "key": "f1",
+                      "kind": "title",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f2",
+                      "kind": "city",
+                      "state": "equal"
+                    }
+                  ],
+                  "stableReads": 2,
+                  "count": 1,
+                  "outcome": "found",
+                  "sameIdentity": true
+                },
+                {
+                  "gesture": "enter-field",
+                  "repeat": 1,
+                  "level": "rest",
+                  "fields": [
+                    {
+                      "key": "f1",
+                      "kind": "title",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f2",
+                      "kind": "city",
+                      "state": "equal"
+                    }
+                  ],
+                  "stableReads": 2,
+                  "count": 1,
+                  "outcome": "found",
+                  "sameIdentity": true
+                }
+              ],
+              "status": "pass"
+            }
+          }
+        ]
+      },
+      "after": {
+        "schema": "humantest/recheck-v1",
+        "version": "0.2.0",
+        "language": "fr",
+        "generatedAt": "2026-12-25T11:23:58.273Z",
+        "initialAt": "2026-12-25T11:23:57.125Z",
+        "elapsedMs": 1012,
+        "attempts": 2,
+        "reads": 2,
+        "status": "pass",
+        "results": [
+          {
+            "gesture": "click",
+            "repeat": 1,
+            "level": "rest",
+            "fields": [
+              {
+                "key": "f1",
+                "kind": "title",
+                "state": "equal"
+              },
+              {
+                "key": "f2",
+                "kind": "city",
+                "state": "equal"
+              }
+            ],
+            "stableReads": 2,
+            "count": 1,
+            "outcome": "found",
+            "sameIdentity": true
+          },
+          {
+            "gesture": "enter-field",
+            "repeat": 1,
+            "level": "rest",
+            "fields": [
+              {
+                "key": "f1",
+                "kind": "title",
+                "state": "equal"
+              },
+              {
+                "key": "f2",
+                "kind": "city",
+                "state": "equal"
+              }
+            ],
+            "stableReads": 2,
+            "count": 1,
+            "outcome": "found",
+            "sameIdentity": true
+          }
+        ]
+      },
+      "differentProcess": true,
+      "beforeStop": {
+        "visible": 3,
+        "disk": 3,
+        "writes": 2,
+        "postAttempts": 2
+      },
+      "reopened": {
+        "visible": 3,
+        "disk": 3,
+        "writes": 0,
+        "postAttempts": 0
+      },
+      "expected": true
+    },
+    {
+      "storage": "temporary",
+      "initial": {
+        "schema": "humantest/v1",
+        "version": "0.2.0",
+        "generatedAt": "2026-12-25T11:24:06.627Z",
+        "language": "fr",
+        "chromium": "153.0.8010.12",
+        "elapsedMs": 8191,
+        "settings": {
+          "gestures": [
+            "click",
+            "enter-field"
+          ],
+          "repetitions": 1,
+          "observationMs": 3200,
+          "settleMs": 640,
+          "fullWindow": true
+        },
+        "runs": [
+          {
+            "label": "local",
+            "kind": "local",
+            "results": [
+              {
+                "gesture": "click",
+                "trials": [
+                  {
+                    "gesture": "click",
+                    "repeat": 1,
+                    "transmission": [
+                      {
+                        "key": "f1",
+                        "kind": "title",
+                        "state": "equal"
+                      },
+                      {
+                        "key": "f2",
+                        "kind": "city",
+                        "state": "equal"
+                      }
+                    ],
+                    "outcome": "confirmed",
+                    "reasons": [],
+                    "evidence": {
+                      "level": "rest",
+                      "origin": "observed-list",
+                      "basis": "token",
+                      "finding": "match",
+                      "count": 1,
+                      "collection": true,
+                      "stableReads": 3,
+                      "fields": [
+                        {
+                          "key": "f1",
+                          "kind": "title",
+                          "state": "equal"
+                        },
+                        {
+                          "key": "f2",
+                          "kind": "city",
+                          "state": "equal"
+                        }
+                      ]
+                    },
+                    "signals": {
+                      "submissions": 1,
+                      "writes": 1,
+                      "accepted": 1,
+                      "rejected": 0,
+                      "failed": 0,
+                      "readAttempts": 3,
+                      "blocked": 0
+                    },
+                    "elapsedMs": 3623,
+                    "firstSeenMs": 222,
+                    "observedMs": 3111
+                  }
+                ],
+                "consistent": true,
+                "outcome": "confirmed",
+                "repeats": 1,
+                "severity": "pass"
+              },
+              {
+                "gesture": "enter-field",
+                "trials": [
+                  {
+                    "gesture": "enter-field",
+                    "repeat": 1,
+                    "transmission": [
+                      {
+                        "key": "f1",
+                        "kind": "title",
+                        "state": "equal"
+                      },
+                      {
+                        "key": "f2",
+                        "kind": "city",
+                        "state": "equal"
+                      }
+                    ],
+                    "outcome": "confirmed",
+                    "reasons": [],
+                    "evidence": {
+                      "level": "rest",
+                      "origin": "observed-list",
+                      "basis": "token",
+                      "finding": "match",
+                      "count": 1,
+                      "collection": true,
+                      "stableReads": 3,
+                      "fields": [
+                        {
+                          "key": "f1",
+                          "kind": "title",
+                          "state": "equal"
+                        },
+                        {
+                          "key": "f2",
+                          "kind": "city",
+                          "state": "equal"
+                        }
+                      ]
+                    },
+                    "signals": {
+                      "submissions": 1,
+                      "writes": 1,
+                      "accepted": 1,
+                      "rejected": 0,
+                      "failed": 0,
+                      "readAttempts": 3,
+                      "blocked": 0
+                    },
+                    "elapsedMs": 3548,
+                    "firstSeenMs": 194,
+                    "observedMs": 3111
+                  }
+                ],
+                "consistent": true,
+                "outcome": "confirmed",
+                "repeats": 1,
+                "severity": "pass"
+              }
+            ],
+            "status": "pass",
+            "elapsedMs": 8191,
+            "followUp": {
+              "attempts": 2,
+              "reads": 2,
+              "elapsedMs": 1002,
+              "results": [
+                {
+                  "gesture": "click",
+                  "repeat": 1,
+                  "level": "rest",
+                  "fields": [
+                    {
+                      "key": "f1",
+                      "kind": "title",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f2",
+                      "kind": "city",
+                      "state": "equal"
+                    }
+                  ],
+                  "stableReads": 2,
+                  "count": 1,
+                  "outcome": "found",
+                  "sameIdentity": true
+                },
+                {
+                  "gesture": "enter-field",
+                  "repeat": 1,
+                  "level": "rest",
+                  "fields": [
+                    {
+                      "key": "f1",
+                      "kind": "title",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f2",
+                      "kind": "city",
+                      "state": "equal"
+                    }
+                  ],
+                  "stableReads": 2,
+                  "count": 1,
+                  "outcome": "found",
+                  "sameIdentity": true
+                }
+              ],
+              "status": "pass"
+            }
+          }
+        ]
+      },
+      "after": {
+        "schema": "humantest/recheck-v1",
+        "version": "0.2.0",
+        "language": "fr",
+        "generatedAt": "2026-12-25T11:24:07.850Z",
+        "initialAt": "2026-12-25T11:24:06.627Z",
+        "elapsedMs": 1043,
+        "attempts": 2,
+        "reads": 2,
+        "status": "issues",
+        "results": [
+          {
+            "gesture": "click",
+            "repeat": 1,
+            "level": "rest",
+            "fields": [
+              {
+                "key": "f1",
+                "kind": "title",
+                "state": "hidden"
+              },
+              {
+                "key": "f2",
+                "kind": "city",
+                "state": "hidden"
+              }
+            ],
+            "stableReads": 2,
+            "count": 0,
+            "outcome": "missing"
+          },
+          {
+            "gesture": "enter-field",
+            "repeat": 1,
+            "level": "rest",
+            "fields": [
+              {
+                "key": "f1",
+                "kind": "title",
+                "state": "hidden"
+              },
+              {
+                "key": "f2",
+                "kind": "city",
+                "state": "hidden"
+              }
+            ],
+            "stableReads": 2,
+            "count": 0,
+            "outcome": "missing"
+          }
+        ]
+      },
+      "differentProcess": true,
+      "beforeStop": {
+        "visible": 3,
+        "disk": 1,
+        "writes": 2,
+        "postAttempts": 2
+      },
+      "reopened": {
+        "visible": 1,
+        "disk": 1,
+        "writes": 0,
+        "postAttempts": 0
+      },
+      "expected": true
+    }
+  ],
+  "elapsedMs": 19502
+}

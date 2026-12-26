@@ -1,0 +1,1048 @@
+{
+  "schema": "humantest/lookup-lab-v1",
+  "version": "0.2.0",
+  "chromium": "153.0.8010.12",
+  "web": {
+    "schema": "humantest/v1",
+    "version": "0.2.0",
+    "generatedAt": "2026-12-25T11:24:41.224Z",
+    "language": "fr",
+    "chromium": "153.0.8010.12",
+    "elapsedMs": 31363,
+    "settings": {
+      "gestures": [
+        "click",
+        "type",
+        "enter-button",
+        "enter-field"
+      ],
+      "repetitions": 2,
+      "observationMs": 3200,
+      "settleMs": 640,
+      "fullWindow": true
+    },
+    "runs": [
+      {
+        "label": "local",
+        "kind": "local",
+        "results": [
+          {
+            "gesture": "click",
+            "trials": [
+              {
+                "gesture": "click",
+                "repeat": 1,
+                "transmission": [
+                  {
+                    "key": "f1",
+                    "kind": "name",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "email",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "city",
+                    "state": "equal"
+                  }
+                ],
+                "outcome": "observed",
+                "reasons": [
+                  "some-fields-hidden"
+                ],
+                "evidence": {
+                  "level": "rest",
+                  "origin": "project",
+                  "basis": "token",
+                  "finding": "insufficient",
+                  "count": 1,
+                  "collection": true,
+                  "stableReads": 7,
+                  "fields": [
+                    {
+                      "key": "f1",
+                      "kind": "name",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f2",
+                      "kind": "email",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f3",
+                      "kind": "city",
+                      "state": "hidden"
+                    }
+                  ]
+                },
+                "signals": {
+                  "submissions": 1,
+                  "writes": 1,
+                  "accepted": 1,
+                  "rejected": 0,
+                  "failed": 0,
+                  "readAttempts": 8,
+                  "blocked": 0
+                },
+                "elapsedMs": 3923,
+                "firstSeenMs": 172,
+                "observedMs": 3113
+              },
+              {
+                "gesture": "click",
+                "repeat": 2,
+                "transmission": [
+                  {
+                    "key": "f1",
+                    "kind": "name",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "email",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "city",
+                    "state": "equal"
+                  }
+                ],
+                "outcome": "observed",
+                "reasons": [
+                  "some-fields-hidden"
+                ],
+                "evidence": {
+                  "level": "rest",
+                  "origin": "project",
+                  "basis": "token",
+                  "finding": "insufficient",
+                  "count": 1,
+                  "collection": true,
+                  "stableReads": 7,
+                  "fields": [
+                    {
+                      "key": "f1",
+                      "kind": "name",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f2",
+                      "kind": "email",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f3",
+                      "kind": "city",
+                      "state": "hidden"
+                    }
+                  ]
+                },
+                "signals": {
+                  "submissions": 1,
+                  "writes": 1,
+                  "accepted": 1,
+                  "rejected": 0,
+                  "failed": 0,
+                  "readAttempts": 8,
+                  "blocked": 0
+                },
+                "elapsedMs": 3648,
+                "firstSeenMs": 158,
+                "observedMs": 3124
+              }
+            ],
+            "consistent": true,
+            "outcome": "observed",
+            "repeats": 2,
+            "severity": "unknown"
+          },
+          {
+            "gesture": "type",
+            "trials": [
+              {
+                "gesture": "type",
+                "repeat": 1,
+                "transmission": [
+                  {
+                    "key": "f1",
+                    "kind": "name",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "email",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "city",
+                    "state": "equal"
+                  }
+                ],
+                "outcome": "observed",
+                "reasons": [
+                  "some-fields-hidden"
+                ],
+                "evidence": {
+                  "level": "rest",
+                  "origin": "project",
+                  "basis": "token",
+                  "finding": "insufficient",
+                  "count": 1,
+                  "collection": true,
+                  "stableReads": 7,
+                  "fields": [
+                    {
+                      "key": "f1",
+                      "kind": "name",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f2",
+                      "kind": "email",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f3",
+                      "kind": "city",
+                      "state": "hidden"
+                    }
+                  ]
+                },
+                "signals": {
+                  "submissions": 1,
+                  "writes": 1,
+                  "accepted": 1,
+                  "rejected": 0,
+                  "failed": 0,
+                  "readAttempts": 8,
+                  "blocked": 0
+                },
+                "elapsedMs": 3761,
+                "firstSeenMs": 194,
+                "observedMs": 3118
+              },
+              {
+                "gesture": "type",
+                "repeat": 2,
+                "transmission": [
+                  {
+                    "key": "f1",
+                    "kind": "name",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "email",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "city",
+                    "state": "equal"
+                  }
+                ],
+                "outcome": "observed",
+                "reasons": [
+                  "some-fields-hidden"
+                ],
+                "evidence": {
+                  "level": "rest",
+                  "origin": "project",
+                  "basis": "token",
+                  "finding": "insufficient",
+                  "count": 1,
+                  "collection": true,
+                  "stableReads": 7,
+                  "fields": [
+                    {
+                      "key": "f1",
+                      "kind": "name",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f2",
+                      "kind": "email",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f3",
+                      "kind": "city",
+                      "state": "hidden"
+                    }
+                  ]
+                },
+                "signals": {
+                  "submissions": 1,
+                  "writes": 1,
+                  "accepted": 1,
+                  "rejected": 0,
+                  "failed": 0,
+                  "readAttempts": 8,
+                  "blocked": 0
+                },
+                "elapsedMs": 3776,
+                "firstSeenMs": 187,
+                "observedMs": 3130
+              }
+            ],
+            "consistent": true,
+            "outcome": "observed",
+            "repeats": 2,
+            "severity": "unknown"
+          },
+          {
+            "gesture": "enter-button",
+            "trials": [
+              {
+                "gesture": "enter-button",
+                "repeat": 1,
+                "transmission": [
+                  {
+                    "key": "f1",
+                    "kind": "name",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "email",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "city",
+                    "state": "equal"
+                  }
+                ],
+                "outcome": "inconclusive",
+                "reasons": [
+                  "disagreement"
+                ],
+                "evidence": {
+                  "level": "rest",
+                  "origin": "project",
+                  "basis": "token",
+                  "finding": "insufficient",
+                  "count": 1,
+                  "collection": true,
+                  "stableReads": 7,
+                  "fields": [
+                    {
+                      "key": "f1",
+                      "kind": "name",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f2",
+                      "kind": "email",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f3",
+                      "kind": "city",
+                      "state": "hidden"
+                    }
+                  ]
+                },
+                "signals": {
+                  "submissions": 1,
+                  "writes": 1,
+                  "accepted": 0,
+                  "rejected": 0,
+                  "failed": 1,
+                  "httpErrors": [
+                    500
+                  ],
+                  "readAttempts": 8,
+                  "blocked": 0
+                },
+                "elapsedMs": 3667,
+                "firstSeenMs": 176,
+                "observedMs": 3123
+              },
+              {
+                "gesture": "enter-button",
+                "repeat": 2,
+                "transmission": [
+                  {
+                    "key": "f1",
+                    "kind": "name",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "email",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "city",
+                    "state": "equal"
+                  }
+                ],
+                "outcome": "inconclusive",
+                "reasons": [
+                  "disagreement"
+                ],
+                "evidence": {
+                  "level": "rest",
+                  "origin": "project",
+                  "basis": "token",
+                  "finding": "insufficient",
+                  "count": 1,
+                  "collection": true,
+                  "stableReads": 7,
+                  "fields": [
+                    {
+                      "key": "f1",
+                      "kind": "name",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f2",
+                      "kind": "email",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f3",
+                      "kind": "city",
+                      "state": "hidden"
+                    }
+                  ]
+                },
+                "signals": {
+                  "submissions": 1,
+                  "writes": 1,
+                  "accepted": 0,
+                  "rejected": 0,
+                  "failed": 1,
+                  "httpErrors": [
+                    500
+                  ],
+                  "readAttempts": 8,
+                  "blocked": 0
+                },
+                "elapsedMs": 3575,
+                "firstSeenMs": 165,
+                "observedMs": 3121
+              }
+            ],
+            "consistent": true,
+            "outcome": "inconclusive",
+            "repeats": 2,
+            "severity": "unknown"
+          },
+          {
+            "gesture": "enter-field",
+            "trials": [
+              {
+                "gesture": "enter-field",
+                "repeat": 1,
+                "transmission": [
+                  {
+                    "key": "f1",
+                    "kind": "name",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "email",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "city",
+                    "state": "equal"
+                  }
+                ],
+                "outcome": "observed",
+                "reasons": [
+                  "some-fields-hidden"
+                ],
+                "evidence": {
+                  "level": "rest",
+                  "origin": "project",
+                  "basis": "token",
+                  "finding": "insufficient",
+                  "count": 1,
+                  "collection": true,
+                  "stableReads": 7,
+                  "fields": [
+                    {
+                      "key": "f1",
+                      "kind": "name",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f2",
+                      "kind": "email",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f3",
+                      "kind": "city",
+                      "state": "hidden"
+                    }
+                  ]
+                },
+                "signals": {
+                  "submissions": 1,
+                  "writes": 1,
+                  "accepted": 1,
+                  "rejected": 0,
+                  "failed": 0,
+                  "readAttempts": 8,
+                  "blocked": 0
+                },
+                "elapsedMs": 3534,
+                "firstSeenMs": 164,
+                "observedMs": 3113
+              },
+              {
+                "gesture": "enter-field",
+                "repeat": 2,
+                "transmission": [
+                  {
+                    "key": "f1",
+                    "kind": "name",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "email",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "city",
+                    "state": "equal"
+                  }
+                ],
+                "outcome": "observed",
+                "reasons": [
+                  "some-fields-hidden"
+                ],
+                "evidence": {
+                  "level": "rest",
+                  "origin": "project",
+                  "basis": "token",
+                  "finding": "insufficient",
+                  "count": 1,
+                  "collection": true,
+                  "stableReads": 7,
+                  "fields": [
+                    {
+                      "key": "f1",
+                      "kind": "name",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f2",
+                      "kind": "email",
+                      "state": "equal"
+                    },
+                    {
+                      "key": "f3",
+                      "kind": "city",
+                      "state": "hidden"
+                    }
+                  ]
+                },
+                "signals": {
+                  "submissions": 1,
+                  "writes": 1,
+                  "accepted": 1,
+                  "rejected": 0,
+                  "failed": 0,
+                  "readAttempts": 8,
+                  "blocked": 0
+                },
+                "elapsedMs": 3510,
+                "firstSeenMs": 168,
+                "observedMs": 3117
+              }
+            ],
+            "consistent": true,
+            "outcome": "observed",
+            "repeats": 2,
+            "severity": "unknown"
+          }
+        ],
+        "status": "partial",
+        "elapsedMs": 30697,
+        "followUp": {
+          "attempts": 6,
+          "reads": 2,
+          "elapsedMs": 1182,
+          "results": [
+            {
+              "initial": "observed",
+              "initialCount": 1,
+              "gesture": "click",
+              "repeat": 1,
+              "level": "rest",
+              "fields": [
+                {
+                  "key": "f1",
+                  "kind": "name",
+                  "state": "equal"
+                },
+                {
+                  "key": "f2",
+                  "kind": "email",
+                  "state": "equal"
+                },
+                {
+                  "key": "f3",
+                  "kind": "city",
+                  "state": "hidden"
+                }
+              ],
+              "stableReads": 2,
+              "count": 1,
+              "outcome": "unknown",
+              "sameIdentity": true,
+              "reason": "hidden-fields"
+            },
+            {
+              "initial": "observed",
+              "initialCount": 1,
+              "gesture": "click",
+              "repeat": 2,
+              "level": "rest",
+              "fields": [
+                {
+                  "key": "f1",
+                  "kind": "name",
+                  "state": "equal"
+                },
+                {
+                  "key": "f2",
+                  "kind": "email",
+                  "state": "equal"
+                },
+                {
+                  "key": "f3",
+                  "kind": "city",
+                  "state": "hidden"
+                }
+              ],
+              "stableReads": 2,
+              "count": 1,
+              "outcome": "unknown",
+              "sameIdentity": true,
+              "reason": "hidden-fields"
+            },
+            {
+              "initial": "observed",
+              "initialCount": 1,
+              "gesture": "type",
+              "repeat": 1,
+              "level": "rest",
+              "fields": [
+                {
+                  "key": "f1",
+                  "kind": "name",
+                  "state": "equal"
+                },
+                {
+                  "key": "f2",
+                  "kind": "email",
+                  "state": "equal"
+                },
+                {
+                  "key": "f3",
+                  "kind": "city",
+                  "state": "hidden"
+                }
+              ],
+              "stableReads": 2,
+              "count": 1,
+              "outcome": "unknown",
+              "sameIdentity": true,
+              "reason": "hidden-fields"
+            },
+            {
+              "initial": "observed",
+              "initialCount": 1,
+              "gesture": "type",
+              "repeat": 2,
+              "level": "rest",
+              "fields": [
+                {
+                  "key": "f1",
+                  "kind": "name",
+                  "state": "equal"
+                },
+                {
+                  "key": "f2",
+                  "kind": "email",
+                  "state": "equal"
+                },
+                {
+                  "key": "f3",
+                  "kind": "city",
+                  "state": "hidden"
+                }
+              ],
+              "stableReads": 2,
+              "count": 1,
+              "outcome": "unknown",
+              "sameIdentity": true,
+              "reason": "hidden-fields"
+            },
+            {
+              "initial": "observed",
+              "initialCount": 1,
+              "gesture": "enter-field",
+              "repeat": 1,
+              "level": "rest",
+              "fields": [
+                {
+                  "key": "f1",
+                  "kind": "name",
+                  "state": "equal"
+                },
+                {
+                  "key": "f2",
+                  "kind": "email",
+                  "state": "equal"
+                },
+                {
+                  "key": "f3",
+                  "kind": "city",
+                  "state": "hidden"
+                }
+              ],
+              "stableReads": 2,
+              "count": 1,
+              "outcome": "unknown",
+              "sameIdentity": true,
+              "reason": "hidden-fields"
+            },
+            {
+              "initial": "observed",
+              "initialCount": 1,
+              "gesture": "enter-field",
+              "repeat": 2,
+              "level": "rest",
+              "fields": [
+                {
+                  "key": "f1",
+                  "kind": "name",
+                  "state": "equal"
+                },
+                {
+                  "key": "f2",
+                  "kind": "email",
+                  "state": "equal"
+                },
+                {
+                  "key": "f3",
+                  "kind": "city",
+                  "state": "hidden"
+                }
+              ],
+              "stableReads": 2,
+              "count": 1,
+              "outcome": "unknown",
+              "sameIdentity": true,
+              "reason": "hidden-fields"
+            }
+          ],
+          "status": "partial"
+        }
+      }
+    ]
+  },
+  "after": {
+    "schema": "humantest/recheck-v1",
+    "lookup": true,
+    "version": "0.2.0",
+    "language": "fr",
+    "generatedAt": "2026-12-25T11:24:43.356Z",
+    "initialAt": "2026-12-25T11:24:41.224Z",
+    "elapsedMs": 1381,
+    "attempts": 8,
+    "reads": 16,
+    "status": "issues",
+    "results": [
+      {
+        "gesture": "click",
+        "repeat": 1,
+        "level": "sqlite",
+        "fields": [
+          {
+            "key": "f1",
+            "kind": "name",
+            "state": "equal"
+          },
+          {
+            "key": "f2",
+            "kind": "email",
+            "state": "equal"
+          },
+          {
+            "key": "f3",
+            "kind": "city",
+            "state": "equal"
+          }
+        ],
+        "stableReads": 2,
+        "count": 1,
+        "outcome": "found",
+        "prior": "observed"
+      },
+      {
+        "gesture": "click",
+        "repeat": 2,
+        "level": "sqlite",
+        "fields": [
+          {
+            "key": "f1",
+            "kind": "name",
+            "state": "equal"
+          },
+          {
+            "key": "f2",
+            "kind": "email",
+            "state": "equal"
+          },
+          {
+            "key": "f3",
+            "kind": "city",
+            "state": "equal"
+          }
+        ],
+        "stableReads": 2,
+        "count": 1,
+        "outcome": "found",
+        "prior": "observed"
+      },
+      {
+        "gesture": "type",
+        "repeat": 1,
+        "level": "sqlite",
+        "fields": [
+          {
+            "key": "f1",
+            "kind": "name",
+            "state": "equal"
+          },
+          {
+            "key": "f2",
+            "kind": "email",
+            "state": "equal"
+          },
+          {
+            "key": "f3",
+            "kind": "city",
+            "state": "different"
+          }
+        ],
+        "stableReads": 2,
+        "count": 1,
+        "outcome": "changed",
+        "prior": "observed"
+      },
+      {
+        "gesture": "type",
+        "repeat": 2,
+        "level": "sqlite",
+        "fields": [
+          {
+            "key": "f1",
+            "kind": "name",
+            "state": "equal"
+          },
+          {
+            "key": "f2",
+            "kind": "email",
+            "state": "equal"
+          },
+          {
+            "key": "f3",
+            "kind": "city",
+            "state": "different"
+          }
+        ],
+        "stableReads": 2,
+        "count": 1,
+        "outcome": "changed",
+        "prior": "observed"
+      },
+      {
+        "gesture": "enter-button",
+        "repeat": 1,
+        "level": "sqlite",
+        "fields": [
+          {
+            "key": "f1",
+            "kind": "name",
+            "state": "equal"
+          },
+          {
+            "key": "f2",
+            "kind": "email",
+            "state": "equal"
+          },
+          {
+            "key": "f3",
+            "kind": "city",
+            "state": "equal"
+          }
+        ],
+        "stableReads": 2,
+        "count": 1,
+        "outcome": "found",
+        "prior": "inconclusive"
+      },
+      {
+        "gesture": "enter-button",
+        "repeat": 2,
+        "level": "sqlite",
+        "fields": [
+          {
+            "key": "f1",
+            "kind": "name",
+            "state": "equal"
+          },
+          {
+            "key": "f2",
+            "kind": "email",
+            "state": "equal"
+          },
+          {
+            "key": "f3",
+            "kind": "city",
+            "state": "equal"
+          }
+        ],
+        "stableReads": 2,
+        "count": 1,
+        "outcome": "found",
+        "prior": "inconclusive"
+      },
+      {
+        "gesture": "enter-field",
+        "repeat": 1,
+        "level": "sqlite",
+        "fields": [
+          {
+            "key": "f1",
+            "kind": "name",
+            "state": "equal"
+          },
+          {
+            "key": "f2",
+            "kind": "email",
+            "state": "equal"
+          },
+          {
+            "key": "f3",
+            "kind": "city",
+            "state": "equal"
+          }
+        ],
+        "stableReads": 2,
+        "count": 1,
+        "outcome": "found",
+        "prior": "observed"
+      },
+      {
+        "gesture": "enter-field",
+        "repeat": 2,
+        "level": "sqlite",
+        "fields": [
+          {
+            "key": "f1",
+            "kind": "name",
+            "state": "equal"
+          },
+          {
+            "key": "f2",
+            "kind": "email",
+            "state": "equal"
+          },
+          {
+            "key": "f3",
+            "kind": "city",
+            "state": "equal"
+          }
+        ],
+        "stableReads": 2,
+        "count": 1,
+        "outcome": "found",
+        "prior": "observed"
+      }
+    ]
+  },
+  "witness": {
+    "observations": [
+      {
+        "gesture": "click",
+        "repeat": 1,
+        "code": 204,
+        "rows": 1,
+        "cityMatch": true
+      },
+      {
+        "gesture": "click",
+        "repeat": 2,
+        "code": 204,
+        "rows": 1,
+        "cityMatch": true
+      },
+      {
+        "gesture": "type",
+        "repeat": 1,
+        "code": 204,
+        "rows": 1,
+        "cityMatch": false
+      },
+      {
+        "gesture": "type",
+        "repeat": 2,
+        "code": 204,
+        "rows": 1,
+        "cityMatch": false
+      },
+      {
+        "gesture": "enter-button",
+        "repeat": 1,
+        "code": 500,
+        "rows": 1,
+        "cityMatch": true
+      },
+      {
+        "gesture": "enter-button",
+        "repeat": 2,
+        "code": 500,
+        "rows": 1,
+        "cityMatch": true
+      },
+      {
+        "gesture": "enter-field",
+        "repeat": 1,
+        "code": 204,
+        "rows": 1,
+        "cityMatch": true
+      },
+      {
+        "gesture": "enter-field",
+        "repeat": 2,
+        "code": 204,
+        "rows": 1,
+        "cityMatch": true
+      }
+    ],
+    "submissions": 8,
+    "extraSubmissions": 0,
+    "webReads": 58
+  }
+}

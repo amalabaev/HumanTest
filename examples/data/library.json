@@ -1,0 +1,53 @@
+{
+  "engineSHA256": "7712ff42eaac8de20019aba4455f2b4a5896ff8fb249969de2e27455c295b628",
+  "version": "0.2.0",
+  "node": "24.19.0",
+  "chromium": "153.0.8010.12",
+  "rounds": 2,
+  "messageOnly": {
+    "confirmationVisible": true,
+    "posts": 1,
+    "stored": 1,
+    "omittedAt": [
+      1
+    ]
+  },
+  "before": {
+    "status": "issues",
+    "visible": 8,
+    "conforming": 6,
+    "extraSubmissions": 0,
+    "posts": 8,
+    "stored": 8,
+    "omittedAt": [
+      7,
+      8
+    ]
+  },
+  "after": {
+    "status": "pass",
+    "visible": 8,
+    "conforming": 8,
+    "extraSubmissions": 0,
+    "posts": 8,
+    "stored": 8,
+    "omittedAt": []
+  },
+  "replayBefore": {
+    "code": 1,
+    "regressionSHA256": "9d7688d6cc6beaf60a5f85780d959ab097e4f25769dcb4c63a0ac0041763d94d",
+    "posts": 8,
+    "stored": 8,
+    "omittedAt": [
+      7,
+      8
+    ]
+  },
+  "replayAfter": {
+    "code": 0,
+    "regressionSHA256": "9d7688d6cc6beaf60a5f85780d959ab097e4f25769dcb4c63a0ac0041763d94d",
+    "posts": 8,
+    "stored": 8,
+    "omittedAt": []
+  }
+}
