@@ -4,7 +4,7 @@ Le banc reprend les 110 cas de l’audit indépendant des sauvegardes. Il mesure
 
 ## Exécution
 
-Depuis la racine du projet, avec Node.js 22.13 ou plus récent et le Chromium de HumanTest déjà installé, vérifier le moteur puis choisir une commande. En cas de dépendance manquante, voir la [préparation de HumanTest](../../README.md#installer-le-skill).
+Depuis la racine du projet, avec Node.js 22.13 ou plus récent et le Chromium de HumanTest déjà installé, vérifier le moteur puis choisir une commande. En cas de dépendance manquante, voir la [préparation de HumanTest](../../README.fr.md#installer-le-skill).
 
 ```sh
 node skills/humantest/scripts/humantest.cjs doctor --json

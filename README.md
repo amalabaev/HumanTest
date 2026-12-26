@@ -1,107 +1,76 @@
-# HumanTest
+# <img src="skills/humantest/assets/humantest.svg" width="35" height="35" alt=""> HumanTest
 
-[**Télécharger le skill**](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.1/HumanTest-0.2.0-skill.zip) · [Démo de 23 s](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.1/HumanTest-0.2.0-fr.mp4) · [Bêta 0.2.0 et kit complet](https://github.com/amalabaev/HumanTest/releases/tag/v0.2.0-beta.1) · [English](README.en.md)
+**Did your web form actually save the right data?** HumanTest is a skill for coding agents and a local Playwright CLI. It tries four ways to submit a form, finds where to read the data back and compares what you typed with what the app stored.
 
-**Le bouton affiche « Enregistré ». Combien de fiches ont réellement été créées, et avec quelles valeurs ?**
+[![Beta 2](docs/media/version.svg)](https://github.com/amalabaev/HumanTest/releases/tag/v0.2.0-beta.2)
+[![Tests on Windows](docs/media/tests.svg)](docs/validation.md#beta-2)
+[![Node.js minimum](docs/media/node.svg)](README.en.md#install)
+[![Agent Skills](docs/media/agents.svg)](docs/plugins.md)
+[![MIT license](docs/media/license.svg)](LICENSE)
 
-HumanTest est un skill pour les agents de code et un outil local en ligne de commande. Sur une application web de test, il remplit un formulaire, compare le clic et la touche Entrée, puis recherche lui-même une source où relire les données. Il sépare la saisie prévue, les valeurs envoyées et les valeurs retrouvées.
+### [Try the interactive demo](https://amalabaev.github.io/HumanTest/) · [Download the skill](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-skill.zip) · [Français](README.fr.md)
 
-[Comment ça marche](docs/architecture.md) · [Résultats mesurés](docs/mesures.md) · [Reproduire les essais](docs/validation.md) · [Changements](CHANGELOG.md)
+## Install in a Codex project
 
-## Installer le skill
-
-Avec **Node.js 22.13 ou plus récent** et npm, extrais l’archive légère et exécute cette commande depuis le dossier qui contient `humantest`.
-
-```sh
-node humantest/scripts/install.cjs --lang fr
-```
-
-Depuis les sources, le chemin est `node skills/humantest/scripts/install.cjs --lang fr`. L’installateur copie le skill dans `$CODEX_HOME/skills/humantest` ou `~/.codex/skills/humantest`. Il conserve toute installation différente. Le moteur Playwright 1.63.0 utilise un cache séparé et Chromium en mode sans interface. Le premier lancement peut télécharger ces dépendances.
-
-- `--offline` utilise uniquement les caches npm et Chromium disponibles.
-- `--files-only` copie les fichiers sans préparer le navigateur.
-- `--skills-dir <dossier>` choisit un autre dossier parent de skills. L’installateur y crée `humantest`.
-
-Dans un nouveau chat, avec une application de test isolée et déjà lancée, écris par exemple ce message.
-
-> $humantest Vérifie que le formulaire d’ajout de contact du projet garde les bonnes valeurs une seule fois, au clic et avec Entrée. Tu peux créer des fiches fictives dans cet environnement jetable. Fournis le rapport et un test de régression.
-
-L’agent peut partir du dossier, de l’URL d’un formulaire ou d’un test Playwright existant. Il n’a besoin ni d’un fichier de configuration HumanTest ni d’une requête SQL écrite pour l’application.
-
-Si la base SQLite du projet est dédiée aux tests et que tu acceptes sa lecture, précise-le dans la demande. Le moteur recherche alors le fichier admissible et les colonnes qui correspondent à la saisie. Une application peut présenter la bonne valeur sur le web tout en stockant une autre valeur. Le [cas des exposants](benchmarks/projection/README.md) montre cette limite sur huit fiches après redémarrage.
-
-## Essayer sans toucher à un projet
-
-Après l’installation, lance cet exemple depuis le dossier qui contient `humantest` dans l’archive légère.
+Use a fresh test repository with Git, npm and Node.js 22.20+. Choose project scope if prompted.
 
 ```sh
-node humantest/scripts/example.cjs --lang fr
+npx skills add amalabaev/HumanTest --skill humantest -a codex
 ```
 
-Le script crée un annuaire temporaire et donne au moteur uniquement le dossier de l’application. Le bilan `index.html` permet de passer du contrôle web à la relecture SQLite. Deux villes sont incorrectes et deux autres fiches sont présentes malgré une réponse 500. Le script vérifie les résultats avec le journal du serveur, ferme l’application et retire les données de démonstration. L’option `--out <nouveau-dossier>` choisit où conserver le bilan.
+[![HumanTest finds a saved row despite HTTP 500, then checks eight submissions in SQLite and catches two wrong cities without resubmitting the form.](docs/media/humantest.gif)](https://amalabaev.github.io/HumanTest/?source=sqlite#annuaire)
 
-Ces commandes utilisent les démonstrations intégrées. Chacune lance puis ferme ses propres services locaux. Depuis une archive légère, remplace `skills/humantest` par `humantest`.
+**See the results in your browser.** [Switch from Click to Enter](https://amalabaev.github.io/HumanTest/?gesture=click#demo) to see one contact turn into two. In the [directory example](https://amalabaev.github.io/HumanTest/#annuaire), switch from Web to SQLite to reveal two wrong cities. The demo replays recorded tests. It never connects to your app.
+
+### Run the example locally
+
+From the same project folder, run the following commands. First use may download Playwright and headless Chromium. The runner needs no AI API key.
 
 ```sh
-node skills/humantest/scripts/humantest.cjs setup --lang fr
-node skills/humantest/scripts/humantest.cjs demo doublon --lang fr
-node skills/humantest/scripts/humantest.cjs demo erreur --lang fr
-node skills/humantest/scripts/humantest.cjs demo restart --lang fr
+node .agents/skills/humantest/scripts/humantest.cjs setup --lang en
+node .agents/skills/humantest/scripts/example.cjs --lang en
 ```
 
-Dans `doublon`, Entrée dans un champ crée deux fiches. Dans `erreur`, le serveur a déjà enregistré la fiche quand il renvoie une erreur 500. Dans `restart`, deux serveurs s’arrêtent et redémarrent. Seule la table sur disque conserve les fiches. Les rapports HTML fonctionnent hors ligne.
+Open the printed `index.html` path. The disposable app deliberately saves two wrong cities. Expect **8 records found, 6 matching, 2 incorrect cities, 0 resubmissions**.
 
-## Tester une application
+<details>
+<summary><b>Prefer one command after downloading the ZIP?</b> · Codex user install · Node.js 22.13+</summary>
 
-Utilise uniquement une application locale de confiance, isolée des données réelles, des comptes, des paiements et des services de messagerie. Un serveur local peut lui-même contacter un service externe. **Les fiches créées restent dans l’application.** HumanTest ne supprime rien dans la cible.
-
-Depuis ce dépôt, remplace l’adresse par celle du formulaire de création.
+Choose one installation method. For a user-wide install, extract the [portable ZIP](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-skill.zip). Run this in the folder containing `humantest`.
 
 ```sh
-node skills/humantest/scripts/humantest.cjs plan http://127.0.0.1:3000/contacts/new --lang fr
-node skills/humantest/scripts/humantest.cjs check http://127.0.0.1:3000/contacts/new --test-data --proof --lang fr
+node humantest/scripts/install.cjs --demo --lang en
 ```
 
-| Besoin | Utilisation |
+This installs the skill for your Codex user, prepares the browser and runs the same example. Omit `--demo` to skip the example. The installer preserves a different existing installation. [Installer options](README.en.md#install)
+
+</details>
+
+[Claude Code](docs/plugins.md#claude-code) · [GitHub Copilot CLI](docs/plugins.md#github-copilot-cli) · [Codex CLI](docs/plugins.md#codex-cli) · [Cursor](docs/plugins.md#cursor) · [Offline demo kit](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-kit.zip)
+
+## Ask your agent
+
+Start a trusted, disposable local app. In a new Codex chat, try this prompt.
+
+> $humantest Check whether adding a contact creates exactly one record with the right values on click and Enter. You may create synthetic contacts in this disposable test app. Give me the HTML report and a Playwright regression test.
+
+Start from a **project folder, local form URL or Playwright test**. No project-specific field map or SQL query is required. HumanTest looks for list pages, REST or GraphQL reads, browser storage and, with permission, a small test SQLite database.
+
+> [!IMPORTANT]
+> A normal check can submit up to eight times. Records stay in your app. Use an isolated test environment with no shared data, real accounts, payments or outbound messages. Keep private checkpoints and raw reports out of Git.
+
+## What can go wrong after “Saved”?
+
+| What the user sees | What HumanTest found in the example |
 | --- | --- |
-| Retrouver le formulaire | Donne le chemin du projet à `inspect` puis à `plan`. Le serveur doit déjà être lancé. |
-| Fournir le contexte du projet | Ajoute `--project <dossier>` à une URL pour identifier les lectures déclarées dans les sources. |
-| Vérifier une base de test autorisée | Ajoute `--sqlite` au dossier du projet ou à l’URL avec `--project`. Le fichier, la table et les colonnes sont découverts automatiquement dans le périmètre admissible. |
-| Vérifier les mêmes fiches plus tard | Ajoute `--checkpoint` à `check` puis utilise `recheck <cible> --from <dossier-initial>` avec le même périmètre. Aucune nouvelle soumission. |
-| Contrôler après coup un champ masqué | Avec les marqueurs et l’autorisation de lire la base de test, utilise `recheck <cible> --from <dossier-initial> --sqlite`. Pour une URL ou un fichier de test, ajoute `--project .` depuis le projet. |
-| Économiser le contexte de l’agent | Utilise `--summary` avec `check` et `recheck`. Les rapports HTML et JSON détaillés restent dans le dossier de sortie. |
-| Empêcher le retour d’un défaut | Ajoute `--proof` pour obtenir `regression.cjs`, `regression.spec.cjs` et les instructions de relance. |
+| [One press of Enter](https://amalabaev.github.io/HumanTest/#demo) | Two contacts appeared. Clicking saved one. |
+| [HTTP 500](https://amalabaev.github.io/HumanTest/?source=sqlite#annuaire) | Both failed requests left a row. Retrying could create duplicates. |
+| [“Book added”](https://amalabaev.github.io/HumanTest/#bibliotheque) | Two books lost the publisher. The same exported test failed before the fix and passed after it. |
+| [Two rows before restart](https://amalabaev.github.io/HumanTest/examples/en/restart/index.html) | Both survived on disk. Neither survived in the temporary table. |
 
-Le réglage courant exécute quatre gestes deux fois, dans des profils Chromium neufs. Le contrôle peut donc créer huit fiches, davantage en cas de doublon. Il observe environ 3,2 secondes par geste et attend une stabilisation de 640 ms. Si plusieurs fiches sont vérifiables côté serveur, une nouvelle session les recherche ensemble. Le mode `--quick` écourte certaines observations et omet cette dernière étape.
+A missing field or conflicting read can leave a result **partial**. The report identifies the source and time of each observation. Use a private checkpoint to check the same records later without submitting again.
 
-### Retrouver la ville que l’API ne montre pas
+[CLI guide](README.en.md) · [How discovery works](skills/humantest/references/discovery.md) · [Evidence levels](skills/humantest/references/persistence.md) · [Measurements](docs/mesures.json) · [MIT license](LICENSE)
 
-Dans un projet de test déjà lancé, l’API peut afficher le nom et le courriel, sans donner la ville. Voici un exemple avec le dossier courant comme seul point de départ. Exécute la deuxième commande uniquement si tu peux lire la base SQLite de test.
-
-```sh
-node "<chemin du skill>/scripts/humantest.cjs" check . --test-data --checkpoint --summary --out .humantest/web
-node "<chemin du skill>/scripts/humantest.cjs" recheck . --from .humantest/web --sqlite --lang fr --out .humantest/base
-```
-
-Dans l’annuaire fourni, la nouvelle session web relit partiellement six fiches. Deux autres envois ont reçu une erreur HTTP 500. La deuxième commande retrouve les huit fiches dans SQLite sans nouvel envoi. Six sont conformes et deux ont une ville incorrecte. Les deux erreurs 500 ont bien laissé une fiche chacune. Réessayer pourrait créer des doublons.
-
-Même sans liste web accessible, des marqueurs transmis peuvent suffire à retrouver les fiches en base. Ce premier accès à la base vérifie les valeurs présentes au moment de la relecture. Il ne permet pas de mesurer la croissance de la table pendant l’essai. Passe à `--from` le dossier initial ou son fichier `checkpoint.private.json`. Garde ce fichier en local.
-
-Pour reproduire cet exemple depuis les sources préparées, lance `node skills/humantest/scripts/example.cjs --lang fr`. La commande `npm run smoke` en donne une version courte en terminal.
-
-## Interpréter le rapport
-
-Le code de sortie de `check` vaut `0` pour un résultat conforme ou un avertissement, `1` pour une anomalie, `2` pour un résultat partiel et `3` pour une erreur de lancement. Un double envoi avec une seule fiche retrouvée reste un avertissement. Le test strict produit par `--proof` échoue aussi dans ce cas. La commande `demo` permet d’examiner des défauts intentionnels.
-
-Un résultat positif porte sur les champs visibles, une source et une durée. Une liste filtrée, un champ absent, une réponse optimiste ou une lecture contradictoire peuvent empêcher la conclusion. Le stockage du navigateur, l’API et le disque apportent des preuves différentes. Si toutes les lectures mentent de la même façon, un contrôle HTTP seul peut être trompé.
-
-Dans `freshSession`, `visible` compte les essais dont le marqueur a été retrouvé. `found` compte les essais avec une seule fiche conforme. Une valeur déjà erronée au premier passage peut rester différente à la relecture. Un marqueur encore absent reste indéterminé s’il n’a jamais été vu. Après une erreur réseau, vérifie les fiches avant de réessayer.
-
-Lis le [guide du skill](skills/humantest/SKILL.md), les [vérifications de persistance](skills/humantest/references/persistence.md) et les [commandes de validation](docs/validation.md). Pour développer, utilise `npm ci --ignore-scripts`, `npm run build`, `node skills/humantest/scripts/humantest.cjs setup` puis `npm run check`.
-
-## Licence
-
-HumanTest est distribué sous [licence MIT](LICENSE), y compris la bêta `v0.2.0-beta.1`. Les archives de cette première bêta sont accompagnées d’un fichier de licence séparé.
-
-Les versions construites depuis ce dépôt incluent la licence et les notices des dépendances dans [THIRD-PARTY.txt](skills/humantest/scripts/THIRD-PARTY.txt). Ce fichier accompagne le skill et les tests de régression exportés.
+**Found a case we missed?** [Report it in English or French](https://github.com/amalabaev/HumanTest/issues/new?template=bug_report.md) with a minimal example using invented data.
 

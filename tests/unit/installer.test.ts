@@ -75,16 +75,80 @@ test('installer refuses non-local or invalid inputs without creating a target', 
   const { home, install, source } = temporary(t);
   for (const args of [
     ['--offline', '--files-only'],
+    ['--demo', '--files-only'],
     ['--skills-dir', '//unavailable/share'],
     ['--force'],
     ['--lang', 'other'],
   ])
     assert.equal(install(...args).status, 3);
-  assert.equal(install('--help', '--lang', 'fr').status, 0);
+  const help = install('--help', '--lang', 'fr');
+  assert.equal(help.status, 0);
+  assert.match(help.stdout, /--demo .*Rapport HTML/);
+  assert.match(install('--help', '--lang', 'en').stdout, /--demo .*HTML report/);
   assert.equal(existsSync(home), false);
   rmSync(join(source, 'scripts/THIRD-PARTY.txt'));
   assert.equal(install('--files-only').status, 3);
   assert.equal(existsSync(home), false);
+});
+
+test('demo runs from the installed copy after setup and keeps reports in the caller directory', (t) => {
+  const { root, source, target, install } = temporary(t);
+  // Use a disposable archive so the unit test requires neither a browser nor a network connection.
+  writeFileSync(join(source, 'scripts/humantest.cjs'), "console.log(process.argv.slice(2).join(' '))");
+  writeFileSync(
+    join(source, 'scripts/example.cjs'),
+    "console.log('example ' + process.argv.slice(2).join(' '), __filename, process.cwd())",
+  );
+  const run = install('--demo', '--offline', '--lang', 'fr');
+  assert.equal(run.status, 0, run.stderr);
+  assert.match(run.stdout, /setup --lang fr --offline[\s\S]+Démo locale[\s\S]+example --lang fr /);
+  assert.ok(run.stdout.includes('example --lang fr ' + join(target, 'scripts/example.cjs') + ' ' + root));
+  const again = install('--lang', 'en');
+  assert.equal(again.status, 0, again.stderr);
+  assert.match(again.stdout, /Already installed[\s\S]+setup --lang en/);
+  assert.doesNotMatch(again.stdout, /example --lang/);
+  writeFileSync(join(target, 'SKILL.md'), 'previous beta');
+  const conflict = install('--demo', '--lang', 'en');
+  assert.equal(conflict.status, 3);
+  assert.match(conflict.stderr, /No files were replaced.*--skills-dir/);
+  assert.doesNotMatch(conflict.stdout, /setup --lang|example --lang/);
+  assert.equal(readFileSync(join(target, 'SKILL.md'), 'utf8'), 'previous beta');
+});
+
+test('demo stops on setup failure and reports a failed check without removing the skill', (t) => {
+  const { root, source, target, install, home, isolated } = temporary(t);
+  writeFileSync(join(source, 'scripts/humantest.cjs'), 'process.exitCode = 3');
+  writeFileSync(join(source, 'scripts/example.cjs'), "console.log('demo invoked'); process.exitCode = 1");
+  const failed = install('--demo', '--lang', 'en');
+  assert.equal(failed.status, 3);
+  assert.match(failed.stderr, /Run setup again/);
+  assert.doesNotMatch(failed.stdout, /demo invoked/);
+  assert.ok(existsSync(join(target, 'SKILL.md')));
+  writeFileSync(join(source, 'scripts/humantest.cjs'), 'process.exitCode = 0');
+  const other = join(root, 'other skills');
+  const args = ['--demo', '--lang', 'en', '--skills-dir', other];
+  const retry = install(...args);
+  assert.equal(retry.status, 1);
+  assert.match(retry.stderr, /still installed/);
+  assert.match(retry.stdout, /demo invoked/);
+  assert.doesNotMatch(retry.stdout, /Ready/);
+  const installed = join(other, 'humantest');
+  assert.ok(existsSync(join(installed, 'SKILL.md')));
+  const nested = spawnSync(process.execPath, [join(installed, 'scripts/install.cjs'), ...args], {
+    env: { ...process.env, CODEX_HOME: home, HUMANTEST_HOME: isolated },
+    cwd: join(installed, 'scripts'),
+    encoding: 'utf8',
+    windowsHide: true,
+    timeout: 12000,
+  });
+  assert.equal(nested.status, 3);
+  assert.match(nested.stderr, /outside the installed skill/);
+  assert.doesNotMatch(nested.stdout, /demo invoked/);
+  symlinkSync(installed, join(root, '.humantest'), process.platform === 'win32' ? 'junction' : 'dir');
+  const redirected = install(...args);
+  assert.equal(redirected.status, 3);
+  assert.match(redirected.stderr, /\.humantest/);
+  assert.doesNotMatch(redirected.stdout, /demo invoked/);
 });
 
 test('the isolated example works from an installed skill and protects prior reports', (t) => {

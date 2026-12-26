@@ -28,10 +28,19 @@ const t = (a, b) => (fr ? a : b);
 const info = () =>
   [
     'HumanTest · ' + t('Installation locale', 'Local installation'),
-    '  node humantest/scripts/install.cjs [--lang fr|en] [--skills-dir <dir>] [--offline | --files-only]',
+    '  node humantest/scripts/install.cjs [--demo] [--lang fr|en] [--skills-dir <dir>] [--offline | --files-only]',
+    t(
+      'Par défaut, prépare Playwright et Chromium avec téléchargement si nécessaire.',
+      'By default, set up Playwright and Chromium, downloading them if needed.',
+    ),
+    '  --demo        ' +
+      t(
+        'Tester une application locale temporaire après installation. Rapport HTML dans .humantest/.',
+        'Test a temporary local app after setup. Save the HTML report in .humantest/.',
+      ),
     '  --skills-dir  ' +
       t(
-        'Dossier parent des skills. Le défaut est CODEX_HOME/skills ou ~/.codex/skills.',
+        'Dossier parent des skills. Par défaut, CODEX_HOME/skills ou ~/.codex/skills.',
         'Parent folder. Defaults to CODEX_HOME/skills or ~/.codex/skills.',
       ),
     '  --offline     ' +
@@ -41,8 +50,8 @@ const info = () =>
       ),
     '  --files-only  ' +
       t(
-        'Copier les fichiers sans installer le moteur ni le navigateur.',
-        'Copy the files without setting up the engine or the browser.',
+        'Copier les fichiers sans installer le moteur ni le navigateur. Incompatible avec --demo.',
+        'Skip engine and browser setup. Cannot be combined with --demo.',
       ),
     t('Un dossier humantest différent est conservé.', 'A differing humantest directory is preserved.'),
   ].join('\n');
@@ -76,6 +85,7 @@ function main() {
       strict: true,
       options: {
         'skills-dir': { type: 'string' },
+        demo: { type: 'boolean' },
         offline: { type: 'boolean' },
         'files-only': { type: 'boolean' },
         lang: { type: 'string' },
@@ -98,7 +108,11 @@ function main() {
     fail('Node.js 22.13 ou plus récent est requis.', 'Use Node.js 22.13 or later.');
   const folder =
     args['skills-dir'] ?? path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), 'skills');
-  if (!folder.trim() || /^[\\/]{2}|[\r\n\0]/.test(folder) || (args.offline && args['files-only']))
+  if (
+    !folder.trim() ||
+    /^[\\/]{2}|[\r\n\0]/.test(folder) ||
+    ((args.offline || args.demo) && args['files-only'])
+  )
     throw new InstallError(info());
   const source = path.resolve(__dirname, '..');
   const parent = path.resolve(folder);
@@ -114,8 +128,8 @@ function main() {
   if (!directory(parent)) fs.mkdirSync(parent, { recursive: true, mode: 0o700 });
   const occupied = () =>
     fail(
-      'Une autre version de HumanTest existe déjà. Aucun fichier remplacé.',
-      'A different HumanTest installation already exists. No files were replaced.',
+      'Une autre version de HumanTest existe déjà. Aucun fichier remplacé. Pour un essai séparé, utilise --skills-dir avec un autre dossier.',
+      'A different HumanTest installation already exists. No files were replaced. For a separate trial, use --skills-dir with another folder.',
     );
   const existed = directory(target);
   if (existed) {
@@ -153,22 +167,53 @@ function main() {
   if (args['files-only']) return 0;
   // Running setup from the destination ensures the result works without
   // a checkout or node_modules in the source project.
+  const language = ['--lang', fr ? 'fr' : 'en'];
+  const options = { windowsHide: true, shell: false, stdio: 'inherit' };
   const run = spawnSync(
     process.execPath,
     [
       path.join(target, 'scripts', 'humantest.cjs'),
       'setup',
-      '--lang',
-      fr ? 'fr' : 'en',
+      ...language,
       ...(args.offline ? ['--offline'] : []),
     ],
-    { cwd: target, windowsHide: true, shell: false, stdio: 'inherit' },
+    { ...options, cwd: target },
   );
   if (run.error || run.status !== 0)
     fail(
       'Les fichiers sont installés. Relance setup pour préparer le moteur.',
       'Files are installed. Run setup again to prepare the engine.',
     );
+  if (args.demo) {
+    // Keep reports in the caller's directory, outside the reviewed skill files.
+    const relative = path.relative(fs.realpathSync(target), fs.realpathSync('.'));
+    if (!path.isAbsolute(relative) && relative !== '..' && !relative.startsWith('..' + path.sep))
+      fail(
+        'Skill installé. Relance --demo depuis un dossier extérieur au skill installé.',
+        'Skill installed. Run --demo from outside the installed skill directory.',
+      );
+    const reports = fs.lstatSync('.humantest', { throwIfNoEntry: false });
+    if (reports && (!reports.isDirectory() || reports.isSymbolicLink()))
+      fail(
+        'Skill installé. Relance --demo depuis un dossier où .humantest est absent ou un dossier ordinaire.',
+        'Skill installed. Run --demo where .humantest is absent or a regular directory.',
+      );
+    console.log(t('Démo locale · deux erreurs volontaires', 'Local demo · two intentional bugs'));
+    const demo = spawnSync(
+      process.execPath,
+      [path.join(target, 'scripts', 'example.cjs'), ...language],
+      options,
+    );
+    if (demo.error || demo.status !== 0) {
+      console.error(
+        t(
+          'Le skill reste installé. Relance la commande avec --demo pour réessayer.',
+          'The skill is still installed. Repeat the command with --demo to retry.',
+        ),
+      );
+      return demo.status === 1 ? 1 : 3;
+    }
+  }
   console.log(t('Prêt. Utilise $humantest dans un nouveau chat.', 'Ready. Use $humantest in a new chat.'));
   return 0;
 }

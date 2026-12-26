@@ -5,10 +5,17 @@
   const flags = all('[data-en]').map((node) => [node, node.textContent, node.dataset.en]);
   const t = (fr, en) => (language === 'fr' ? fr : en);
   const languageButton = $('language');
-  let language = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'fr';
-  let gesture = 'enter-field';
-  let scenario = 'doublon';
-  let lookup = 'web';
+  const online = Boolean($('install-methods'));
+  const query = new URLSearchParams(location.search);
+  const fromQuery = (key, choices, fallback) => (choices.includes(query.get(key)) ? query.get(key) : fallback);
+  let language = fromQuery('lang', ['fr', 'en'], online ? 'en' : 'fr');
+  let method = online ? fromQuery('install', ['skills', 'zip'], 'skills') : 'zip';
+  let gesture = fromQuery(
+    'gesture',
+    all('[data-gesture]').map((b) => b.dataset.gesture),
+    'enter-field',
+  );
+  let lookup = fromQuery('source', ['web', 'sqlite'], 'web');
   const cases = [
     ['doublon', 'Double création', 'Duplicate creation'],
     ['dedoublonne', 'Deux envois, une fiche', 'Two sends, one record'],
@@ -23,9 +30,62 @@
     ['incomplet', 'Lecture indisponible', 'Read unavailable'],
     ['contacts', 'Cas de référence', 'Baseline'],
   ];
+  let scenario = fromQuery(
+    'case',
+    cases.map(([id]) => id),
+    'doublon',
+  );
+  // Only public scenario identifiers belong in shareable URLs.
+  function share() {
+    if (!online || !/^https?:$/.test(location.protocol)) return;
+    const url = new URL(location.pathname, location.origin);
+    if (language !== 'en') url.searchParams.set('lang', language);
+    if (scenario !== 'doublon') url.searchParams.set('case', scenario);
+    if (gesture !== 'enter-field') url.searchParams.set('gesture', gesture);
+    if (lookup !== 'web') url.searchParams.set('source', lookup);
+    if (method !== 'skills') url.searchParams.set('install', method);
+    url.hash = location.hash;
+    history.replaceState(null, '', url);
+  }
+  function install() {
+    const zip = method === 'zip';
+    for (const b of all('[data-method]')) b.setAttribute('aria-pressed', String(b.dataset.method === method));
+    if (online)
+      $('install-methods').setAttribute('aria-label', t('Mode d’installation', 'Installation method'));
+    $('step-one').textContent = zip
+      ? t('Extrais le ZIP et lance le test', 'Unzip the skill and run the test')
+      : t('Ajoute le skill au projet', 'Add the skill to your project');
+    $('install-hint').textContent = zip
+      ? t(
+          'Avec Node.js 22.13+ et npm, ouvre un terminal dans le dossier qui contient humantest. L’installation est personnelle pour Codex.',
+          'Use Node.js 22.13+ and npm in the directory containing humantest. This installs the skill for your Codex user.',
+        )
+      : t(
+          'Avec Git, npm et Node.js 22.20+, utilise un dépôt de test neuf. Choisis le projet si la CLI le demande.',
+          'Use Git, npm and Node.js 22.20+ in a fresh test repository. Choose project scope if prompted.',
+        );
+    $('install-command').textContent = zip
+      ? 'node humantest/scripts/install.cjs --demo --lang ' + language
+      : 'npx skills add amalabaev/HumanTest --skill humantest -a codex';
+    $('step-two').textContent = zip
+      ? t('Consulte le bilan', 'Read the report')
+      : t('Prépare Chromium et lance le test', 'Set up Chromium and run the test');
+    $('demo-hint').textContent = zip
+      ? t(
+          'Pour rejouer la démo plus tard, utilise cette commande.',
+          'To repeat the demo later, use this command.',
+        )
+      : t('Exécute ces deux lignes dans le même dossier.', 'Run both lines from the same folder.');
+    $('demo-command').textContent = zip
+      ? 'node humantest/scripts/example.cjs --lang ' + language
+      : 'node .agents/skills/humantest/scripts/humantest.cjs setup --lang ' +
+        language +
+        '\nnode .agents/skills/humantest/scripts/example.cjs --lang ' +
+        language;
+  }
   const source = (key) =>
     ({
-      rest: 'API REST',
+      rest: t('API REST', 'REST API'),
       html: 'HTML',
       sqlite: 'SQLite',
       'local-storage': 'localStorage',
@@ -258,7 +318,7 @@
     $('finding').textContent = title;
     $('explanation').textContent = explanation;
     $('lab-meta').textContent =
-      fact.attempts + t(' essais identiques · ', ' matching trials · ') + source(fact.channel);
+      fact.attempts + t(' essais identiques · ', ' identical trials · ') + source(fact.channel);
     $('report').href = testFolder() + scenario + '.html';
     draw(fact);
   }
@@ -316,8 +376,7 @@
     for (const [node, fr, en] of flags) node.textContent = t(fr, en);
     for (const a of all('[data-report]')) a.href = testFolder() + a.dataset.report;
     $('scenario').replaceChildren(...cases.map(([id, fr, en]) => new Option(t(fr, en), id)));
-    $('install-command').textContent = 'node humantest/scripts/install.cjs --lang ' + language;
-    $('demo-command').textContent = 'node humantest/scripts/example.cjs --lang ' + language;
+    install();
     if (DATA.sizes.skill)
       $('archive-size').textContent = Math.round(DATA.sizes.skill / 1024) + t(' Kio', ' KiB');
     $('trial-total').textContent = DATA.attempts;
@@ -347,23 +406,46 @@
     display();
     showLookup();
   }
+  if (online) {
+    document.querySelector('.actions .primary').addEventListener('click', () => {
+      method = 'zip';
+      install();
+      share();
+      $('installer').scrollIntoView();
+    });
+    document.querySelector('.actions .secondary').addEventListener('click', () => {
+      method = 'skills';
+      install();
+      share();
+    });
+  }
+  for (const button of all('[data-method]'))
+    button.addEventListener('click', () => {
+      method = button.dataset.method;
+      install();
+      share();
+    });
   for (const button of all('[data-lookup]'))
     button.addEventListener('click', () => {
       lookup = button.dataset.lookup;
       showLookup();
+      share();
     });
   $('scenario').addEventListener('change', (event) => {
     scenario = event.target.value;
     display();
+    share();
   });
   for (const button of all('[data-gesture]'))
     button.addEventListener('click', () => {
       gesture = button.dataset.gesture;
       display();
+      share();
     });
   languageButton.addEventListener('click', () => {
     language = t('en', 'fr');
     translate();
+    share();
   });
   for (const b of all('[data-copy]'))
     b.addEventListener('click', async () => {

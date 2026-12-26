@@ -1,0 +1,14 @@
+{
+  "name": "humantest",
+  "displayName": "HumanTest",
+  "version": "0.2.0",
+  "description": "Compare click and Enter on disposable local web forms. Verify saved values, detect duplicates and export Playwright regression tests.",
+  "author": {
+    "name": "amalabaev",
+    "url": "https://github.com/amalabaev"
+  },
+  "homepage": "https://github.com/amalabaev/HumanTest",
+  "repository": "https://github.com/amalabaev/HumanTest",
+  "license": "MIT",
+  "keywords": ["playwright", "form-testing", "end-to-end-testing", "sqlite", "regression-testing"]
+}

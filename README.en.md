@@ -1,6 +1,6 @@
-# HumanTest
+# HumanTest · Detailed guide
 
-[**Download the skill**](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.1/HumanTest-0.2.0-skill.zip) · [23-second demo](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.1/HumanTest-0.2.0-en.mp4) · [0.2.0 beta and full kit](https://github.com/amalabaev/HumanTest/releases/tag/v0.2.0-beta.1) · [Français](README.md)
+[**Interactive demo**](https://amalabaev.github.io/HumanTest/) · [Download the skill](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-skill.zip) · [23-second demo](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-en.mp4) · [Beta 2 and full kit](https://github.com/amalabaev/HumanTest/releases/tag/v0.2.0-beta.2) · [Français](README.fr.md)
 
 **“Saved” appeared on screen. How many records were actually created, and which values came back?**
 
@@ -12,16 +12,25 @@ Across 16 local test apps and 128 trials per mode, an independent check found 66
 
 ## Install
 
-Use Node.js **22.13 or later** with npm. Extract the skill archive. From its parent directory, run the installer.
+For project installation, see the [quick start](README.md#install-in-a-codex-project) or [agent-specific instructions](docs/plugins.md). Pick a single method.
+
+With GitHub CLI supporting `gh skill`, you can also use this command in a fresh repository. It replaces the `npx skills add` step in the [quick start](README.md#install-in-a-codex-project). Continue with the [two Node.js commands](README.md#run-the-example-locally).
 
 ```sh
-node humantest/scripts/install.cjs --lang en
+gh skill install amalabaev/HumanTest humantest --agent codex --scope project
 ```
 
-In the source tree, use `node skills/humantest/scripts/install.cjs --lang en`. The installer copies the skill into `$CODEX_HOME/skills/humantest` or `~/.codex/skills/humantest`. It preserves a differing installation. First setup can download Playwright Core 1.63.0 into an isolated cache and install headless Chromium.
+For a user-wide Codex installation, use Node.js **22.13 or later** with npm. Extract the [skill archive](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-skill.zip). From its parent directory, run the installer.
 
+```sh
+node humantest/scripts/install.cjs --demo --lang en
+```
+
+In the source tree, use `node skills/humantest/scripts/install.cjs --demo --lang en`. The installer copies the skill into `$CODEX_HOME/skills/humantest` or `~/.codex/skills/humantest`. It preserves a differing installation. First setup can download Playwright Core 1.63.0 into an isolated cache and install headless Chromium.
+
+- `--demo` runs an isolated contact form after setup and prints the HTML report path. Omit it to install only.
 - `--offline` uses cached npm packages and Chromium.
-- `--files-only` skips runtime setup.
+- `--files-only` skips runtime setup. Use it without `--demo` or `--offline`.
 - `--skills-dir <folder>` selects another parent directory for the skill.
 
 In a new chat with your trusted local test app already running, try this prompt.
@@ -32,7 +41,7 @@ Use the local app folder, the form URL or an existing Playwright test. There is 
 
 ## Try the built-in apps first
 
-After installation, run the following example from the folder containing `humantest` in the lightweight archive.
+To repeat the example after ZIP installation, run this command from the folder containing `humantest` in the lightweight archive.
 
 ```sh
 node humantest/scripts/example.cjs --lang en

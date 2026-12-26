@@ -1,0 +1,14 @@
+{
+  "name": "humantest-tools",
+  "description": "HumanTest for local web form testing with Playwright.",
+  "owner": {
+    "name": "amalabaev"
+  },
+  "plugins": [
+    {
+      "name": "humantest",
+      "source": "./",
+      "description": "Check what a disposable local web form saves after click or Enter."
+    }
+  ]
+}

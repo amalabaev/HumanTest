@@ -1,5 +1,13 @@
 # Évolution de HumanTest
 
+## 0.2.0 · Bêta 2
+
+- L’option `--demo` de l’installateur prépare Chromium, teste un annuaire temporaire et affiche le chemin du rapport. Une installation différente reste intacte.
+- La [démo en ligne](https://amalabaev.github.io/HumanTest/?lang=fr) reprend les 96 essais de 12 formulaires. Les liens conservent le scénario, le geste, la source et la langue.
+- L’accueil en anglais, le [guide en français](README.fr.md) et le [guide des plugins](docs/plugins.md) détaillent les installations par projet ou par utilisateur.
+- Les catalogues et manifestes du dépôt réutilisent les fichiers du skill. Le moteur 0.2.0 et les mesures qui lui correspondent restent inchangés.
+- L’archive légère contient la licence MIT et les notices des dépendances. Le kit inclut les rapports consultables hors ligne.
+
 ## 0.2.0 · Version locale
 
 ### Découverte de la preuve

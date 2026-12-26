@@ -1,5 +1,13 @@
 # Reproduire la validation
 
+## Beta 2
+
+Pour la distribution `v0.2.0-beta.2`, `npm run check` a réussi sous Windows avec Node.js 24.19.0 et `HUMANTEST_TEST_CONCURRENCY=2`. Les **543 tests** sont passés sans échec ni test ignoré. Le badge du dépôt indique le résultat de cette exécution locale. Le moteur 0.2.0 conserve son empreinte.
+
+Le premier essai avec un profil Codex isolé, un cache npm vide, un nouveau dossier de navigateur et un nouveau `HUMANTEST_HOME` a installé Playwright 1.63.0 et Chromium 153.0.8010.12. La commande `node humantest/scripts/install.cjs --demo --lang fr` a retrouvé huit fiches dont deux villes erronées, sans soumission supplémentaire. Le contrôle indépendant `npm run smoke` confirme aussi les deux écritures suivies d’une erreur HTTP 500.
+
+## Périmètre
+
 Les [résultats mesurés](mesures.md) et les [compteurs JSON](mesures.json) correspondent au moteur identifié par son empreinte SHA-256. Un changement du moteur nécessite une nouvelle campagne pour le comparer à ces mesures.
 
 Les bancs utilisent des données synthétiques et des serveurs sur la boucle locale. Un test réussi peut correspondre à une anomalie volontaire que le moteur a bien identifiée ou à une conclusion partielle attendue. Les volumes ne s’additionnent pas. Des scénarios sont communs à plusieurs bancs.
@@ -87,9 +95,13 @@ Pour joindre les rapports mesurés et le guide interactif bilingue, exécuter la
 node tools/measure.cjs ../mesures
 python tools/release.py --out ../livraison-complete --lab ../mesures
 node tools/verify-guide.cjs ../livraison-complete/HumanTest-0.2.0
+node tools/pages.cjs ../livraison-complete/HumanTest-0.2.0 ../site v0.2.0-beta.2
+node tools/verify-pages.cjs ../site
 ```
 
 Le ZIP léger contient uniquement `humantest/`. Les sources sont sous `HumanTest/`. Le kit complet conserve le guide, les deux archives, les rapports bilingues, les mesures publiques et les empreintes. Le programme de publication locale vérifie les chemins, le contenu et l’empreinte de chaque entrée. Il ne déploie rien.
+
+`pages.cjs` prépare un nouveau dossier pour GitHub Pages à partir du kit vérifié. Le dernier argument désigne la version GitHub qui héberge les téléchargements. Seuls les fichiers publics prévus sont copiés. Ne publie jamais le dossier du laboratoire ni les repères privés. `verify-pages.cjs` vérifie le site sur la boucle locale. Il accepte aussi l’adresse HTTPS du site déployé.
 
 Pour tester la copie installée sans toucher au profil courant, utiliser des chemins temporaires avec `--skills-dir` et `HUMANTEST_HOME`. L’installateur refuse d’écraser une copie différente. Une fois l’archive extraite, appeler le moteur depuis un autre dossier, lancer `doctor` puis `demo restart`. Le second processus doit retrouver les deux fiches sur disque et aucune dans la table temporaire, sans effectuer de nouvelle soumission.
 

@@ -3,3 +3,5 @@
 *.cjs text eol=lf
 *.json text eol=lf
 *.zip binary
+*.gif binary
+*.png binary

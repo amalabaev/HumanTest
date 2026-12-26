@@ -29,7 +29,10 @@ MANIFEST = {
 PROJECT_FILES = {
     ".gitattributes", ".gitignore", ".prettierrc.json", ".prettierignore",
     "README.md", "README.en.md", "CHANGELOG.md", "package.json", "package-lock.json",
-    "tsconfig.json", "LICENSE",
+    "tsconfig.json", "LICENSE", "README.fr.md", "plugin.json",
+    ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
+    ".github/ISSUE_TEMPLATE/bug_report.md",
+    "docs/media/humantest.gif", "docs/media/social.png",
 }
 PROJECT_DIRS = ["benchmarks", "demo", "docs", "src", "tests", "tools"]
 IGNORE = {
@@ -85,7 +88,7 @@ def select() -> tuple[dict[str, Path], dict[str, Path]]:
     for name in PROJECT_DIRS:
         for p in members(ROOT / name):
             key = p.relative_to(ROOT).as_posix()
-            if BANNED.search(key) or (p.suffix.lower() not in SUFFIXES and p.name not in (".gitattributes", "requirements.txt")):
+            if BANNED.search(key) or (key not in PROJECT_FILES and p.suffix.lower() not in SUFFIXES and p.name not in (".gitattributes", "requirements.txt")):
                 fail(f"Unreviewed source file: {key}")
             project[key] = p
     project.update({f"skills/humantest/{key}": value for key, value in skill.items()})

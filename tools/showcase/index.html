@@ -40,19 +40,20 @@
     <a href="#preuves" data-en="Experiments">Essais</a>
     <a href="#limites" data-en="Limits">Limites</a>
   </nav>
+  <!--REPOSITORY-->
   <button type="button" id="language" lang="en" title="View in English">EN</button>
 </header>
 <main>
   <div class="wrap hero" id="intro">
     <section class="pitch" aria-labelledby="pitch-title">
-      <div class="kicker"><span class="signal"></span><span data-en="Web forms · local test">Formulaires web · test local</span></div>
+      <div class="kicker"><span class="signal"></span><span data-en="Agent skill · Web forms">Skill pour agents · Formulaires web</span></div>
       <h1 id="pitch-title"><span data-en="Saved.">Enregistré.</span><br><em data-en="Really?">Vraiment&nbsp;?</em></h1>
-      <p class="intro" data-en="HumanTest compares click with Enter. It discovers where to read the data back, counts records and checks each field against the intended input.">HumanTest compare le clic et la touche Entrée. Il trouve où relire les données, compte les fiches et vérifie chaque champ par rapport à la saisie prévue.</p>
+      <p class="intro" data-en="HumanTest checks what a form actually saved. Compare a click with pressing Enter, then see which records and fields your app returned.">HumanTest vérifie ce qu’un formulaire a enregistré. Compare le clic et la touche Entrée, puis regarde les fiches et les valeurs que ton application renvoie.</p>
       <div class="actions">
         <a class="primary" download href="HumanTest-@@VERSION@@-skill.zip"><svg class="i"><use href="#down"/></svg><span data-en="Download skill">Télécharger le skill</span><small id="archive-size"></small></a>
         <a class="secondary" href="#installer"><span data-en="Install">Installer</span><svg class="i"><use href="#next"/></svg></a>
       </div>
-      <p class="detail" data-en="Node.js 22.13+ · Chromium · No AI API key required">Node.js 22.13+ · Chromium · Sans clé d’API d’IA</p>
+      <p class="detail" data-en="Explore real test results here. No install or API key needed.">Explore ici les résultats de tests réels, sans installation ni clé d’API.</p>
     </section>
     <section class="lab" id="demo" aria-label="Comparaison des gestes">
       <div class="lab-top">
@@ -92,17 +93,20 @@
   <section class="wrap install split" id="installer">
     <div>
       <div class="kicker" data-en="Getting started">Prise en main</div>
-      <h2 data-en="One installation for your local projects.">Une installation pour tes projets locaux.</h2>
-      <p data-en="No SQL to write or project-specific field mapping. Start the test app and give your agent the project folder, form URL or an existing Playwright test.">Aucune requête SQL ni table de correspondance à écrire. Lance ton application de test et donne à l’agent son dossier, l’adresse du formulaire ou un test Playwright existant.</p>
+      <h2 data-en="Run your first test.">Lance ton premier test.</h2>
+      <p data-en="Try a disposable contact form first. For your own test app, give your agent the project folder, form URL or a Playwright test. HumanTest looks for a way to read the records back on its own.">Commence par un annuaire jetable. Pour ton application de test, indique le dossier, l’adresse du formulaire ou un test Playwright. HumanTest cherche lui-même où relire les fiches.</p>
       <a class="more" href="HumanTest-@@VERSION@@-source.zip" download><svg class="i"><use href="#code"/></svg><span data-en="Download source and tests">Télécharger les sources et tests</span></a>
     </div>
     <div class="steps">
-      <h3><span>1</span><span data-en="Unzip the skill and open a terminal">Extrais le skill et ouvre un terminal</span></h3>
-      <p data-en="Use the directory containing humantest. Requires Node.js and npm. The first run may download the browser.">Depuis le dossier contenant humantest, utilise Node.js et npm. Le premier lancement peut télécharger le navigateur.</p>
-      <div class="copybox"><code id="install-command">node humantest/scripts/install.cjs --lang fr</code><button data-copy="install-command" type="button"><svg class="i"><use href="#copy"/></svg><span data-en="Copy">Copier</span></button></div>
-      <h3><span>2</span><span data-en="Run the directory experiment">Essaie l’annuaire de démonstration</span></h3>
-      <div class="copybox"><code id="demo-command">node humantest/scripts/example.cjs --lang fr</code><button data-copy="demo-command" type="button"><svg class="i"><use href="#copy"/></svg><span data-en="Copy">Copier</span></button></div>
-      <h3><span>3</span><span data-en="Ask the agent in a new chat">Dans un nouveau chat, demande à l’agent</span></h3>
+      <!--INSTALL_METHODS-->
+      <h3><span>1</span><span id="step-one"></span></h3>
+      <p id="install-hint"></p>
+      <div class="copybox"><code id="install-command"></code><button data-copy="install-command" type="button"><svg class="i"><use href="#copy"/></svg><span data-en="Copy">Copier</span></button></div>
+      <h3><span>2</span><span id="step-two"></span></h3>
+      <p id="demo-hint"></p>
+      <div class="copybox" id="demo-box"><code id="demo-command"></code><button data-copy="demo-command" type="button"><svg class="i"><use href="#copy"/></svg><span data-en="Copy">Copier</span></button></div>
+      <p class="expected" data-en="Open the printed index.html path. Expect eight records and two wrong cities. Playwright and Chromium may download on first use.">Ouvre le fichier index.html indiqué. Tu dois retrouver huit fiches et deux villes incorrectes. Le premier lancement peut télécharger Playwright et Chromium.</p>
+      <h3><span>3</span><span data-en="Try your own test app in a new Codex chat">Essaie ton appli de test dans un nouveau chat Codex</span></h3>
       <div class="copybox prompt"><p id="prompt" data-en="$humantest Check whether the form for adding a contact in this project saves exactly one record with the right values for click and Enter. You may create synthetic records in this disposable local test environment. Give me a report and a regression test.">$humantest Vérifie que le formulaire d’ajout d’un contact de ce projet crée une seule fiche avec les bonnes valeurs au clic et avec Entrée. Tu peux créer des fiches fictives sur cette application locale de test jetable. Donne-moi le rapport et un test de régression.</p><button data-copy="prompt" type="button"><svg class="i"><use href="#copy"/></svg><span data-en="Copy">Copier</span></button></div>
       <div role="status" id="copy-status" class="sr"></div>
     </div>
