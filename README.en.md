@@ -1,10 +1,12 @@
 # HumanTest
 
+[**Download the skill**](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.1/HumanTest-0.2.0-skill.zip) · [23-second demo](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.1/HumanTest-0.2.0-en.mp4) · [0.2.0 beta and full kit](https://github.com/amalabaev/HumanTest/releases/tag/v0.2.0-beta.1) · [Français](README.md)
+
 **“Saved” appeared on screen. How many records were actually created, and which values came back?**
 
 HumanTest is an agent skill with a local command-line runner. It fills a web creation form, compares click with Enter, and discovers where it can read the data back. The report separates intended input, transmitted fields and retrieved records.
 
-[Français](README.md) · [Agent instructions](skills/humantest/SKILL.md) · [Discovery](skills/humantest/references/discovery.md) · [Evidence levels](skills/humantest/references/persistence.md)
+[Agent instructions](skills/humantest/SKILL.md) · [Discovery](skills/humantest/references/discovery.md) · [Evidence levels](skills/humantest/references/persistence.md)
 
 Across 16 local test apps and 128 trials per mode, an independent check found 66 exact new records that survived a restart. HumanTest confirmed 42 of those using web reads alone and 58 with access to a disposable SQLite database. These are fixture-specific counts. See the [measurements](docs/mesures.json) and [method in French](docs/mesures.md).
 

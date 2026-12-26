@@ -1,10 +1,12 @@
 # HumanTest
 
+[**Télécharger le skill**](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.1/HumanTest-0.2.0-skill.zip) · [Démo de 23 s](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.1/HumanTest-0.2.0-fr.mp4) · [Bêta 0.2.0 et kit complet](https://github.com/amalabaev/HumanTest/releases/tag/v0.2.0-beta.1) · [English](README.en.md)
+
 **Le bouton affiche « Enregistré ». Combien de fiches ont réellement été créées, et avec quelles valeurs ?**
 
 HumanTest est un skill pour les agents de code et un outil local en ligne de commande. Sur une application web de test, il remplit un formulaire, compare le clic et la touche Entrée, puis recherche lui-même une source où relire les données. Il sépare la saisie prévue, les valeurs envoyées et les valeurs retrouvées.
 
-[English](README.en.md) · [Comment ça marche](docs/architecture.md) · [Résultats mesurés](docs/mesures.md) · [Reproduire les essais](docs/validation.md) · [Changements](CHANGELOG.md)
+[Comment ça marche](docs/architecture.md) · [Résultats mesurés](docs/mesures.md) · [Reproduire les essais](docs/validation.md) · [Changements](CHANGELOG.md)
 
 ## Installer le skill
 
