@@ -106,6 +106,10 @@ In `freshSession`, `visible` counts trials whose records were found, while `foun
 
 See [Playwright workflows](skills/humantest/references/playwright.md) and [validation commands](docs/validation.md). For development, run `npm ci --ignore-scripts`, `npm run build`, `node skills/humantest/scripts/humantest.cjs setup` and `npm run check`.
 
+## Privacy
+
+Read the [privacy notice](PRIVACY.md) for the scope of local checks, optional database reads, third-party services and how to remove saved reports and test data.
+
 ## License
 
 HumanTest is released under the [MIT License](LICENSE), including `v0.2.0-beta.1`. The license file is provided separately alongside that first beta’s archives.

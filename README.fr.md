@@ -123,6 +123,10 @@ Dans `freshSession`, `visible` compte les essais dont le marqueur a été retrou
 
 Lis le [guide du skill](skills/humantest/SKILL.md), les [vérifications de persistance](skills/humantest/references/persistence.md) et les [commandes de validation](docs/validation.md). Pour développer, utilise `npm ci --ignore-scripts`, `npm run build`, `node skills/humantest/scripts/humantest.cjs setup` puis `npm run check`.
 
+## Confidentialité
+
+Le moteur travaille localement. Les rapports et les fiches créées dans ton application restent disponibles après le test. Consulte la [notice de confidentialité en anglais](PRIVACY.md) pour connaître les données traitées, les services concernés et les options de suppression.
+
 ## Licence
 
 HumanTest est distribué sous [licence MIT](LICENSE), y compris la bêta `v0.2.0-beta.1`. Les archives de cette première bêta sont accompagnées d’un fichier de licence séparé.

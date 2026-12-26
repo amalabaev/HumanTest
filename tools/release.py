@@ -29,7 +29,7 @@ MANIFEST = {
 PROJECT_FILES = {
     ".gitattributes", ".gitignore", ".prettierrc.json", ".prettierignore",
     "README.md", "README.en.md", "CHANGELOG.md", "package.json", "package-lock.json",
-    "tsconfig.json", "LICENSE", "README.fr.md", "plugin.json",
+    "tsconfig.json", "LICENSE", "PRIVACY.md", "README.fr.md", "plugin.json",
     ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
     ".github/ISSUE_TEMPLATE/bug_report.md",
     "docs/media/humantest.gif", "docs/media/social.png",

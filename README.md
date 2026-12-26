@@ -70,7 +70,7 @@ Start from a **project folder, local form URL or Playwright test**. No project-s
 
 A missing field or conflicting read can leave a result **partial**. The report identifies the source and time of each observation. Use a private checkpoint to check the same records later without submitting again.
 
-[CLI guide](README.en.md) · [How discovery works](skills/humantest/references/discovery.md) · [Evidence levels](skills/humantest/references/persistence.md) · [Measurements](docs/mesures.json) · [MIT license](LICENSE)
+[CLI guide](README.en.md) · [How discovery works](skills/humantest/references/discovery.md) · [Evidence levels](skills/humantest/references/persistence.md) · [Measurements](docs/mesures.json) · [Privacy](PRIVACY.md) · [MIT license](LICENSE)
 
 **Found a case we missed?** [Report it in English or French](https://github.com/amalabaev/HumanTest/issues/new?template=bug_report.md) with a minimal example using invented data.
 
