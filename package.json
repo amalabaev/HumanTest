@@ -1,6 +1,6 @@
 {
   "name": "humantest-local",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "description": "Check which data actually survives a web form submission across Playwright input gestures.",
   "private": true,
@@ -10,7 +10,14 @@
   },
   "scripts": {
     "build": "node tools/build.cjs",
-    "verify:build": "node tools/build.cjs --verify",
+    "build:remote": "node tools/build-mcp.cjs remote",
+    "build:local": "npm run build && node tools/build-mcp.cjs local",
+    "build:mcp": "npm run build && npm run verify:build && node tools/build-mcp.cjs all",
+    "mcp:remote": "node artifacts/mcp/http.cjs",
+    "mcp:local": "node artifacts/mcp/mcp-local.cjs",
+    "test:openai": "node --import tsx --test distribution/openai/pack.test.cjs distribution/openai/review-cases.test.cjs",
+    "verify:build": "node tools/build.cjs --verify && node --import tsx tools/evidence-examples.cjs --verify",
+    "examples": "node --import tsx tools/evidence-examples.cjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "pretest": "node tools/build.cjs",
     "test": "node tools/test.cjs",
@@ -27,6 +34,8 @@
   "devDependencies": {
     "@babel/parser": "7.28.5",
     "@babel/types": "7.28.5",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/server": "2.6.0",
     "@playwright/test": "1.63.0",
     "@types/node": "24.12.0",
     "esbuild": "0.28.2",
@@ -36,7 +45,8 @@
     "masque-apres": "npm:inputmask@5.0.3",
     "masque-avant": "npm:inputmask@5.0.2",
     "prettier": "3.6.2",
-    "tsx": "4.21.0",
-    "typescript": "5.9.3"
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
   }
 }

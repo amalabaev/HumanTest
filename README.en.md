@@ -1,6 +1,6 @@
 # HumanTest · Detailed guide
 
-[**Interactive demo**](https://amalabaev.github.io/HumanTest/) · [Download the skill](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-skill.zip) · [23-second demo](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-en.mp4) · [Beta 2 and full kit](https://github.com/amalabaev/HumanTest/releases/tag/v0.2.0-beta.2) · [Français](README.fr.md)
+[**Compare reports**](https://humantest-reports.amalabaev.chatgpt.site/?lang=en) · [Download the skill](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-0.3.0-skill.zip) · [Watch the demo](https://humantest-reports.amalabaev.chatgpt.site/demo?lang=en) · [0.3.0 beta 1](https://github.com/amalabaev/HumanTest/releases/tag/v0.3.0-beta.1) · [Français](README.fr.md)
 
 **“Saved” appeared on screen. How many records were actually created, and which values came back?**
 
@@ -9,6 +9,12 @@ HumanTest is an agent skill with a local command-line runner. It fills a web cre
 [Agent instructions](skills/humantest/SKILL.md) · [Discovery](skills/humantest/references/discovery.md) · [Evidence levels](skills/humantest/references/persistence.md)
 
 Across 16 local test apps and 128 trials per mode, an independent check found 66 exact new records that survived a restart. HumanTest confirmed 42 of those using web reads alone and 58 with access to a disposable SQLite database. These are fixture-specific counts. See the [measurements](docs/mesures.json) and [method in French](docs/mesures.md).
+
+## Review existing results
+
+Choose **Export initial report (JSON)** in a single-run 0.3 HTML report. Check the JSON before sharing it. To try the comparator without testing an app, download [21 examples with expected results](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-exemples-MCP-0.3.0.zip).
+
+You can [compare two reports offline](README.md#compare-reports-offline) or open a single export in the [report explorer](https://humantest-reports.amalabaev.chatgpt.site/?lang=en). The browser processes your files in the tab. In a connected assistant, the selected exports are shared with the provider and [remote MCP server](docs/mcp.md). To exercise a local form from an MCP client, see the [local server guide](docs/mcp-local.en.md).
 
 ## Install
 
@@ -20,7 +26,7 @@ With GitHub CLI supporting `gh skill`, you can also use this command in a fresh 
 gh skill install amalabaev/HumanTest humantest --agent codex --scope project
 ```
 
-For a user-wide Codex installation, use Node.js **22.13 or later** with npm. Extract the [skill archive](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-skill.zip). From its parent directory, run the installer.
+For a user-wide Codex installation, use Node.js **22.13 or later** with npm. Extract the [skill archive](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-0.3.0-skill.zip). From its parent directory, run the installer.
 
 ```sh
 node humantest/scripts/install.cjs --demo --lang en
@@ -32,6 +38,8 @@ In the source tree, use `node skills/humantest/scripts/install.cjs --demo --lang
 - `--offline` uses cached npm packages and Chromium.
 - `--files-only` skips runtime setup. Use it without `--demo` or `--offline`.
 - `--skills-dir <folder>` selects another parent directory for the skill.
+
+**Updating from 0.2.0.** Back up any edits outside the agent's skill folders first. For a manual ZIP installation, move the old `humantest` directory there before running the new installer. The installer preserves a different copy. For an installation managed by the skills CLI, rerunning the install can replace local edits. Extract the skill, sources and local MCP archives into separate directories.
 
 In a new chat with your trusted local test app already running, try this prompt.
 

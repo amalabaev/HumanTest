@@ -1,5 +1,16 @@
 # Évolution de HumanTest
 
+## 0.3.0 · Bêta 1
+
+- Le [comparateur](https://humantest-reports.amalabaev.chatgpt.site/?lang=fr) analyse un ou deux exports dans l’onglet. Il distingue correction observée, régression, anomalie et comparaison incomplète. Les essais omis et les changements de parcours, de délai, de pagination ou de source restent visibles.
+- `export`, `audit` et `compare` fonctionnent hors ligne, sans installer Chromium. Les rapports à une seule campagne et les repères privés de la version 0.2.0 restent lisibles localement.
+- Le [serveur MCP distant](docs/mcp.md#français) fournit deux outils en lecture seule pour les exports sélectionnés. Une [démonstration sous-titrée](https://humantest-reports.amalabaev.chatgpt.site/demo?lang=fr) illustre les résultats et le risque de doublon après une erreur HTTP 500.
+- Le [serveur MCP local](docs/mcp-local.md) fournit un aperçu, un démarrage sur autorisation, un suivi après déconnexion et une relecture sans nouvel envoi. Les permissions pour créer des fiches et consulter SQLite sont indépendantes.
+- Le rapport HTML d’une campagne permet de télécharger un export en un clic. Les relectures séparées et les repères privés en sont exclus.
+- Le serveur local contrôle la commande et la destination du formulaire avant chaque tentative. En cas de changement détecté, il interrompt les envois.
+- Une dernière réponse plus lente que les deux premières dispose d’un délai supplémentaire borné. Si la fiche disparaît ou change, le contrôle reste indéterminé.
+- Les distributions du skill et du serveur local sont séparées. Les deux gardent la licence MIT et les notices des bibliothèques embarquées. Un lot de 21 exports fictifs permet de reproduire 13 comparaisons.
+
 ## 0.2.0 · Bêta 2
 
 - L’option `--demo` de l’installateur prépare Chromium, teste un annuaire temporaire et affiche le chemin du rapport. Une installation différente reste intacte.

@@ -15,7 +15,7 @@ import type {
   Verdict,
 } from '../core/types';
 import { VERSION } from '../core/types';
-import { fillForm, submitForm } from '../form';
+import { commandTag, fillForm, submitForm } from '../form';
 import type { ExpectedField, FormPlan, Gesture } from '../form/types';
 import { Guard } from './guard';
 import { Journal } from './journal';
@@ -105,6 +105,9 @@ export async function preview(browser: Browser, supplied: RunOptions): Promise<P
       const reason = probe.begin();
       if (reason) return { ...output, reason };
     }
+    // Private child-to-parent channel only. Command identities are neither
+    // CLI output nor part of a plan, report or checkpoint shared with clients.
+    if (process.env.HUMANTEST_MCP_COMMAND === 'preview' && process.send) process.send(await commandTag(plan));
     return {
       ...output,
       available: true,
@@ -177,6 +180,11 @@ export async function runTrial(
     entry = prepared.entry;
     if (!discovery.ok) return { ...complete('skipped', [discovery.reason]), detail: discovery.detail };
     const { plan } = discovery;
+    // The app can change after the final preview or between two attempts.
+    // Check the original command before arming writes, including autosave.
+    const expected = process.env.HUMANTEST_MCP_COMMAND;
+    if (expected !== undefined && expected !== (await commandTag(plan)))
+      return complete('skipped', ['changed-form']);
     fields = plan.fields
       .filter((f) => !f.confirmation)
       .map(({ key, kind, aliases, controlLabel, value, displayValues, distinctive }) => ({
@@ -280,7 +288,12 @@ export async function runTrial(
       lastChance = undefined;
       await journal.drain(75);
       const readStarted = Date.now();
-      const samples = await reader.snapshot(Math.max(60, until - readStarted), round, requestLimit);
+      // A pair of fast reads leaves only ~95 ms for the last scheduled probe.
+      // Give that probe a bounded response budget under load. Never replace a
+      // missing or changed result with the earlier match, or schedule a retry.
+      const minimumRead =
+        extended && reliable && round >= 2 ? Math.min(240, Math.floor(options.observationMs / 4)) : 60;
+      const samples = await reader.snapshot(Math.max(minimumRead, until - readStarted), round, requestLimit);
       const persisted = database?.snapshot();
       if (persisted) samples.push(persisted);
       recentRead = Date.now() - readStarted;
@@ -532,6 +545,11 @@ export async function audit(browser: Browser, supplied: RunOptions, progress?: P
     results: GestureResult[] = [];
   let step = 0;
   const total = options.repetitions * options.gestures.length;
+  const changed = (trial: Trial) =>
+    process.env.HUMANTEST_MCP_COMMAND !== undefined &&
+    (trial.outcome === 'skipped' ||
+      trial.reasons.includes('changed-form') ||
+      trial.reasons.includes('sensitive-action'));
   for (const gesture of options.gestures) {
     const trials: Trial[] = [];
     for (let i = 1; i <= options.repetitions; i++) {
@@ -550,6 +568,7 @@ export async function audit(browser: Browser, supplied: RunOptions, progress?: P
       progress?.({ step: ++step, total, trial });
       if (
         trial.outcome === 'skipped' ||
+        changed(trial) ||
         trial.reasons.some((r) => ['blocked-origin', 'too-many-requests', 'navigation'].includes(r))
       )
         break;
@@ -558,6 +577,7 @@ export async function audit(browser: Browser, supplied: RunOptions, progress?: P
     results.push(record);
     const last = trials.at(-1)!;
     if (
+      changed(last) ||
       last.reasons.some((r) =>
         ['blocked-origin', 'too-many-requests', 'navigation', 'sensitive-action'].includes(r),
       ) ||

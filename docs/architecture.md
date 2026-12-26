@@ -64,6 +64,15 @@ Les observations positives nécessitent plusieurs lectures stables. Le réglage 
 
 Un premier contrôle web avec `--checkpoint` conserve séparément les marqueurs effectivement transmis. `lookupMarkers` en donne le nombre. Une commande ultérieure avec `--sqlite` exige un dossier et une autorisation de lecture distincte. Elle reconstitue l’intention à partir du même formulaire. Deux lectures de la même table sont nécessaires pour attribuer des données. Le rapport porte `lookup: true` et le verdict web d’origine dans `prior`. Une absence en base reste indéterminée puisqu’aucune table ni ligne d’origine n’a été identifiée avant cette première lecture.
 
+## Comparer des campagnes sans ouvrir l’application
+
+1. Le [lecteur local](../src/cli/review.ts) prend un rapport unique, le répertoire de ce rapport ou un export. Le [décodeur](../src/review/validation.ts) construit un nouvel objet à partir des propriétés autorisées. Le téléchargement proposé par le rapport HTML produit le même fichier que `export`.
+2. L’[analyse](../src/review/assess.ts) examine chaque essai. Une erreur HTTP suivie d’une fiche retrouvée signale un risque de doublon. L’agent doit d’abord examiner les fiches qui existent déjà.
+3. Le [comparateur](../src/review/analyze.ts) aligne le geste et son numéro de répétition, puis examine les changements de parcours, de source, de champs et de période d’observation. Le fichier ne contient pas l’adresse du formulaire. Une personne doit donc confirmer que les deux campagnes portent sur le même scénario.
+4. Le [comparateur web](../src/explorer/browser.ts) calcule le résultat dans l’onglet. Le [MCP distant](../src/mcp/remote.ts) reçoit seulement des références temporaires vers les exports sélectionnés ou les exemples publics. Son code ne contient pas le moteur de test. L’analyse vérifie la cohérence interne des exports. Elle ne peut pas garantir leur authenticité.
+
+Le [MCP local](../src/mcp/local/workflow.ts) prépare un plan privé valable dix minutes. Une réservation exclusive rattache chaque lancement à une seule campagne. Reconnecter un client avec le même identifiant permet de suivre cette campagne. Le contrôle de la destination et de la commande du formulaire peut arrêter les essais si la page change. Les autorisations sont fixées au démarrage. La lecture SQLite s’autorise séparément. Voir le [guide des deux serveurs](mcp.md#français).
+
 ## Rejouer une régression
 
 `--proof` produit deux scripts qui soumettent des valeurs inédites. Lorsqu’un GET du projet intervient dans la comparaison avec SQLite, les deux scripts recherchent de nouveau cette route dans le dossier autorisé avec `HUMANTEST_SQLITE_PROJECT`. Le [test de bout en bout](../tests/acceptance/cli-engine.test.ts) conserve une base correcte et présente une ville erronée dans l’API. Les scripts échouent tant que ce désaccord persiste. Les scripts originaux passent une fois la réponse corrigée. Pour consulter les anciennes fiches sans création supplémentaire, il faut utiliser `recheck`.

@@ -1,7 +1,7 @@
 import type { FieldKind, FormIssue, Gesture, SensitiveDetail } from '../form/types';
 import type { Basis, Finding, Source } from '../evidence/types';
 
-export const VERSION = '0.2.0';
+export const VERSION = '0.3.0';
 export const GESTURES: readonly Gesture[] = ['click', 'type', 'enter-button', 'enter-field'];
 export type Language = 'en' | 'fr';
 export type Level = Source | 'form-only' | 'none';

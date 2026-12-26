@@ -1,6 +1,6 @@
 import type { Locator, Page } from 'playwright';
 import { describe, type Control, type NodeRef } from './describe';
-import { aliasesFor, chooseSurface, readyToCreate, type Selection, type Target } from './intent';
+import { aliasesFor, chooseSurface, readyToCreate, words, type Selection, type Target } from './intent';
 import type { FormIssue, FormOptions, FormPlan, FormResult, Gesture, Performed, PlannedField } from './types';
 import { countUnchecked, propose, validCandidates } from './values';
 
@@ -144,6 +144,43 @@ export async function discoverForm(page: Page, options: FormOptions): Promise<Fo
   } catch {
     return fail(page.isClosed() ? 'changed-form' : 'unsupported-control');
   }
+}
+
+/** Compare the initial submit command across fresh browser contexts. The DOM
+ * inventory already resolves formaction/formmethod and filters route arguments.
+ * Do not include element IDs, selectors, field values, headings or hidden
+ * session tokens. The stronger per-page identity below still guards activation. */
+export async function commandTag(plan: FormPlan) {
+  const state = states.get(plan);
+  if (!state || state.phase !== 'initial') throw new Error('Missing form plan');
+  const { surface, button } = state.target;
+  const caption = (text: string) =>
+    words(text)
+      .replace(/\b\d+\b/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  const command = JSON.stringify([
+    surface.native,
+    surface.pagePath,
+    surface.overrideMethod,
+    surface.operationHints,
+    button.native,
+    button.tag,
+    button.type,
+    button.path,
+    button.method,
+    button.name,
+    caption(button.label),
+    caption(button.signals[0]),
+    button.tag === 'input' && !button.name ? null : button.signals[1],
+    plan.buttonEnter,
+    plan.enterIndex,
+    plan.typeIndex,
+    state.controls.map((c) => [c.tag, c.type, c.required]),
+    plan.fields.map((f) => [f.kind, f.distinctive, !!f.confirmation, f.canType, f.canPressEnter]),
+  ]);
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(command));
+  return Buffer.from(bytes).toString('hex');
 }
 
 function identity(target: Target, readyLabel: boolean): string {

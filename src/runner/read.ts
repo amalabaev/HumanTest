@@ -218,6 +218,17 @@ export class Reader {
       )
         part.rows.partial = true;
       else if (part?.complete) part.rows.partial = false;
+      // Distinguish a server-declared complete single page from a response
+      // that has stopped publishing pagination information.
+      if (
+        part &&
+        !part.rows.partial &&
+        !part.invalid &&
+        !part.limited &&
+        !part.next &&
+        part.total === part.rows.records.length
+      )
+        part.rows.pages = 1;
       if (target.channel === 'rest' && target.linked && !stale && !target.partial && !target.rowLink)
         rememberRowLinks(data, samples, url);
       return {

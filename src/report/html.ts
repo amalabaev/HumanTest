@@ -48,8 +48,9 @@ import { followUpView, type FollowUpView } from './followup';
 import { icon, logo, symbols } from './icons';
 import { script } from './client';
 import { styles } from './styles';
+import { exportAction, exportScript } from './export';
 
-/** The document includes only translated labels, counters and safe metadata.
+/** Only translated labels, counters, safe metadata and the validated evidence projection.
  * Never embed the original report, event payloads or file paths. */
 const digest = (source: string) => createHash('sha256').update(source, 'utf8').digest('base64');
 const mark = (s: Severity, label: string) => `<span class="mark ${s}">${icon(s, 16)}${label}</span>`;
@@ -480,7 +481,14 @@ export function renderHtml(report: AuditReport): string {
   const body =
     report.runs.map((run, i) => section(t, run, report.settings, i, i === current)).join('') ||
     `<article><h2>${t('Aucun parcours enregistré', 'No recorded journeys')}</h2></article>`;
-  return standalone(t, report, documentTitle, body + footer(t, report), menu(t, report.runs, current));
+  return standalone(
+    t,
+    report,
+    documentTitle,
+    body + footer(t, report),
+    menu(t, report.runs, current),
+    exportAction(t, report),
+  );
 }
 
 /** Internal document shell. All markup and CSS come from the two static report renderers. */
@@ -490,8 +498,11 @@ export function standalone(
   documentTitle: string,
   body: string,
   navigation = '',
+  action = '',
 ): string {
-  const csp = `default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-${digest(styles)}'; script-src 'sha256-${digest(script)}'`;
+  // A preview replacing a document in place retains its earlier CSP. Keep the
+  // hashes identical across reports, even when the download script is absent.
+  const csp = `default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-${digest(styles)}'; script-src 'sha256-${digest(script)}' 'sha256-${digest(exportScript)}'`;
   return `<!doctype html>
 <html lang="${t('fr', 'en')}"><head>
 <meta charset="utf-8">
@@ -500,6 +511,7 @@ export function standalone(
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HumanTest · ${documentTitle}</title>
 <style>${styles}</style><script>${script}</script>
+${action ? `<script>${exportScript}</script>` : ''}
 </head>
 <body>
 ${symbols}
@@ -510,6 +522,7 @@ ${symbols}
     <h1 class="sr">${documentTitle}</h1>
     <div class="tools"><time>${utcDate(t, report.generatedAt)}</time>
       <button id="print" aria-label="${navigation ? t('Imprimer ce parcours', 'Print this journey') : t('Imprimer le rapport', 'Print report')}">${icon('print', 16)}<span>${t('Imprimer', 'Print')}</span></button>
+      ${action}
     </div>
   </header>
   <div class="workbench">

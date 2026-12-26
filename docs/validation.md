@@ -1,8 +1,27 @@
 # Reproduire la validation
 
-## Beta 2
+## 0.3.0 · Bêta 1
 
-Pour la distribution `v0.2.0-beta.2`, `npm run check` a réussi sous Windows avec Node.js 24.19.0 et `HUMANTEST_TEST_CONCURRENCY=2`. Les **543 tests** sont passés sans échec ni test ignoré. Le badge du dépôt indique le résultat de cette exécution locale. Le moteur 0.2.0 conserve son empreinte.
+Le 26 décembre 2026, `npm run check` a exécuté **642 tests** sous Windows avec Node.js 24.19.0 et `HUMANTEST_TEST_CONCURRENCY=2`. Tous ont réussi, sans test ignoré. Le badge du dépôt reprend cette exécution. Les 10 contrôles du paquet OpenAI et les 3 tests de construction des archives sont comptés séparément.
+
+Le test `npm run smoke` a créé huit fiches dans un annuaire temporaire. Il en a retrouvé huit, dont six conformes et deux avec une autre ville. Deux requêtes avaient renvoyé une erreur HTTP 500 après écriture. Le contrôle n’a fait aucune soumission supplémentaire.
+
+La [démo du comparateur](https://humantest-reports.amalabaev.chatgpt.site/?lang=fr&example=reduced) contient une nouvelle campagne à six réussites sur six. Le contrôle attendu est `incomplete` parce que les deux essais qui échouaient ont disparu. Avec [les huit essais de la version corrigée](https://humantest-reports.amalabaev.chatgpt.site/?lang=fr&example=fix), on obtient `fixed`. Inverser les fichiers donne `regression`. Chaque comparaison suppose que le scénario commun a été confirmé.
+
+Le [lot de 21 exemples](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-exemples-MCP-0.3.0.zip) contient 156 essais enregistrés avec la version 0.2.0. Le manifeste fournit les empreintes, les résultats individuels et les 13 comparaisons attendues avec le moteur 0.3.0. Les quatre exemples du site restent disponibles dans `distribution/examples`. Le cas réduit a été fabriqué à partir du rapport corrigé.
+
+Les tests locaux utilisent des formulaires jetables. Ils vérifient en particulier le refus des écritures sans permission, l’arrêt si la destination du formulaire change, la reprise après déconnexion et la relecture SQLite sans nouvel envoi. Pour les reproduire, suivre la préparation ci-dessous. Le contrôle final du service HTTPS est facultatif et utilise seulement les exemples publics.
+
+```sh
+npm run build:mcp
+npm run test:openai
+python -B tools/test_release.py
+node tools/check-remote.cjs https://humantest-reports.amalabaev.chatgpt.site/api/mcp
+```
+
+## 0.2.0 · Bêta 2
+
+Pour la distribution `v0.2.0-beta.2`, `npm run check` a réussi sous Windows avec Node.js 24.19.0 et `HUMANTEST_TEST_CONCURRENCY=2`. Les **543 tests** sont passés sans échec ni test ignoré. Le moteur 0.2.0 conserve son empreinte.
 
 Le premier essai avec un profil Codex isolé, un cache npm vide, un nouveau dossier de navigateur et un nouveau `HUMANTEST_HOME` a installé Playwright 1.63.0 et Chromium 153.0.8010.12. La commande `node humantest/scripts/install.cjs --demo --lang fr` a retrouvé huit fiches dont deux villes erronées, sans soumission supplémentaire. Le contrôle indépendant `npm run smoke` confirme aussi les deux écritures suivies d’une erreur HTTP 500.
 
@@ -86,10 +105,15 @@ Pour associer la comparaison des deux vues de l’annuaire, utiliser `--projecti
 À partir d’une source préparée, générer les archives avec Python 3.11 ou plus récent. Aucune dépendance Python n’est nécessaire pour cette étape. L’installateur et le moteur du skill ne demandent pas Python.
 
 ```sh
-python tools/release.py --out ../livraison
+npm run build:mcp
+python -B tools/release.py --out ../livraison --mcp
 ```
 
-Pour joindre les rapports mesurés et le guide interactif bilingue, exécuter la procédure complète dans des dossiers neufs. Elle refuse les mesures issues d’un moteur différent. La dernière étape des mesures rejoue une régression exportée en dehors du dépôt. Prévoir les caches npm et Chromium ou préparer `HUMANTEST_HOME` comme indiqué pour la [bibliothèque](../benchmarks/library/README.md).
+La commande produit les trois ZIP du skill, des sources et du MCP local, avec leurs empreintes. À l’extraction, les dossiers `humantest/`, `HumanTest-0.3.0-source/` et `HumanTest-0.3.0-mcp-local/` restent distincts, même sur un disque qui ignore la casse. Le lot de 21 exemples provient des essais de la version précédente et se télécharge séparément.
+
+### Reproduire le kit interactif de la version 0.2.0
+
+Depuis une copie de `v0.2.0-beta.2`, pour joindre les rapports mesurés et le guide interactif bilingue, exécuter la procédure complète dans des dossiers neufs. Elle refuse les mesures issues d’un moteur différent. La dernière étape des mesures rejoue une régression exportée en dehors du dépôt. Prévoir les caches npm et Chromium ou préparer `HUMANTEST_HOME` comme indiqué pour la [bibliothèque](../benchmarks/library/README.md).
 
 ```sh
 node tools/measure.cjs ../mesures

@@ -1,6 +1,6 @@
 # HumanTest · Guide en français
 
-[**Essayer en ligne**](https://amalabaev.github.io/HumanTest/?lang=fr) · [Télécharger le skill](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-skill.zip) · [Vidéo de 23 s](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-fr.mp4) · [Bêta 2](https://github.com/amalabaev/HumanTest/releases/tag/v0.2.0-beta.2) · [English](README.md)
+[**Comparer des rapports**](https://humantest-reports.amalabaev.chatgpt.site/?lang=fr) · [Télécharger le skill](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-0.3.0-skill.zip) · [Démo sous-titrée](https://humantest-reports.amalabaev.chatgpt.site/demo?lang=fr) · [0.3.0 bêta 1](https://github.com/amalabaev/HumanTest/releases/tag/v0.3.0-beta.1) · [English](README.md)
 
 **Le bouton affiche « Enregistré ». Combien de fiches ont réellement été créées, et avec quelles valeurs ?**
 
@@ -9,6 +9,27 @@ HumanTest est un skill pour les agents de code et un outil local en ligne de com
 [Comment ça marche](docs/architecture.md) · [Résultats mesurés](docs/mesures.md) · [Reproduire les essais](docs/validation.md) · [Changements](CHANGELOG.md)
 
 [![HumanTest retrouve les deux fiches créées malgré une erreur 500 et repère deux villes incorrectes sans nouvel envoi](docs/media/humantest.gif)](https://amalabaev.github.io/HumanTest/?lang=fr&source=sqlite#annuaire)
+
+## Passer de la version 0.2.0 à 0.3.0
+
+Sauvegarde tes personnalisations hors des répertoires de skills de ton agent. Si tu as installé le ZIP manuellement, déplace l’ancien dossier `humantest` vers cette sauvegarde avant de lancer le nouvel installateur. Il préserve toute version différente déjà en place. Avec la CLI `skills`, une réinstallation peut remplacer les fichiers personnalisés. Extrais le skill, les sources et le MCP local dans des dossiers séparés.
+
+## Vérifier une correction
+
+Dans [cet exemple](https://humantest-reports.amalabaev.chatgpt.site/?lang=fr&example=reduced), les six essais réussis l’étaient déjà avant la modification. Les deux essais avec Entrée dans le champ ont disparu. Le comparateur refuse de conclure à une correction. [Rétablis les huit essais](https://humantest-reports.amalabaev.chatgpt.site/?lang=fr&example=fix) pour voir le résultat du vrai correctif.
+
+Pour essayer la comparaison hors ligne dans une copie du dépôt avec Node.js 22.13 ou plus récent, exécute ces commandes. Elles n’ont besoin ni de Chromium, ni de dépendances npm, ni d’une application en cours d’exécution.
+
+```sh
+node skills/humantest/scripts/humantest.cjs compare distribution/examples/library-after.json --from distribution/examples/library-before.json --same-scenario --out bilan --lang fr
+node skills/humantest/scripts/humantest.cjs audit distribution/examples/directory-500.json --lang fr
+```
+
+Ouvre `bilan/review.html`. Le premier rapport passe de six à huit essais conformes. La seconde commande se termine volontairement avec le code 1. Les huit erreurs HTTP 500 ont laissé huit fiches visibles. Relancer la saisie risque de créer des doublons.
+
+Pour partager un résultat, clique sur **Exporter le bilan initial (JSON)** dans le rapport HTML d’une campagne ou lance `node skills/humantest/scripts/humantest.cjs export chemin/report.json --out preuve.json`. Relis le fichier avant tout envoi.
+
+Le [comparateur web](https://humantest-reports.amalabaev.chatgpt.site/?lang=fr) garde les fichiers dans l’onglet. Le [MCP distant](docs/mcp.md#français) traite les exports que tu joins à l’assistant. Le [MCP local](docs/mcp-local.md) lance les vrais tests sur ton ordinateur avec les autorisations choisies. Pour essayer sans application, télécharge les [21 exemples et leurs résultats attendus](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-exemples-MCP-0.3.0.zip).
 
 ## Installer le skill
 
@@ -33,7 +54,7 @@ Pour utiliser le catalogue du dépôt avec Claude Code, Codex CLI ou GitHub Copi
 
 ### Avec le ZIP pour ton profil Codex
 
-Avec **Node.js 22.13 ou plus récent** et npm, extrais l’[archive légère](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-skill.zip) et exécute cette commande depuis le dossier qui contient `humantest`.
+Avec **Node.js 22.13 ou plus récent** et npm, extrais l’[archive légère](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-0.3.0-skill.zip) et exécute cette commande depuis le dossier qui contient `humantest`.
 
 ```sh
 node humantest/scripts/install.cjs --demo --lang fr

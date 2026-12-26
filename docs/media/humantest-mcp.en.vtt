@@ -1,0 +1,89 @@
+WEBVTT
+
+STYLE
+::cue { font-size: 64%; background-color: rgba(5,31,28,.96); color: #fff; }
+
+00:00:00.000 --> 00:00:05.000 line:84%
+HumanTest checks what a form saved
+across four ways to submit it.
+
+00:00:05.000 --> 00:00:09.458 line:84%
+Choose an evidence export.
+The file stays in this browser tab.
+
+00:00:09.458 --> 00:00:13.458 line:84%
+Pressing Enter in a field saved
+the wrong publisher both times.
+
+00:00:13.458 --> 00:00:20.208 line:84%
+Add the second export. Confirm the match
+only if the form and scenario are the same.
+
+00:00:20.208 --> 00:00:24.083 line:84%
+All eight trials now pass.
+Expand the affected gesture.
+
+00:00:24.083 --> 00:00:28.333 line:84%
+The expected publisher is visible
+in both new trials.
+
+00:00:28.333 --> 00:00:34.833 line:2% position:51%,center size:42%
+The SDK lists two read-only tools.
+These calls use public examples.
+
+00:00:34.833 --> 00:00:39.583 line:2% position:51%,center size:42%
+Six of eight trials passed.
+Two failed on Enter in a field.
+
+00:00:39.583 --> 00:00:44.333 line:2% position:51%,center size:42%
+The request showed no publisher.
+The value read back was wrong.
+
+00:00:44.333 --> 00:00:49.083 line:2% position:51%,center size:42%
+All eight requests returned 500.
+A fresh session found every record.
+
+00:00:49.083 --> 00:00:53.833 line:2% position:51%,center size:42%
+Check existing records first.
+Retrying risks duplicates.
+
+00:00:53.833 --> 00:00:58.583 line:2% position:51%,center size:42%
+The same scenario now passes
+all eight trials.
+
+00:00:58.583 --> 00:01:03.333 line:2% position:51%,center size:42%
+The publisher matches on both trials
+that had failed.
+
+00:01:03.333 --> 00:01:08.083 line:2% position:51%,center size:42%
+This simulated report leaves out
+both trials that exposed the bug.
+
+00:01:08.083 --> 00:01:12.833 line:2% position:51%,center size:42%
+Six passes do not prove a fix.
+Run the missing trials again.
+
+00:01:12.833 --> 00:01:17.583 line:2% position:51%,center size:42%
+Swap the reports. Use the fixed run
+as the baseline.
+
+00:01:17.583 --> 00:01:22.333 line:2% position:51%,center size:42%
+Two publisher mismatches return.
+The tool reports a regression.
+
+00:01:22.333 --> 00:01:26.833 line:2% position:51%,center size:42%
+Expected behavior with no report
+is to ask for an export.
+
+00:01:26.833 --> 00:01:31.333 line:2% position:51%,center size:42%
+The remote tools cannot open
+or change a local database.
+
+00:01:31.333 --> 00:01:35.833 line:2% position:51%,center size:42%
+Keep private checkpoints local.
+Only share an evidence export.
+
+00:01:35.833 --> 00:01:41.833 line:84%
+Use the local export command.
+The file limit is 512 KiB per export.
+

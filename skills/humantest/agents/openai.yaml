@@ -1,7 +1,7 @@
 interface:
   display_name: "HumanTest"
-  short_description: "Check what a web form saved after click or Enter"
+  short_description: "Check what forms saved and compare reports across fixes"
   icon_small: "./assets/humantest.svg"
   icon_large: "./assets/humantest.svg"
   brand_color: "#133E39"
-  default_prompt: "Use $humantest on my disposable local test app to check that click and Enter each save exactly one record with the right values."
+  default_prompt: "Use $humantest to preview my disposable local form. Show how you would verify each save after click and Enter, then wait for approval before creating records."

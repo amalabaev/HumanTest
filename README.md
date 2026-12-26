@@ -2,13 +2,21 @@
 
 **Did your web form actually save the right data?** HumanTest is a skill for coding agents and a local Playwright CLI. It tries four ways to submit a form, finds where to read the data back and compares what you typed with what the app stored.
 
-[![Beta 2](docs/media/version.svg)](https://github.com/amalabaev/HumanTest/releases/tag/v0.2.0-beta.2)
-[![Tests on Windows](docs/media/tests.svg)](docs/validation.md#beta-2)
+[![0.3.0 beta 1](docs/media/version.svg)](https://github.com/amalabaev/HumanTest/releases/tag/v0.3.0-beta.1)
+[![Tests on Windows](docs/media/tests.svg)](docs/validation.md)
 [![Node.js minimum](docs/media/node.svg)](README.en.md#install)
 [![Agent Skills](docs/media/agents.svg)](docs/plugins.md)
 [![MIT license](docs/media/license.svg)](LICENSE)
 
-### [Try the interactive demo](https://amalabaev.github.io/HumanTest/) · [Download the skill](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-skill.zip) · [Français](README.fr.md)
+### [Compare two reports](https://humantest-reports.amalabaev.chatgpt.site/?lang=en) · [Download the skill](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-0.3.0-skill.zip) · [Français](README.fr.md)
+
+**Six passing checks. Is the bug fixed?** In the [library example](https://humantest-reports.amalabaev.chatgpt.site/?lang=en&example=reduced), the two missing trials are exactly the ones that failed. [See the actual fix](https://humantest-reports.amalabaev.chatgpt.site/?lang=en&example=fix) or [watch the 102-second walkthrough](https://humantest-reports.amalabaev.chatgpt.site/demo?lang=en).
+
+| What you want to do | Where to start |
+| --- | --- |
+| Test a disposable local app | [Install the skill](#install-in-a-codex-project) or use the [local MCP server](docs/mcp-local.en.md). Form submissions require permission. |
+| Inspect a result or verify a fix | [Compare offline](#compare-reports-offline) or [open one or two exports in the browser](https://humantest-reports.amalabaev.chatgpt.site/?lang=en). The browser keeps the selected files in the tab. |
+| Ask an assistant to review a result | [Remote MCP guide](docs/mcp.md). Share only the evidence exports you select. The remote tools cannot run the app or access the database. |
 
 ## Install in a Codex project
 
@@ -33,10 +41,12 @@ node .agents/skills/humantest/scripts/example.cjs --lang en
 
 Open the printed `index.html` path. The disposable app deliberately saves two wrong cities. Expect **8 records found, 6 matching, 2 incorrect cities, 0 resubmissions**.
 
+The example's `lookup.json` combines multiple stages. Use a single-run `report.json` from `check` or the [four public exports](https://humantest-reports.amalabaev.chatgpt.site/guide?lang=en) for report comparison.
+
 <details>
 <summary><b>Prefer one command after downloading the ZIP?</b> · Codex user install · Node.js 22.13+</summary>
 
-Choose one installation method. For a user-wide install, extract the [portable ZIP](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-skill.zip). Run this in the folder containing `humantest`.
+Choose one installation method. For a user-wide install, extract the [portable ZIP](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-0.3.0-skill.zip). Run this in the folder containing `humantest`.
 
 ```sh
 node humantest/scripts/install.cjs --demo --lang en
@@ -46,7 +56,22 @@ This installs the skill for your Codex user, prepares the browser and runs the s
 
 </details>
 
-[Claude Code](docs/plugins.md#claude-code) · [GitHub Copilot CLI](docs/plugins.md#github-copilot-cli) · [Codex CLI](docs/plugins.md#codex-cli) · [Cursor](docs/plugins.md#cursor) · [Offline demo kit](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-kit.zip)
+[Claude Code](docs/plugins.md#claude-code) · [GitHub Copilot CLI](docs/plugins.md#github-copilot-cli) · [Codex CLI](docs/plugins.md#codex-cli) · [Cursor](docs/plugins.md#cursor) · [Local MCP ZIP](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-0.3.0-mcp-local.zip)
+
+## Compare reports offline
+
+From a checkout of this repository, use Node.js 22.13+ to try the public examples. These commands need no package install, browser, API key or running test app.
+
+```sh
+node skills/humantest/scripts/humantest.cjs compare distribution/examples/library-after.json --from distribution/examples/library-before.json --same-scenario --out review
+node skills/humantest/scripts/humantest.cjs audit distribution/examples/directory-500.json --json
+```
+
+Open `review/review.html`. The first command shows a change from six to eight verified trials. The second intentionally exits with code 1. All eight HTTP 500 responses left observable records, so retrying could create duplicates.
+
+For your own checks, use `compare <after> --from <before>`. Only use `--same-scenario` if you confirmed the same form and workflow.
+
+To prepare a file for sharing, choose **Export initial report (JSON)** in a single-run HTML report or run `node skills/humantest/scripts/humantest.cjs export path/to/report.json --out evidence.json`. Review it first. Keep raw reports and private checkpoints local. [Format, limits and exit codes](docs/mcp.md) · [21 examples with expected results](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-exemples-MCP-0.3.0.zip)
 
 ## Ask your agent
 

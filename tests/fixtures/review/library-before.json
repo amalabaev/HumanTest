@@ -1,0 +1,769 @@
+{
+  "schema": "humantest/v1",
+  "version": "0.2.0",
+  "generatedAt": "2026-12-26T09:42:03.850Z",
+  "language": "fr",
+  "chromium": "153.0.8010.12",
+  "elapsedMs": 32243,
+  "settings": {
+    "gestures": ["click", "type", "enter-button", "enter-field"],
+    "repetitions": 2,
+    "observationMs": 3200,
+    "settleMs": 640,
+    "fullWindow": true
+  },
+  "runs": [
+    {
+      "label": "local",
+      "kind": "local",
+      "results": [
+        {
+          "gesture": "click",
+          "trials": [
+            {
+              "gesture": "click",
+              "repeat": 1,
+              "entry": "new-link",
+              "transmission": [
+                {
+                  "key": "f1",
+                  "kind": "title",
+                  "state": "equal"
+                },
+                {
+                  "key": "f2",
+                  "kind": "author",
+                  "state": "equal"
+                },
+                {
+                  "key": "f3",
+                  "kind": "publisher",
+                  "state": "equal"
+                }
+              ],
+              "outcome": "confirmed",
+              "reasons": [],
+              "evidence": {
+                "level": "html",
+                "origin": "navigation",
+                "basis": "token",
+                "finding": "match",
+                "count": 1,
+                "collection": true,
+                "stableReads": 3,
+                "fields": [
+                  {
+                    "key": "f1",
+                    "kind": "title",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "author",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "publisher",
+                    "state": "equal"
+                  }
+                ]
+              },
+              "signals": {
+                "submissions": 1,
+                "writes": 1,
+                "accepted": 1,
+                "rejected": 0,
+                "failed": 0,
+                "readAttempts": 12,
+                "blocked": 0
+              },
+              "elapsedMs": 3924,
+              "firstSeenMs": 182,
+              "observedMs": 3143
+            },
+            {
+              "gesture": "click",
+              "repeat": 2,
+              "entry": "new-link",
+              "transmission": [
+                {
+                  "key": "f1",
+                  "kind": "title",
+                  "state": "equal"
+                },
+                {
+                  "key": "f2",
+                  "kind": "author",
+                  "state": "equal"
+                },
+                {
+                  "key": "f3",
+                  "kind": "publisher",
+                  "state": "equal"
+                }
+              ],
+              "outcome": "confirmed",
+              "reasons": [],
+              "evidence": {
+                "level": "html",
+                "origin": "navigation",
+                "basis": "token",
+                "finding": "match",
+                "count": 1,
+                "collection": true,
+                "stableReads": 3,
+                "fields": [
+                  {
+                    "key": "f1",
+                    "kind": "title",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "author",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "publisher",
+                    "state": "equal"
+                  }
+                ]
+              },
+              "signals": {
+                "submissions": 1,
+                "writes": 1,
+                "accepted": 1,
+                "rejected": 0,
+                "failed": 0,
+                "readAttempts": 12,
+                "blocked": 0
+              },
+              "elapsedMs": 3793,
+              "firstSeenMs": 149,
+              "observedMs": 3154
+            }
+          ],
+          "consistent": true,
+          "outcome": "confirmed",
+          "repeats": 2,
+          "severity": "pass"
+        },
+        {
+          "gesture": "type",
+          "trials": [
+            {
+              "gesture": "type",
+              "repeat": 1,
+              "entry": "new-link",
+              "transmission": [
+                {
+                  "key": "f1",
+                  "kind": "title",
+                  "state": "equal"
+                },
+                {
+                  "key": "f2",
+                  "kind": "author",
+                  "state": "equal"
+                },
+                {
+                  "key": "f3",
+                  "kind": "publisher",
+                  "state": "equal"
+                }
+              ],
+              "outcome": "confirmed",
+              "reasons": [],
+              "evidence": {
+                "level": "html",
+                "origin": "navigation",
+                "basis": "token",
+                "finding": "match",
+                "count": 1,
+                "collection": true,
+                "stableReads": 3,
+                "fields": [
+                  {
+                    "key": "f1",
+                    "kind": "title",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "author",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "publisher",
+                    "state": "equal"
+                  }
+                ]
+              },
+              "signals": {
+                "submissions": 1,
+                "writes": 1,
+                "accepted": 1,
+                "rejected": 0,
+                "failed": 0,
+                "readAttempts": 12,
+                "blocked": 0
+              },
+              "elapsedMs": 3868,
+              "firstSeenMs": 148,
+              "observedMs": 3140
+            },
+            {
+              "gesture": "type",
+              "repeat": 2,
+              "entry": "new-link",
+              "transmission": [
+                {
+                  "key": "f1",
+                  "kind": "title",
+                  "state": "equal"
+                },
+                {
+                  "key": "f2",
+                  "kind": "author",
+                  "state": "equal"
+                },
+                {
+                  "key": "f3",
+                  "kind": "publisher",
+                  "state": "equal"
+                }
+              ],
+              "outcome": "confirmed",
+              "reasons": [],
+              "evidence": {
+                "level": "html",
+                "origin": "navigation",
+                "basis": "token",
+                "finding": "match",
+                "count": 1,
+                "collection": true,
+                "stableReads": 3,
+                "fields": [
+                  {
+                    "key": "f1",
+                    "kind": "title",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "author",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "publisher",
+                    "state": "equal"
+                  }
+                ]
+              },
+              "signals": {
+                "submissions": 1,
+                "writes": 1,
+                "accepted": 1,
+                "rejected": 0,
+                "failed": 0,
+                "readAttempts": 12,
+                "blocked": 0
+              },
+              "elapsedMs": 3858,
+              "firstSeenMs": 157,
+              "observedMs": 3142
+            }
+          ],
+          "consistent": true,
+          "outcome": "confirmed",
+          "repeats": 2,
+          "severity": "pass"
+        },
+        {
+          "gesture": "enter-button",
+          "trials": [
+            {
+              "gesture": "enter-button",
+              "repeat": 1,
+              "entry": "new-link",
+              "transmission": [
+                {
+                  "key": "f1",
+                  "kind": "title",
+                  "state": "equal"
+                },
+                {
+                  "key": "f2",
+                  "kind": "author",
+                  "state": "equal"
+                },
+                {
+                  "key": "f3",
+                  "kind": "publisher",
+                  "state": "equal"
+                }
+              ],
+              "outcome": "confirmed",
+              "reasons": [],
+              "evidence": {
+                "level": "html",
+                "origin": "navigation",
+                "basis": "token",
+                "finding": "match",
+                "count": 1,
+                "collection": true,
+                "stableReads": 3,
+                "fields": [
+                  {
+                    "key": "f1",
+                    "kind": "title",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "author",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "publisher",
+                    "state": "equal"
+                  }
+                ]
+              },
+              "signals": {
+                "submissions": 1,
+                "writes": 1,
+                "accepted": 1,
+                "rejected": 0,
+                "failed": 0,
+                "readAttempts": 12,
+                "blocked": 0
+              },
+              "elapsedMs": 3787,
+              "firstSeenMs": 153,
+              "observedMs": 3140
+            },
+            {
+              "gesture": "enter-button",
+              "repeat": 2,
+              "entry": "new-link",
+              "transmission": [
+                {
+                  "key": "f1",
+                  "kind": "title",
+                  "state": "equal"
+                },
+                {
+                  "key": "f2",
+                  "kind": "author",
+                  "state": "equal"
+                },
+                {
+                  "key": "f3",
+                  "kind": "publisher",
+                  "state": "equal"
+                }
+              ],
+              "outcome": "confirmed",
+              "reasons": [],
+              "evidence": {
+                "level": "html",
+                "origin": "navigation",
+                "basis": "token",
+                "finding": "match",
+                "count": 1,
+                "collection": true,
+                "stableReads": 3,
+                "fields": [
+                  {
+                    "key": "f1",
+                    "kind": "title",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "author",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "publisher",
+                    "state": "equal"
+                  }
+                ]
+              },
+              "signals": {
+                "submissions": 1,
+                "writes": 1,
+                "accepted": 1,
+                "rejected": 0,
+                "failed": 0,
+                "readAttempts": 12,
+                "blocked": 0
+              },
+              "elapsedMs": 3773,
+              "firstSeenMs": 146,
+              "observedMs": 3153
+            }
+          ],
+          "consistent": true,
+          "outcome": "confirmed",
+          "repeats": 2,
+          "severity": "pass"
+        },
+        {
+          "gesture": "enter-field",
+          "trials": [
+            {
+              "gesture": "enter-field",
+              "repeat": 1,
+              "entry": "new-link",
+              "transmission": [
+                {
+                  "key": "f1",
+                  "kind": "title",
+                  "state": "equal"
+                },
+                {
+                  "key": "f2",
+                  "kind": "author",
+                  "state": "equal"
+                },
+                {
+                  "key": "f3",
+                  "kind": "publisher",
+                  "state": "hidden"
+                }
+              ],
+              "outcome": "wrong-value",
+              "reasons": [],
+              "evidence": {
+                "level": "html",
+                "origin": "navigation",
+                "basis": "token",
+                "finding": "different",
+                "count": 1,
+                "collection": true,
+                "stableReads": 3,
+                "fields": [
+                  {
+                    "key": "f1",
+                    "kind": "title",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "author",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "publisher",
+                    "state": "different"
+                  }
+                ]
+              },
+              "signals": {
+                "submissions": 1,
+                "writes": 1,
+                "accepted": 1,
+                "rejected": 0,
+                "failed": 0,
+                "readAttempts": 12,
+                "blocked": 0
+              },
+              "elapsedMs": 3729,
+              "firstSeenMs": 159,
+              "observedMs": 3137
+            },
+            {
+              "gesture": "enter-field",
+              "repeat": 2,
+              "entry": "new-link",
+              "transmission": [
+                {
+                  "key": "f1",
+                  "kind": "title",
+                  "state": "equal"
+                },
+                {
+                  "key": "f2",
+                  "kind": "author",
+                  "state": "equal"
+                },
+                {
+                  "key": "f3",
+                  "kind": "publisher",
+                  "state": "hidden"
+                }
+              ],
+              "outcome": "wrong-value",
+              "reasons": [],
+              "evidence": {
+                "level": "html",
+                "origin": "navigation",
+                "basis": "token",
+                "finding": "different",
+                "count": 1,
+                "collection": true,
+                "stableReads": 3,
+                "fields": [
+                  {
+                    "key": "f1",
+                    "kind": "title",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f2",
+                    "kind": "author",
+                    "state": "equal"
+                  },
+                  {
+                    "key": "f3",
+                    "kind": "publisher",
+                    "state": "different"
+                  }
+                ]
+              },
+              "signals": {
+                "submissions": 1,
+                "writes": 1,
+                "accepted": 1,
+                "rejected": 0,
+                "failed": 0,
+                "readAttempts": 12,
+                "blocked": 0
+              },
+              "elapsedMs": 3751,
+              "firstSeenMs": 140,
+              "observedMs": 3147
+            }
+          ],
+          "consistent": true,
+          "outcome": "wrong-value",
+          "repeats": 2,
+          "severity": "fail"
+        }
+      ],
+      "status": "issues",
+      "elapsedMs": 31912,
+      "followUp": {
+        "attempts": 8,
+        "reads": 2,
+        "elapsedMs": 1364,
+        "results": [
+          {
+            "gesture": "click",
+            "repeat": 1,
+            "level": "html",
+            "fields": [
+              {
+                "key": "f1",
+                "kind": "title",
+                "state": "equal"
+              },
+              {
+                "key": "f2",
+                "kind": "author",
+                "state": "equal"
+              },
+              {
+                "key": "f3",
+                "kind": "publisher",
+                "state": "equal"
+              }
+            ],
+            "stableReads": 2,
+            "count": 1,
+            "outcome": "found"
+          },
+          {
+            "gesture": "click",
+            "repeat": 2,
+            "level": "html",
+            "fields": [
+              {
+                "key": "f1",
+                "kind": "title",
+                "state": "equal"
+              },
+              {
+                "key": "f2",
+                "kind": "author",
+                "state": "equal"
+              },
+              {
+                "key": "f3",
+                "kind": "publisher",
+                "state": "equal"
+              }
+            ],
+            "stableReads": 2,
+            "count": 1,
+            "outcome": "found"
+          },
+          {
+            "gesture": "type",
+            "repeat": 1,
+            "level": "html",
+            "fields": [
+              {
+                "key": "f1",
+                "kind": "title",
+                "state": "equal"
+              },
+              {
+                "key": "f2",
+                "kind": "author",
+                "state": "equal"
+              },
+              {
+                "key": "f3",
+                "kind": "publisher",
+                "state": "equal"
+              }
+            ],
+            "stableReads": 2,
+            "count": 1,
+            "outcome": "found"
+          },
+          {
+            "gesture": "type",
+            "repeat": 2,
+            "level": "html",
+            "fields": [
+              {
+                "key": "f1",
+                "kind": "title",
+                "state": "equal"
+              },
+              {
+                "key": "f2",
+                "kind": "author",
+                "state": "equal"
+              },
+              {
+                "key": "f3",
+                "kind": "publisher",
+                "state": "equal"
+              }
+            ],
+            "stableReads": 2,
+            "count": 1,
+            "outcome": "found"
+          },
+          {
+            "gesture": "enter-button",
+            "repeat": 1,
+            "level": "html",
+            "fields": [
+              {
+                "key": "f1",
+                "kind": "title",
+                "state": "equal"
+              },
+              {
+                "key": "f2",
+                "kind": "author",
+                "state": "equal"
+              },
+              {
+                "key": "f3",
+                "kind": "publisher",
+                "state": "equal"
+              }
+            ],
+            "stableReads": 2,
+            "count": 1,
+            "outcome": "found"
+          },
+          {
+            "gesture": "enter-button",
+            "repeat": 2,
+            "level": "html",
+            "fields": [
+              {
+                "key": "f1",
+                "kind": "title",
+                "state": "equal"
+              },
+              {
+                "key": "f2",
+                "kind": "author",
+                "state": "equal"
+              },
+              {
+                "key": "f3",
+                "kind": "publisher",
+                "state": "equal"
+              }
+            ],
+            "stableReads": 2,
+            "count": 1,
+            "outcome": "found"
+          },
+          {
+            "initial": "wrong-value",
+            "initialCount": 1,
+            "gesture": "enter-field",
+            "repeat": 1,
+            "level": "html",
+            "fields": [
+              {
+                "key": "f1",
+                "kind": "title",
+                "state": "equal"
+              },
+              {
+                "key": "f2",
+                "kind": "author",
+                "state": "equal"
+              },
+              {
+                "key": "f3",
+                "kind": "publisher",
+                "state": "different"
+              }
+            ],
+            "stableReads": 2,
+            "count": 1,
+            "outcome": "changed"
+          },
+          {
+            "initial": "wrong-value",
+            "initialCount": 1,
+            "gesture": "enter-field",
+            "repeat": 2,
+            "level": "html",
+            "fields": [
+              {
+                "key": "f1",
+                "kind": "title",
+                "state": "equal"
+              },
+              {
+                "key": "f2",
+                "kind": "author",
+                "state": "equal"
+              },
+              {
+                "key": "f3",
+                "kind": "publisher",
+                "state": "different"
+              }
+            ],
+            "stableReads": 2,
+            "count": 1,
+            "outcome": "changed"
+          }
+        ],
+        "status": "issues"
+      }
+    }
+  ]
+}

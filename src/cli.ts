@@ -19,6 +19,8 @@ import { buildSummary, buildRecheckSummary } from './cli/summary';
 import { project, readSpec, resolveInput, databaseFor } from './cli/target';
 import { discoverTestDatabase } from './discovery/database';
 import { newFile, newFolder, saveReport, readCheckpoint, saveCheckpoint } from './cli/output';
+import { review } from './cli/review';
+import { ReviewInputError } from './review/codec';
 
 export {
   optionsFor,
@@ -38,6 +40,16 @@ export { buildSummary, buildRecheckSummary };
 export { discoverTestDatabase };
 export { resolveInput };
 export { renderHtml, renderText, renderRecheckHtml, renderRecheckText } from './report';
+export {
+  projectReport,
+  parseEvidence,
+  parseJson,
+  MAX_REPORT_BYTES,
+  MAX_EVIDENCE_BYTES,
+  ReviewInputError,
+} from './review/codec';
+export { auditEvidence, compareEvidence } from './review/analyze';
+export { renderReviewHtml, renderReviewText } from './review/render';
 
 function line(value: unknown) {
   process.stdout.write((typeof value === 'string' ? value : JSON.stringify(value, null, 2)) + '\n');
@@ -131,6 +143,20 @@ async function run(args: CLIArgs, signal: AbortSignal) {
     }
     case 'variant':
       return variant(args);
+    case 'export':
+    case 'audit':
+    case 'compare': {
+      const result = await review(args);
+      if (result.output !== undefined) line(result.output);
+      if (result.file) {
+        const label =
+          command === 'export'
+            ? t('Export à vérifier avant partage', 'Check before sharing')
+            : t('Bilan', 'Review');
+        log(label + '  ' + pathText(result.file));
+      }
+      return result.exitCode;
+    }
     case 'serve':
       return serve(ids[0], args, signal);
   }
@@ -274,7 +300,10 @@ async function run(args: CLIArgs, signal: AbortSignal) {
 }
 
 export async function main(argv = process.argv.slice(2)) {
-  let lang: Language = argv.includes('fr') ? 'fr' : 'en';
+  // A parser error can occur before args.lang is available.
+  let lang: Language = argv.some((arg, i) => arg === '--lang=fr' || (arg === '--lang' && argv[i + 1] === 'fr'))
+    ? 'fr'
+    : 'en';
   const stop = new AbortController();
   const cancel = () => stop.abort();
   process.once('SIGINT', cancel);
@@ -286,7 +315,7 @@ export async function main(argv = process.argv.slice(2)) {
   } catch (e) {
     const code = stop.signal.aborted
       ? 'cancelled'
-      : e instanceof HumanTestError || e instanceof SpecError
+      : e instanceof HumanTestError || e instanceof SpecError || e instanceof ReviewInputError
         ? e.code
         : 'internal';
     const message = errorMessage(code, lang);

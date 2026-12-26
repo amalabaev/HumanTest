@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "humantest",
-  "version": "0.2.0",
-  "description": "Compare click and Enter on disposable local web forms. Verify saved values, detect duplicates and export Playwright regression tests.",
+  "version": "0.3.0",
+  "description": "Test saves across click and Enter on disposable local forms, compare HumanTest reports and export Playwright regressions.",
   "author": {
     "name": "amalabaev",
     "url": "https://github.com/amalabaev"
@@ -16,13 +16,14 @@
       "requires_local_executor": true,
       "interface": {
         "displayName": "HumanTest",
-        "shortDescription": "Check what a web form saved after click or Enter",
-        "longDescription": "Test a disposable local web app with synthetic records. Compare submitted fields with independent reads, catch missing values or duplicates and export a Playwright regression test.",
+        "shortDescription": "Check what forms saved and compare reports across fixes",
+        "longDescription": "Test a disposable local web app with synthetic records. Compare submitted fields with independent reads, catch missing values or duplicates, compare two reports offline and export a Playwright regression test.",
         "developerName": "amalabaev",
         "websiteURL": "https://github.com/amalabaev/HumanTest",
         "capabilities": ["Read", "Write"],
         "defaultPrompt": [
-          "Use HumanTest to run its disposable example and explain the evidence for each save."
+          "Use HumanTest to run its disposable example and explain the evidence for each save.",
+          "Compare these two HumanTest reports offline. Which trials changed or went missing?"
         ],
         "brandColor": "#133E39"
       }

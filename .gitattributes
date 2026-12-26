@@ -2,6 +2,9 @@
 *.svg text eol=lf
 *.cjs text eol=lf
 *.json text eol=lf
+# Preserve the WebVTT cue separator after the final subtitle.
+*.vtt text eol=lf whitespace=-blank-at-eof
 *.zip binary
 *.gif binary
 *.png binary
+*.mp4 binary

@@ -1,8 +1,8 @@
 {
   "name": "humantest",
   "displayName": "HumanTest",
-  "version": "0.2.0",
-  "description": "Compare click and Enter on disposable local web forms. Verify saved values, detect duplicates and export Playwright regression tests.",
+  "version": "0.3.0",
+  "description": "Test saves across click and Enter on disposable local forms, compare HumanTest reports and export Playwright regressions.",
   "author": {
     "name": "amalabaev",
     "url": "https://github.com/amalabaev"

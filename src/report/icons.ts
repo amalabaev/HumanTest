@@ -14,6 +14,7 @@ const paths = {
   warning: 'M11 4a1.2 1.2 0 0 1 2 0l9 15a1.2 1.2 0 0 1-1 1.7H3A1.2 1.2 0 0 1 2 19ZM12 9v5m0 3v.1',
   unknown: 'M21 12A9 9 0 1 1 3 12a9 9 0 0 1 18 0ZM9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 1.7M12 17v.1',
   print: 'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6ZM17 11.5h1',
+  save: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
   down: 'M6 9l6 6 6-6',
   right: 'm9 5 7 7-7 7',
   observe: 'M2 12c6-10 14-10 20 0-6 10-14 10-20 0Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
@@ -23,7 +24,18 @@ const paths = {
   entry: 'M10 4h10v16H10M3 12h12m-5-5 5 5-5 5',
   source: 'M4 6c0-4 16-4 16 0s-16 4-16 0Zm0 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',
 } satisfies Record<
-  Gesture | Severity | 'print' | 'down' | 'right' | 'observe' | 'clock' | 'info' | 'source' | 'probe' | 'entry',
+  | Gesture
+  | Severity
+  | 'print'
+  | 'save'
+  | 'down'
+  | 'right'
+  | 'observe'
+  | 'clock'
+  | 'info'
+  | 'source'
+  | 'probe'
+  | 'entry',
   string
 >;
 

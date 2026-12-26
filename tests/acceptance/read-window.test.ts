@@ -25,6 +25,48 @@ const form = () =>
   );
 type Row = { id: number; title: string; city: string };
 
+for (const mode of ['stable', 'changed', 'unavailable'])
+  test('a slow final read after two fast reads · ' + mode, async (t) => {
+    const rows: Row[] = [];
+    let reads = 0;
+    const app = await local(async (req, res, url, body) => {
+      if (url.pathname === '/') return html(res, form());
+      if (url.pathname !== '/items') return;
+      if (req.method === 'POST') {
+        rows.push({ id: 1, ...JSON.parse(body) });
+        return json(res, { id: 1 }, 201);
+      }
+      if (rows.length && ++reads >= 3) {
+        // The first two probes could not predict the latency of this response.
+        await rest(145);
+        if (mode === 'changed') return json(res, [{ ...rows[0], city: 'Dijon' }]);
+        if (mode === 'unavailable') return json(res, {}, 503);
+      }
+      return json(res, rows);
+    });
+    t.after(app.close);
+    const options = optionsFor(app.origin, {
+      gestures: ['click'],
+      repetitions: 1,
+      observationMs: 1300,
+      settleMs: 220,
+      fullWindow: true,
+    });
+    const trial = (await audit(browser, options)).results[0].trials[0];
+    assert.equal(rows.length, 1);
+    assert.ok(reads >= 3 && reads <= 4);
+    if (mode === 'unavailable') {
+      assert.equal(trial.outcome, 'inconclusive', JSON.stringify(trial));
+      assert.ok(trial.reasons.includes('late-change'));
+    } else if (mode === 'changed') {
+      assert.equal(trial.outcome, 'inconclusive', JSON.stringify(trial));
+      assert.ok(trial.evidence.fields.some((f) => f.kind === 'city' && f.state === 'different'));
+    } else {
+      assert.equal(trial.outcome, 'confirmed', JSON.stringify(trial));
+      assert.ok(trial.evidence.stableReads >= 3);
+    }
+  });
+
 test('longer observation windows permit slow GETs and still require independent observations', async (t) => {
   assert.equal(readTimeout(3200), 1150);
   assert.equal(readTimeout(60000), 10000);

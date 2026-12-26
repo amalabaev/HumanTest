@@ -32,6 +32,42 @@ const messages: Record<string, [string, string]> = {
     'Indique avec --from un dossier de contrôle de cette version contenant checkpoint.private.json.',
     'Pass --from with a check directory from this version containing checkpoint.private.json.',
   ],
+  'compare-from': [
+    'Indique le rapport après correction puis --from suivi du rapport initial.',
+    'Pass the new report followed by --from and the baseline report.',
+  ],
+  'review-file': [
+    'Choisis un fichier JSON local lisible sans lien symbolique, ou un dossier contenant report.json.',
+    'Choose a readable local JSON file without a symbolic link, or a folder containing report.json.',
+  ],
+  'review-destination': [
+    'Pour export, donne à --out le nom d’un nouveau fichier .json.',
+    'For export, set --out to a new .json file.',
+  ],
+  'invalid-json': [
+    'Fichier illisible. Utilise du JSON en UTF-8 avec des clés uniques.',
+    'Unreadable JSON. Use UTF-8 JSON with unique keys.',
+  ],
+  'too-large': [
+    'La taille maximale est de 2 Mio pour un rapport et 512 Kio pour un export.',
+    'Reports can be up to 2 MiB and evidence exports up to 512 KiB.',
+  ],
+  'invalid-report': [
+    'Rapport invalide. Utilise le fichier report.json d’un seul contrôle ou un export HumanTest.',
+    'Invalid report. Use report.json from a single check or a HumanTest evidence export.',
+  ],
+  'invalid-evidence': [
+    'Export invalide. Recrée le fichier avec la commande export sur le rapport original.',
+    'Invalid evidence file. Run export again on the original report.',
+  ],
+  'private-data': [
+    'Données privées refusées. Garde les repères privés en local et utilise report.json.',
+    'Private data refused. Keep checkpoints private and use report.json.',
+  ],
+  'multiple-runs': [
+    'Un seul contrôle par rapport est accepté. Choisis un rapport individuel.',
+    'Only one run per report is supported. Select a single-run report.',
+  ],
   'checkpoint-target': [
     'La route est différente du contrôle initial. Reprends la même page de formulaire.',
     'This route differs from the initial check. Use the same form page.',
@@ -251,6 +287,30 @@ export function help(lang: Language) {
       'A test target locates its page. Only variant copies the original scenario.',
     ),
     '',
+    t('Rapports hors ligne · sans navigateur ni envoi', 'Offline reports · no browser or upload'),
+    '  export <report>       ' +
+      t(
+        'Exporter le JSON minimal sur stdout ou avec --out <nouveau.json>',
+        'Export minimal JSON to stdout or --out <new.json>',
+      ),
+    '  audit <report>        ' + t('Évaluer les preuves disponibles', 'Assess the available evidence'),
+    '  compare <after> --from <before> [--same-scenario]',
+    '  --same-scenario       ' +
+      t(
+        'Tu confirmes que les deux contrôles portent sur le même scénario. Sans cette option, la correction reste à confirmer.',
+        'You confirm both runs tested the same scenario. Without this flag a fix remains unconfirmed.',
+      ),
+    '  ' +
+      t(
+        'Entrées acceptées · report.json, son dossier ou un export HumanTest. Garde checkpoint.private.json en local.',
+        'Inputs · report.json, its folder or a HumanTest evidence export. Keep checkpoint.private.json private.',
+      ),
+    '  ' +
+      t(
+        'Pour audit et compare, --out <nouveau dossier> écrit review.html et review.json.',
+        'For audit and compare, --out <new folder> writes review.html and review.json.',
+      ),
+    '',
     t('Options', 'Options'),
     '  --lang fr|en  --json  --quiet  --out <' + t('nouveau dossier', 'new directory') + '>  --no-save',
     '  --summary             ' +
@@ -283,8 +343,8 @@ export function help(lang: Language) {
       'The reference click is included. check may leave test data behind. No automatic deletion.',
     ),
     t(
-      'Sortie check   0 conforme · 1 anomalie · 2 partiel · 3 erreur de lancement',
-      'check exit   0 pass · 1 issue · 2 partial · 3 startup error',
+      'Sortie check, audit, compare   0 conforme · 1 anomalie · 2 partiel · 3 erreur',
+      'check, audit, compare exit   0 pass · 1 issue · 2 partial · 3 error',
     ),
   ].join('\n');
 }

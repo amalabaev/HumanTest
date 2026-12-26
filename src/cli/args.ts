@@ -22,6 +22,7 @@ const options = {
   quick: flag,
   checkpoint: flag,
   from: str,
+  'same-scenario': flag,
   sqlite: flag,
   summary: flag,
   out: { ...str, short: 'o' },
@@ -53,6 +54,9 @@ const commands: Record<string, string[]> = {
   plan: [...controlFlags, 'action-ms', 'gestures'],
   check: [...controlFlags, ...auditFlags, ...outputFlags, 'test-data', 'proof', 'checkpoint', 'summary'],
   recheck: [...controlFlags, ...outputFlags, 'from', 'action-ms', 'wait-ms', 'settle-ms', 'summary'],
+  export: ['out'],
+  audit: ['out'],
+  compare: ['from', 'same-scenario', 'out'],
   demo: [...auditFlags, ...outputFlags, 'all'],
   serve: [],
 };
@@ -91,7 +95,7 @@ export function parse(argv: string[]) {
   if (!Object.hasOwn(commands, command)) bad();
   if (!['help', 'version'].includes(command)) {
     if (positionals.length > 2 || (value && ['setup', 'doctor'].includes(command))) bad();
-    if (!value && ['variant', 'spec'].includes(command)) bad();
+    if (!value && ['variant', 'spec', 'export', 'audit', 'compare'].includes(command)) bad();
     for (const name of keys) if (!['json', 'quiet', 'lang', ...commands[command]].includes(name)) bad();
   }
   if (
@@ -101,6 +105,7 @@ export function parse(argv: string[]) {
   )
     bad();
   if (command === 'recheck' && !v.from) throw new HumanTestError('bad-checkpoint');
+  if (command === 'compare' && !v.from) throw new HumanTestError('compare-from');
   if (command === 'check' && !v['test-data']) throw new HumanTestError('test-data');
   if (
     command === 'variant' &&

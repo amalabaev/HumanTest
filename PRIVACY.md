@@ -1,8 +1,17 @@
 # HumanTest privacy notice
 
-This notice covers [HumanTest](https://github.com/amalabaev/HumanTest) 0.2.0, a skill and local testing tool maintained by [amalabaev](https://github.com/amalabaev). The runner works on your machine. It has no built-in usage analytics and does not send test results to the maintainer.
+This notice covers [HumanTest](https://github.com/amalabaev/HumanTest) 0.3.0, maintained by [amalabaev](https://github.com/amalabaev). The skill, CLI and optional local MCP process run on your machine. Local commands have no built-in usage analytics and do not send test results to the maintainer. A separate, optional remote service receives files you choose to share through an assistant.
 
 **Use a trusted, disposable local app with invented data.** Keep production data, real accounts, credentials, payments and outbound messaging out of the test environment.
+
+## Choose where to review results
+
+- **HTML export.** The HTML report for an eligible single run embeds the same limited evidence as the CLI export. The download button saves it locally on request. A separate SQLite recheck stays outside that file. Keep the original HTML private.
+- **Offline CLI.** `audit`, `compare` and `export` read local files without opening your app or contacting the remote service. An export keeps field categories, ordinal labels, gestures, timing settings, request counts, response codes and readback outcomes. It omits project paths, URLs, input values, record IDs and private markers. Review every file before sharing. Categories and counts can still reveal information about a project.
+- **[Web comparator](https://humantest-reports.amalabaev.chatgpt.site/).** HumanTest analyzes selected exports in the open tab. It does not upload them or save them in browser storage. Loading the site, examples and video still sends network requests to the host. Close the tab and remove any saved downloads when finished.
+- **Remote MCP.** Attaching an export to a chat transmits it to the assistant provider. A tool call supplies temporary download links, file identifiers and any filename or media type provided. The service retrieves up to two selected exports, processes them in memory and returns a structured review and text summary. A rejected file can be read during validation. Never attach a raw report, private checkpoint, log or database. The service has no report storage, advertising, analytics or application logs of file contents.
+
+The hosted comparator and service use ChatGPT Sites and Cloudflare infrastructure. Hosting and assistant providers may process connection and account information and retain operational or conversation records under their own policies. HumanTest does not use account identity headers. Manage chat files and history with the assistant provider. See the [service notice](https://humantest-reports.amalabaev.chatgpt.site/privacy), [terms](https://humantest-reports.amalabaev.chatgpt.site/terms) and [OpenAI privacy policy](https://openai.com/policies/privacy-policy/).
 
 ## What the runner processes
 
@@ -26,6 +35,7 @@ The [online demo](https://amalabaev.github.io/HumanTest/) shows recorded example
 - HumanTest closes temporary browser sessions after a run. The bundled directory example removes its temporary app and database during normal cleanup. Its reports remain.
 - By default, checks save HTML and JSON under `.humantest/`. Standard reports use counts, field categories and findings. Treat all output as private, especially `inspect` and `spec` results, source copies from `variant`, application logs and terminal history. Use `--out` to select a private folder or `--no-save` on a check to skip report files. Terminal output and app writes can still occur.
 - `--checkpoint` saves synthetic markers and comparison details in `checkpoint.private.json` for later checks without another submission. Omit this option if you do not need it. Never share the file.
+- The [local MCP server](docs/mcp-local.en.md) stores private plans, run state, reports and checkpoints in `~/.humantest/mcp` or `HUMANTEST_MCP_HOME` outside the project. The client receives opaque IDs, field categories and summaries. An unused plan expires after ten minutes. Expiry does not erase files. An authorized campaign may continue after disconnect. Once it finishes, remove its run directory when no longer needed. Disable `--allow-test-data` and `--allow-test-sqlite` in the client configuration to withdraw those permissions and restart the server.
 - Reports, checkpoints, exported tests and copied files have no automatic expiry. Delete them when finished and review backups and synced folders. Reset your test app separately to remove records and logs. Uninstalling the skill does not clear them.
 - The runtime cache defaults to `~/.cache/humantest`. Use `HUMANTEST_HOME` to choose a separate location. npm and Playwright can keep their own caches. Cached software remains until removed or cleared by the relevant tool. Other services apply their own retention policies.
 

@@ -51,6 +51,9 @@ header {border-bottom:1px solid var(--line);padding:20px 0}
   border:1px solid var(--line);padding:7px 13px;font-weight:600
 }
 .tools button:hover {border-color:#95b5aa;background:#fafffc}
+.tools button[hidden] {display:none}
+#export-initial {color:#fff;background:var(--brand);border-color:var(--brand)}
+#export-initial:hover {background:var(--green);border-color:var(--green)}
 .workbench {margin-top:28px;display:grid;align-items:start;grid-template-columns:minmax(0,1fr)}
 .multi .workbench {grid-template-columns:254px minmax(0,1fr);gap:clamp(25px,3.5vw,55px)}
 aside {min-width:0}
@@ -242,6 +245,8 @@ footer {font-size:12px;gap:6px 18px;flex-wrap:wrap;color:var(--muted);padding:0 
 @media screen and (max-width:820px) {
   .frame,.frame.multi {width:calc(100% - 36px)}
   .tools {gap:10px}
+  .tools:has(#export-initial:not([hidden])) time {display:none}
+  .frame:has(#export-initial:not([hidden])) footer time {display:inline}
   td.verdict>.ic {display:none}
   td.verdict {padding-right:5px}
   thead th {font-size:11px}
@@ -317,6 +322,12 @@ footer {font-size:12px;gap:6px 18px;flex-wrap:wrap;color:var(--muted);padding:0 
   .technical summary {min-height:44px}
   footer {line-height:1.55}
 }
+@media screen and (max-width:600px) {
+  header:has(#export-initial:not([hidden])) {display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:12px}
+  .tools:has(#export-initial:not([hidden])) {display:contents}
+  #export-initial {grid-column:1/-1;min-height:44px;justify-content:center;font-size:13px}
+  #export-initial span {display:inline}
+}
 @media screen and (max-width:374px) {
   .frame,.frame.multi {width:calc(100% - 22px)}
   .brand span, .tools button span {display:none}
@@ -338,7 +349,7 @@ footer {font-size:12px;gap:6px 18px;flex-wrap:wrap;color:var(--muted);padding:0 
   header {padding:0 0 8px}
   .tools time {display:inline}
   .workbench,.multi .workbench {display:block;margin-top:16px}
-  aside,.interactive #print,.interactive .switch,.legend,.technical summary {display:none}
+  aside,.interactive #print,#export-initial,.interactive .switch,.legend,.technical summary {display:none}
   .interactive [data-gesture][data-active=false],.interactive [data-trial][data-active=false],
   .interactive .plain-label {display:block}
   .details {background:#fff;color:var(--ink);border-color:#a9c0b8;margin-top:10px}

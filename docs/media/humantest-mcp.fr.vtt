@@ -1,0 +1,89 @@
+WEBVTT
+
+STYLE
+::cue { font-size: 64%; background-color: rgba(5,31,28,.96); color: #fff; }
+
+00:00:00.000 --> 00:00:05.000 line:84%
+HumanTest vérifie les champs enregistrés
+selon quatre modes de validation.
+
+00:00:05.000 --> 00:00:09.458 line:84%
+Ouvrez un export HumanTest.
+Le fichier reste dans cet onglet.
+
+00:00:09.458 --> 00:00:13.458 line:84%
+Avec Entrée dans un champ,
+l’éditeur est incorrect aux deux essais.
+
+00:00:13.458 --> 00:00:20.208 line:84%
+Ajoutez le second export et confirmez
+que le même scénario a été testé.
+
+00:00:20.208 --> 00:00:24.083 line:84%
+Les huit essais sont conformes.
+Dépliez le geste concerné.
+
+00:00:24.083 --> 00:00:28.333 line:84%
+L’éditeur attendu est présent
+à la relecture des deux nouveaux essais.
+
+00:00:28.333 --> 00:00:34.833 line:2% position:51%,center size:42%
+Deux outils en lecture seule.
+Le SDK analyse des cas publics.
+
+00:00:34.833 --> 00:00:39.583 line:2% position:51%,center size:42%
+Six essais conformes sur huit.
+Les deux échecs suivent Entrée.
+
+00:00:39.583 --> 00:00:44.333 line:2% position:51%,center size:42%
+La requête ne montre aucun éditeur.
+La valeur relue est incorrecte.
+
+00:00:44.333 --> 00:00:49.083 line:2% position:51%,center size:42%
+Huit réponses en erreur HTTP 500.
+Une autre session lit huit fiches.
+
+00:00:49.083 --> 00:00:53.833 line:2% position:51%,center size:42%
+Vérifiez les fiches existantes.
+Réessayer peut créer des doublons.
+
+00:00:53.833 --> 00:00:58.583 line:2% position:51%,center size:42%
+Sur ce scénario, les huit essais
+sont désormais conformes.
+
+00:00:58.583 --> 00:01:03.333 line:2% position:51%,center size:42%
+L’éditeur est désormais correct
+aux deux essais qui échouaient.
+
+00:01:03.333 --> 00:01:08.083 line:2% position:51%,center size:42%
+Cette simulation omet les essais
+qui révélaient le défaut.
+
+00:01:08.083 --> 00:01:12.833 line:2% position:51%,center size:42%
+Six réussites ne suffisent pas.
+Rejouez les deux essais manquants.
+
+00:01:12.833 --> 00:01:17.583 line:2% position:51%,center size:42%
+Inversez le sens de comparaison.
+Partez du rapport corrigé.
+
+00:01:17.583 --> 00:01:22.333 line:2% position:51%,center size:42%
+Les deux erreurs réapparaissent.
+L’outil signale une régression.
+
+00:01:22.333 --> 00:01:26.833 line:2% position:51%,center size:42%
+Sans rapport, l’agent devrait
+demander un export.
+
+00:01:26.833 --> 00:01:31.333 line:2% position:51%,center size:42%
+Le serveur distant ne peut pas
+ouvrir ou modifier la base locale.
+
+00:01:31.333 --> 00:01:35.833 line:2% position:51%,center size:42%
+Gardez les repères privés en local.
+Partagez uniquement un export.
+
+00:01:35.833 --> 00:01:41.833 line:84%
+Utilisez la commande locale export.
+La limite est de 512 Kio par fichier.
+

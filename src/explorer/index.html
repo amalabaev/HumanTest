@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="Compare HumanTest reports for missed fields, duplicate saves and lost coverage. Inspect sample reports or review your own exports locally in the browser." />
+    <title>HumanTest · Report comparison</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/browser.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="symbols" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2.2-6.5-2.5-10-1v14c3.5-1.5 7-1.2 10 1 3-2.2 6.5-2.5 10-1V5c-3.5-1.5-7-1.2-10 1v14"/></symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 19V5a1 1 0 0 1 1-1h5l2.5 3H19a1 1 0 0 1 1 1v2M3 19l2.5-8H22l-2.5 8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></symbol>
+        <symbol id="i-doc" viewBox="0 0 24 24"><path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9l-6-6v6h6M9 13h6m-6 4h4"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M3 17v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></symbol>
+        <symbol id="i-click" viewBox="0 0 24 24"><path d="m6 4 14 9-6 1 3 6-3 1-3-6-5 4Z"/></symbol>
+        <symbol id="i-type" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M8 15h8"/></symbol>
+        <symbol id="i-enter-button" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M17 9v4H8m2.5-2.5L8 13l2.5 2.5"/></symbol>
+        <symbol id="i-enter-field" viewBox="0 0 24 24"><path d="M5 4v16M3 4h4M3 20h4M21 6v8H10m4-4-4 4 4 4"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-tick" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3h.1"/></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="/" aria-label="HumanTest"><img width="35" height="35" src="/icon.svg" alt="" />HumanTest</a>
+        <nav aria-label="Navigation">
+          <a href="/guide"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>Guide</a>
+          <a href="https://github.com/amalabaev/HumanTest" class="github">GitHub</a>
+          <button type="button" id="language" lang="fr" aria-label="Afficher en français">FR</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1 data-fr="Comparateur de rapports">Report comparison</h1>
+          <p data-fr="Vérifie ce que le formulaire a enregistré au clic et avec Entrée.">Check what the form saved on click and Enter.</p>
+        </div>
+        <button type="button" class="primary" id="open" aria-expanded="false" aria-controls="files">
+          <svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>
+          <span>Open my exports</span>
+        </button>
+      </div>
+      <div id="examples" role="group" aria-labelledby="examples-title">
+        <span id="examples-title" data-fr="Exemples">Examples</span>
+        <button type="button" data-case="fix" aria-pressed="true" data-fr="Correctif testé">Tested fix</button>
+        <button type="button" data-case="reduced" aria-pressed="false" data-fr="Couverture réduite">Reduced coverage</button>
+        <button type="button" data-case="error" aria-pressed="false" data-fr="Erreur HTTP 500">HTTP 500 error</button>
+      </div>
+      <section id="files" aria-labelledby="files-title" hidden>
+        <h2 id="files-title" data-fr="Tes exports HumanTest">Your HumanTest exports</h2>
+        <p data-fr="Choisis un export pour l’analyser ou deux pour les comparer.">Choose one export to review, or two to compare.</p>
+        <div class="slots" id="slots"></div>
+        <label id="consent" hidden>
+          <input type="checkbox" id="same" autocomplete="off" />
+          <span data-fr="Les deux exports portent sur le même formulaire et le même scénario.">Both exports cover the same form and scenario.</span>
+        </label>
+        <p class="privacy"><svg aria-hidden="true" class="i"><use href="#i-lock"/></svg>
+          <span data-fr="Les fichiers restent dans cet onglet. Format humantest/evidence-v1, 512 Kio maximum par fichier.">Files stay in this tab. Use humantest/evidence-v1, up to 512 KiB per file.</span>
+          <a href="/guide" data-fr="Créer un export">Create an export</a>
+        </p>
+      </section>
+      <noscript>Enable JavaScript to review reports in this browser. Active JavaScript pour analyser les rapports dans ce navigateur.</noscript>
+      <p id="problem" role="alert" hidden></p>
+      <p id="updates" class="sr" role="status"></p>
+      <div id="output"></div>
+    </main>
+    <footer class="wrap">
+      <nav>
+        <a href="/demo" data-fr="Démo vidéo">Video demo</a>
+        <a href="/privacy" data-fr="Confidentialité">Privacy</a>
+        <a href="/terms" data-fr="Conditions d’utilisation">Terms of use</a>
+        <a href="https://github.com/amalabaev/HumanTest">GitHub</a>
+      </nav>
+      <span data-fr="HumanTest · Licence MIT">HumanTest · MIT license</span>
+    </footer>
+  </body>
+</html>

@@ -414,7 +414,8 @@ export function decodeCheckpoint(text: string): Checkpoint {
   if (
     !data ||
     data.schema !== 'humantest/private-v1' ||
-    data.version !== VERSION ||
+    // The evidence protocol changed in 0.3, the private marker format did not.
+    (data.version !== VERSION && data.version !== '0.2.0') ||
     typeof data.createdAt !== 'string' ||
     !Number.isFinite(Date.parse(data.createdAt)) ||
     new Date(data.createdAt).toISOString() !== data.createdAt ||

@@ -174,7 +174,7 @@ const flags = constants.O_RDONLY | (constants.O_NOFOLLOW || 0) | (constants.O_NO
 // Some Windows Node releases return dev=0 for path metadata but a real
 // volume serial for open handles. Obtain it once from the checked project
 // directory. Compare 64-bit NTFS identifiers without rounding them to Number.
-async function directoryVolume(root: string, before: BigIntStats) {
+export async function directoryVolume(root: string, before: BigIntStats) {
   const handle = await open(root, flags);
   try {
     const current = await handle.stat({ bigint: true });
@@ -186,7 +186,7 @@ async function directoryVolume(root: string, before: BigIntStats) {
   }
 }
 
-async function readChecked(file: string, before: BigIntStats, decoder: TextDecoder, volume?: bigint) {
+export async function readChecked(file: string, before: BigIntStats, decoder: TextDecoder, volume?: bigint) {
   const handle = await open(file, flags);
   try {
     const current = await handle.stat({ bigint: true });

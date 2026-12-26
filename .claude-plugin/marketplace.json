@@ -1,6 +1,6 @@
 {
   "name": "humantest-tools",
-  "description": "HumanTest for local web form testing with Playwright.",
+  "description": "Test local web forms with Playwright and review saved results offline.",
   "owner": {
     "name": "amalabaev"
   },
@@ -8,7 +8,7 @@
     {
       "name": "humantest",
       "source": "./",
-      "description": "Check what a disposable local web form saves after click or Enter."
+      "description": "Compare form test reports, check what click or Enter saved and catch missing coverage."
     }
   ]
 }

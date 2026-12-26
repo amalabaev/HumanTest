@@ -51,6 +51,8 @@ export interface Surface {
   selector: string;
   native: boolean;
   hints: string[];
+  /** Only the hidden routing commands already present in the private hints. */
+  operationHints?: string[];
   pagePath: string;
   secretControl: 'credentials' | 'payment' | null;
   controls: Control[];
@@ -464,6 +466,7 @@ export function describe({
       selector: util.selector(el),
       native,
       hints,
+      operationHints: operations.get(el),
       defaultSubmitter,
       pagePath,
       secretControl: secret ? (secret.matches('input[type=password]') ? 'credentials' : 'payment') : null,
