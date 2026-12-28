@@ -1,6 +1,6 @@
 # HumanTest Local · Docker and Glama
 
-[Français](#français) · [Local MCP guide](mcp-local.en.md) · [Guide du MCP local](mcp-local.md)
+[HumanTest on Glama](https://glama.ai/mcp/servers/amalabaev/HumanTest) · [Français](#français) · [Local MCP guide](mcp-local.en.md) · [Guide du MCP local](mcp-local.md)
 
 ## English
 
@@ -43,7 +43,9 @@ Disconnect the client and press Ctrl+C in the demo terminal when done. Removing 
 
 ### Directory checks
 
-The [Glama build](https://glama.ai/mcp/methodology) can start the default command and list the four tools without an app, API key or database. A live test still needs a running form. The [maintainer file](../glama.json) identifies the GitHub owner. The Dockerfile builds the server with `npm run build:local` and installs [Chromium headless shell](https://playwright.dev/docs/browsers#chromium-headless-shell) and its Linux dependencies.
+### How Glama checks the server
+
+The [Glama listing](https://glama.ai/mcp/servers/amalabaev/HumanTest) exposes the four tool definitions for version 0.3.0. The [maintainer file](../glama.json) identifies the GitHub owner. The directory uses its own build configuration. It compiles the public code with Node.js 24 and `npm run build:local`, installs [Chromium headless shell](https://playwright.dev/docs/browsers#chromium-headless-shell) and runs `doctor --json` as an unprivileged user. The process starts with `--project /workspace` and an empty project. No credentials or write permissions are needed to list the tools. Checking actual form behavior requires a running test app.
 
 ## Français
 
@@ -57,4 +59,6 @@ L’[image](../Dockerfile) lance les quatre outils MCP locaux sur l’entrée et
 4. Pour créer des enregistrements fictifs **uniquement dans cette démo jetable**, ajoute `"--allow-test-data"` à la fin du tableau `args`. Reconnecte le client, demande un nouveau plan et approuve-le. Passe son `planId` à `start_form_check` puis le `runId` obtenu à `get_check_result` jusqu’à la fin. Le verdict attendu est `issue`, car la touche Entrée dans un champ peut créer un doublon.
 5. Déconnecte le client et arrête la démo avec Ctrl+C. La suppression du conteneur efface les données fictives, les plans et les rapports. Garde les fichiers privés en local. Ne fournis aucune donnée de production, information médicale ou clé d’accès.
 
-Pour le référencement, Glama peut lancer la commande par défaut et lister les outils sans application, clé ou base de données. Cette vérification ne couvre pas l’essai avec un formulaire. Le fichier `glama.json` désigne le responsable du dépôt. Le Dockerfile définit la compilation et l’installation de Chromium.
+### Ce que vérifie Glama
+
+La [fiche Glama](https://glama.ai/mcp/servers/amalabaev/HumanTest) présente les quatre outils de la version 0.3.0. Le fichier `glama.json` identifie le responsable du dépôt. Glama utilise sa propre configuration de compilation avec Node.js 24 et `npm run build:local`, installe Chromium et lance `doctor --json` sans droits administrateur. Le serveur démarre avec `--project /workspace` sur un dossier vide. La découverte des outils ne nécessite ni clé ni autorisation d’écriture. Pour vérifier un formulaire, il faut une application de test en cours d’exécution.

@@ -12,7 +12,7 @@ HumanTest est un skill pour les agents de code et un outil local en ligne de com
 
 [Voir les trois vidéos de 24 secondes](https://amalabaev.github.io/HumanTest/videos/?lang=fr). Chaque vidéo permet ensuite d’explorer le cas dans le navigateur, sans installation.
 
-Pour un client MCP de bureau, [installer le paquet MCPB](distribution/registry/INSTALL.md#français) référencé dans le [registre MCP officiel](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.amalabaev%2Fhumantest/versions/0.3.0) ou [essayer le conteneur Docker](docs/glama.md). Les envois de formulaires et la lecture directe de SQLite sont désactivés par défaut.
+Pour un client MCP de bureau, [installer le paquet MCPB](distribution/registry/INSTALL.md#français) référencé dans le [registre MCP officiel](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.amalabaev%2Fhumantest/versions/0.3.0) ou [essayer le conteneur Docker](docs/glama.md). [Glama présente les quatre outils](https://glama.ai/mcp/servers/amalabaev/HumanTest). Les envois de formulaires et la lecture directe de SQLite sont désactivés par défaut.
 
 ## Passer de la version 0.2.0 à 0.3.0
 

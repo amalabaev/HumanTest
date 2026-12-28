@@ -20,7 +20,7 @@
 
 **[Watch three 24-second clips](https://amalabaev.github.io/HumanTest/videos/?lang=en)** about missing checks, contacts saved despite HTTP 500, and a form that loses a field when you press Enter.
 
-For desktop agents, [set up the local MCP bundle](distribution/registry/README.md) listed in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.amalabaev%2Fhumantest/versions/0.3.0) or [run the isolated Docker example](docs/glama.md). Form submissions and direct SQLite reads start disabled.
+For desktop agents, [set up the local MCP bundle](distribution/registry/README.md) listed in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.amalabaev%2Fhumantest/versions/0.3.0) or [run the isolated Docker example](docs/glama.md). [Explore the four tools on Glama](https://glama.ai/mcp/servers/amalabaev/HumanTest). Form submissions and direct SQLite reads start disabled.
 
 ## Install in a Codex project
 
