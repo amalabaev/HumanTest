@@ -18,9 +18,11 @@
 | Inspect a result or verify a fix | [Compare offline](#compare-reports-offline) or [open one or two exports in the browser](https://humantest-reports.amalabaev.chatgpt.site/?lang=en). The browser keeps the selected files in the tab. |
 | Ask an assistant to review a result | [Remote MCP guide](docs/mcp.md). Share only the evidence exports you select. The remote tools cannot run the app or access the database. |
 
-## Install in a Codex project
+**[Watch three 24-second clips](https://amalabaev.github.io/HumanTest/videos/?lang=en)** about missing checks, contacts saved despite HTTP 500, and a form that loses a field when you press Enter.
 
-Prefer a desktop MCP client? [Set up the local MCP bundle](distribution/registry/README.md) or [run the isolated Docker example](docs/glama.md). Form submissions and direct SQLite reads start disabled.
+For desktop agents, [set up the local MCP bundle](distribution/registry/README.md) listed in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.amalabaev%2Fhumantest/versions/0.3.0) or [run the isolated Docker example](docs/glama.md). Form submissions and direct SQLite reads start disabled.
+
+## Install in a Codex project
 
 Use a fresh test repository with Git, npm and Node.js 22.20+. Choose project scope if prompted.
 

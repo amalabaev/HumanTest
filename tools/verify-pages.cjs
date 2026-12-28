@@ -5,12 +5,49 @@ const path = require('node:path');
 const { createServer } = require('node:http');
 const { once } = require('node:events');
 const { chromium } = require('playwright');
+const { version } = require('../package.json');
 
 const [input, ...extra] = process.argv.slice(2);
 if (!input || extra.length) throw Error('node tools/verify-pages.cjs <site-directory|public-url>');
 const site = 'https://amalabaev.github.io/HumanTest/';
 const live = input === site;
-const widths = [320, 360, 375, 640, 641, 768, 921, 1024, 1280, 1440];
+const widths = [320, 360, 375, 420, 421, 640, 641, 768, 769, 920, 921, 1024, 1280, 1440];
+
+async function verifyComparison(page, base, lang) {
+  const reports = 'https://humantest-reports.amalabaev.chatgpt.site/';
+  const downloads = 'https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/';
+  const hrefs = (selector) => page.locator(selector).evaluateAll((items) => items.map((a) => a.href).sort());
+  const localized = '?lang=' + lang;
+  assert.deepEqual(
+    await hrefs('a[data-lang-link]'),
+    [
+      reports + localized,
+      reports + localized + '&example=reduced',
+      reports + localized + '&example=fix',
+      reports + localized + '&example=error',
+      reports + 'demo' + localized,
+      reports + 'guide' + localized,
+      base + 'videos/' + localized,
+    ].sort(),
+  );
+  assert.deepEqual(
+    await hrefs('a[href*="/releases/download/"]'),
+    [
+      'HumanTest-0.3.0-skill.zip',
+      'HumanTest-0.3.0-source.zip',
+      'HumanTest-0.3.0-mcp-local.zip',
+      'HumanTest-exemples-MCP-0.3.0.zip',
+      'SHA256SUMS.txt',
+    ]
+      .map((name) => downloads + name)
+      .sort(),
+  );
+  assert.equal(await page.locator('#archive-size').textContent(), lang === 'fr' ? '292 Kio' : '292 KiB');
+  assert.match(await page.locator('#trial-caption').textContent(), /v0\.2\.0$/);
+  assert.deepEqual(await page.locator('#comparer .compare-grid b').allTextContents(), ['6/8', '6/6', '8/8']);
+  assert.equal(await page.locator('#comparer .checks .missing').count(), 2);
+  assert.equal(await page.locator('#comparer .checks .fail').count(), 2);
+}
 
 async function verify() {
   const browser = await chromium.launch();
@@ -60,10 +97,12 @@ async function verify() {
     assert.equal(await page.locator('#scenario option').count(), 12);
     assert.equal(await text('records'), '2');
     assert.equal(await attr('.repo', 'href'), 'https://github.com/amalabaev/HumanTest');
-    assert.match(
-      await attr('.primary', 'href'),
-      /^https:\/\/github\.com\/amalabaev\/HumanTest\/releases\/download\/v[\d.a-z-]+\/HumanTest-[\d.]+-skill\.zip$/,
-    );
+    const primary = new URL(await attr('.primary', 'href'));
+    assert.equal(primary.origin, 'https://github.com');
+    assert.equal(primary.pathname.split('/').at(-1), 'HumanTest-' + version + '-skill.zip');
+    assert.ok(primary.pathname.startsWith('/amalabaev/HumanTest/releases/download/v' + version));
+    const recorded = await page.evaluate(() => DATA.version);
+    if (recorded !== version) assert.equal(recorded, '0.2.0');
     assert.equal(await attr('meta[property="og:image"]', 'content'), site + 'social.png');
     await click('[data-gesture="click"]');
     assert.equal(await text('records'), '1');
@@ -79,6 +118,7 @@ async function verify() {
     assert.equal(await attr('[data-method="zip"]', 'aria-pressed'), 'true');
     for (const lang of ['fr', 'en']) {
       if (lang === 'en') await click('#language');
+      if (recorded !== version) await verifyComparison(page, base, lang);
       for (const method of ['skills', 'zip']) {
         await click('[data-method="' + method + '"]');
         assert.equal(
@@ -118,7 +158,7 @@ async function verify() {
     assert.equal(await attr('html', 'lang'), 'fr');
     assert.equal(await text('records'), '2');
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ base, languages: 2, installers: 2, widths, errors }));
+    console.log(JSON.stringify({ base, version, recorded, languages: 2, installers: 2, widths, errors }));
   } finally {
     server?.close();
     await browser.close();

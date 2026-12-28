@@ -2,6 +2,8 @@
 
 [Download the MCPB](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-0.3.0-mcp-local.mcpb) · [SHA-256](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-0.3.0-mcp-local.mcpb.sha256) · [Installation en français](INSTALL.md#français) · [Privacy](../../PRIVACY.md)
 
+The [official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.amalabaev%2Fhumantest/versions/0.3.0) lists this package as `io.github.amalabaev/humantest` version `0.3.0`.
+
 Use a local desktop agent to check which records survive a form submission.
 HumanTest compares clicking, typing and pressing Enter, then reads the saved
 records back. The server runs over stdio on your computer. There is no remote

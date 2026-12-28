@@ -111,7 +111,27 @@ python -B tools/release.py --out ../livraison --mcp
 
 La commande produit les trois ZIP du skill, des sources et du MCP local, avec leurs empreintes. À l’extraction, les dossiers `humantest/`, `HumanTest-0.3.0-source/` et `HumanTest-0.3.0-mcp-local/` restent distincts, même sur un disque qui ignore la casse. Le lot de 21 exemples provient des essais de la version précédente et se télécharge séparément.
 
+### Reproduire la galerie publique de la bêta 0.3.0
+
+La [galerie](https://amalabaev.github.io/HumanTest/?lang=fr#comparer) conserve les 96 essais des 12 cas enregistrés en 0.2.0. Elle propose les téléchargements de la bêta 0.3.0, son comparateur et [trois vidéos](https://amalabaev.github.io/HumanTest/videos/?lang=fr) en français et en anglais. Les essais historiques ne constituent pas une nouvelle mesure du moteur.
+
+1. Extraire le [kit 0.2.0](https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-kit.zip) dans le dossier parent du dépôt. Seuls ses fichiers de démonstration sont nécessaires.
+2. Placer dans `../downloads` les quatre ZIP d’origine de la [bêta 0.3.0](https://github.com/amalabaev/HumanTest/releases/tag/v0.3.0-beta.1) et leur fichier `SHA256SUMS.txt`. Ce sont le skill, les sources, le MCP local et les exemples MCP.
+3. Vérifier les [empreintes des clips](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/SHA256-CLIPS.txt) puis extraire les [vidéos et miniatures](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-0.3.0-clips.zip) dans le dossier parent. Pour refaire le rendu, suivre le README des [sources des animations](https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-0.3.0-clips-source.zip).
+4. Depuis la racine de la branche `main`, choisir un dossier de sortie neuf et lancer les commandes suivantes après la préparation du dépôt.
+
+```sh
+node tools/pages.cjs ../HumanTest-0.2.0 ../site v0.3.0-beta.1 ../downloads
+node tools/showcase/clips.cjs ../HumanTest-clips/Videos ../site
+node tools/verify-pages.cjs ../site
+node tools/showcase/verify-clips.cjs ../site
+```
+
+Pour tester le déploiement, remplacer `../site` dans les deux dernières commandes par `https://amalabaev.github.io/HumanTest/`. Le contrôle des clips vérifie les liens, les images, les langues et la mise en page. Si Chromium ne décode pas le H.264, le résultat indique `"playback":false`. Ajouter l’argument `msedge` ou `chrome` pour imposer une lecture avec le navigateur installé et vérifier la durée, la résolution et la mise en pause des autres clips.
+
 ### Reproduire le kit interactif de la version 0.2.0
+
+Les commandes historiques de cette section concernent le code du tag [v0.2.0-beta.2](https://github.com/amalabaev/HumanTest/tree/v0.2.0-beta.2).
 
 Depuis une copie de `v0.2.0-beta.2`, pour joindre les rapports mesurés et le guide interactif bilingue, exécuter la procédure complète dans des dossiers neufs. Elle refuse les mesures issues d’un moteur différent. La dernière étape des mesures rejoue une régression exportée en dehors du dépôt. Prévoir les caches npm et Chromium ou préparer `HUMANTEST_HOME` comme indiqué pour la [bibliothèque](../benchmarks/library/README.md).
 

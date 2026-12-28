@@ -8,6 +8,8 @@ HumanTest is an agent skill with a local command-line runner. It fills a web cre
 
 [Agent instructions](skills/humantest/SKILL.md) · [Discovery](skills/humantest/references/discovery.md) · [Evidence levels](skills/humantest/references/persistence.md)
 
+[Watch three 24-second examples](https://amalabaev.github.io/HumanTest/videos/?lang=en). Each video links to a sample you can explore without installing anything.
+
 For a desktop MCP client, [install the local MCP bundle](distribution/registry/README.md) or [try the Docker example](docs/glama.md). Form submissions and direct SQLite reads start disabled.
 
 Across 16 local test apps and 128 trials per mode, an independent check found 66 exact new records that survived a restart. HumanTest confirmed 42 of those using web reads alone and 58 with access to a disposable SQLite database. These are fixture-specific counts. See the [measurements](docs/mesures.json) and [method in French](docs/mesures.md).

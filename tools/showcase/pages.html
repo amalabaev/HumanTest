@@ -1,0 +1,55 @@
+<template id="links">
+      <div class="quick-links">
+        <a class="more" data-lang-link href="https://humantest-reports.amalabaev.chatgpt.site/?lang=fr"><span data-en="Compare reports">Comparer des rapports</span><svg class="i" aria-hidden="true"><use href="#open"/></svg></a>
+        <a class="more" data-lang-link href="./videos/?lang=fr"><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9"/><path d="M8 6.5 13.5 10 8 13.5Z" fill="currentColor" stroke="none"/></svg><span data-en="Watch 3 clips">Voir les 3 clips</span></a>
+      </div>
+</template>
+
+<template id="comparison">
+  <section class="wrap split compare" id="comparer" aria-labelledby="compare-title">
+    <div>
+      <div class="kicker" data-en="Report comparison · @@VERSION@@">Comparateur de rapports · @@VERSION@@</div>
+      <h2 id="compare-title" data-en="Six out of six. Is it fixed?">Six sur six. Le bug est corrigé&nbsp;?</h2>
+      <p data-en="Two books lost their publisher when the user pressed Enter. All six checks in the next run passed. Did anyone try Enter in that field again? Open both results to compare.">Deux livres ont perdu le nom de leur éditeur après une validation avec Entrée. Les six essais suivants réussissent. A-t-on retesté la touche Entrée dans ce champ&nbsp;? Ouvre les deux bilans pour comparer.</p>
+      <a class="more" data-lang-link href="https://humantest-reports.amalabaev.chatgpt.site/demo?lang=fr"><span data-en="Watch the walkthrough · 1 min 42 s">Voir la démo guidée · 1 min 42 s</span><svg class="i" aria-hidden="true"><use href="#open"/></svg></a>
+    </div>
+    <div class="compare-grid">
+      <a href="#bibliotheque">
+        <span><span data-en="Before the fix">Avant correction</span><small data-en="Two wrong values">Deux valeurs incorrectes</small></span>
+        <span class="checks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="fail"></i><i class="fail"></i></span>
+        <b>6/8</b><svg class="i" aria-hidden="true"><use href="#chevron"/></svg>
+      </a>
+      <a data-lang-link href="https://humantest-reports.amalabaev.chatgpt.site/?lang=fr&amp;example=reduced">
+        <span><span data-en="Shorter run">Test réduit</span><small data-en="Two trials missing">Deux essais manquants</small></span>
+        <span class="checks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="missing"></i><i class="missing"></i></span>
+        <b>6/6</b><svg class="i" aria-hidden="true"><use href="#open"/></svg>
+      </a>
+      <a data-lang-link href="https://humantest-reports.amalabaev.chatgpt.site/?lang=fr&amp;example=fix">
+        <span><span data-en="Full rerun">Test complet</span><small data-en="Both trials now pass">Les deux essais réussissent enfin</small></span>
+        <span class="checks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <b>8/8</b><svg class="i" aria-hidden="true"><use href="#open"/></svg>
+      </a>
+    </div>
+  </section>
+</template>
+
+<template id="downloads">
+      <div class="get-files">
+        <a class="more" href="@@RELEASE@@HumanTest-@@VERSION@@-source.zip" download><svg class="i" aria-hidden="true"><use href="#code"/></svg><span data-en="Source and tests (ZIP)">Sources et tests (ZIP)</span></a>
+        <a class="more" href="@@RELEASE@@HumanTest-@@VERSION@@-mcp-local.zip" download><svg class="i" aria-hidden="true"><use href="#down"/></svg><span data-en="Local MCP server (ZIP)">Serveur MCP local (ZIP)</span></a>
+        <a class="more" href="@@RELEASE@@HumanTest-exemples-MCP-@@VERSION@@.zip" download><svg class="i" aria-hidden="true"><use href="#down"/></svg><span data-en="Sample evidence exports (ZIP)">Exemples d’exports (ZIP)</span></a>
+      </div>
+      <small class="detail"><span data-en="The local MCP server can test your app with your permission. The remote server analyzes only the exports you share.">Le serveur MCP local peut tester ton application avec ton accord. Le serveur distant analyse uniquement les exports que tu partages.</span> <a data-lang-link href="https://humantest-reports.amalabaev.chatgpt.site/guide?lang=fr" data-en="MCP guide">Guide MCP</a> · <a href="@@RELEASE@@SHA256SUMS.txt">SHA-256</a></small>
+</template>
+
+<template id="scope">
+      <p data-en="The 12 scenarios and four experiments replay measurements recorded with HumanTest @@RECORDED@@. Switching gestures on this page sends no requests to your app.">Les 12 scénarios et les quatre expériences reprennent des mesures enregistrées avec HumanTest @@RECORDED@@. Changer de geste sur cette page n’envoie rien à ton application.</p>
+</template>
+
+<template id="retry">
+      <details>
+        <summary data-en="Can an HTTP 500 response hide a successful save?">Une erreur HTTP 500 peut-elle masquer un enregistrement réussi&nbsp;?</summary>
+        <p data-en="Yes. In a separate example, all eight requests returned HTTP 500. HumanTest found all eight records on a second read. Trying again could create duplicates.">Oui. Dans un autre exemple, les huit requêtes ont renvoyé une erreur HTTP 500. HumanTest a retrouvé les huit fiches à la relecture. Renvoyer le formulaire pourrait créer des doublons.</p>
+        <p><a data-lang-link href="https://humantest-reports.amalabaev.chatgpt.site/?lang=fr&amp;example=error" data-en="Inspect the eight HTTP errors">Examiner les huit erreurs HTTP</a></p>
+      </details>
+</template>
