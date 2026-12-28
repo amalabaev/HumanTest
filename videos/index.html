@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>HumanTest · Three ways a passing test can fool you</title>
+    <meta
+      name="description"
+      content="See two checks go missing, eight saved records behind HTTP 500, and a field lost on Enter. Three 24-second videos with working examples in English and French."
+    />
+    <link rel="canonical" href="https://amalabaev.github.io/HumanTest/videos/" />
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="HumanTest · Six checks pass. Can you ship?" />
+    <meta
+      property="og:description"
+      content="Two failing checks vanished. Try the report comparison and see what the pass rate missed."
+    />
+    <meta property="og:image" content="https://amalabaev.github.io/HumanTest/videos/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Six tests pass, but two keyboard checks are missing from the report."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --ink: #123b36;
+        --muted: #425f59;
+        --line: #c9d8cc;
+        --paper: #f6f7f2;
+        background: var(--paper);
+        color: var(--ink);
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        font-size: 16px;
+      }
+      header,
+      main,
+      footer {
+        margin: auto;
+        width: min(100% - 40px, 1060px);
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        color: #00734c;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid #b24321;
+        outline-offset: 4px;
+      }
+      header,
+      footer,
+      nav,
+      .brand,
+      .actions {
+        display: flex;
+        gap: 1em;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        padding: 19px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.9rem;
+      }
+      .brand {
+        font-size: 1.24rem;
+        font-weight: 760;
+        letter-spacing: -0.04em;
+        text-decoration: none;
+        gap: 8px;
+      }
+      nav a {
+        font-weight: 620;
+        text-decoration: none;
+        padding: 8px 2px;
+      }
+      nav a:last-child {
+        border: 1px solid #abc2b5;
+        border-radius: 8px;
+        padding: 7px 13px;
+      }
+      .intro {
+        padding: clamp(25px, 4vw, 48px) 0 26px;
+      }
+      .kicker {
+        font:
+          600 0.75rem/1.6 ui-monospace,
+          Consolas,
+          monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #17634d;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.88rem);
+        letter-spacing: -0.055em;
+        line-height: 1.06;
+        margin: 10px 0 15px;
+      }
+      h1 em {
+        font-family: Georgia, serif;
+        font-weight: 450;
+        color: #167556;
+        letter-spacing: -0.045em;
+      }
+      p {
+        margin: 0;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .clips {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(16px, 2.7vw, 38px);
+      }
+      article {
+        min-width: 0;
+        scroll-margin: 12px;
+      }
+      .frame {
+        position: relative;
+        border-radius: 19px;
+        overflow: hidden;
+        background: #103933;
+        aspect-ratio: 9/16;
+      }
+      video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .start {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 0 0 6%;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        background: transparent;
+        border: 0;
+      }
+      .start:focus-visible {
+        outline-offset: -5px;
+        outline-color: #b8fa93;
+        border-radius: 19px;
+      }
+      .start span {
+        border-radius: 100px;
+        background: #f5fff0;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-weight: 680;
+        font-size: 0.88rem;
+        box-shadow: 0 3px 18px #05292550;
+      }
+      .start span:before {
+        content: '';
+        border: 6px solid transparent;
+        border-right: none;
+        border-left: 10px solid currentColor;
+      }
+      .start:hover span {
+        background: #b5f593;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      h2 {
+        font-size: 1.19rem;
+        letter-spacing: -0.035em;
+        line-height: 1.25;
+        margin: 20px 0 12px;
+      }
+      .actions {
+        gap: 10px 17px;
+        font-size: 0.87rem;
+        font-weight: 650;
+      }
+      .actions a:first-child {
+        background: var(--ink);
+        color: white;
+        text-decoration: none;
+        padding: 11px 15px;
+        border-radius: 9px;
+      }
+      .actions a:first-child:hover {
+        background: #17634d;
+      }
+      details {
+        font-size: 0.92rem;
+        margin: 13px 0 5px;
+        color: var(--muted);
+      }
+      summary {
+        cursor: pointer;
+        padding: 6px 0;
+        width: fit-content;
+      }
+      details p {
+        padding: 6px 0;
+      }
+      footer {
+        margin-top: 32px;
+        border-top: 1px solid var(--line);
+        border-bottom: 0;
+        padding-bottom: 36px;
+      }
+      @media (max-width: 780px) {
+        .clips {
+          grid-template-columns: 1fr;
+          max-width: 380px;
+          margin: auto;
+          gap: 32px;
+        }
+        header,
+        main,
+        footer {
+          width: min(100% - 32px, 540px);
+        }
+        .frame {
+          width: min(100%, 42vh);
+          margin: auto;
+        }
+        article {
+          padding: 0 0 18px;
+          border-bottom: 1px solid var(--line);
+        }
+        header,
+        nav {
+          gap: 10px;
+        }
+        .brand {
+          font-size: 1.1rem;
+        }
+        header {
+          font-size: 0.82rem;
+        }
+        .intro {
+          padding-top: 22px;
+        }
+        h1 em {
+          display: block;
+        }
+        footer {
+          margin-top: 0;
+          border: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" id="home" href="../"><img src="../icon.svg" width="32" height="32" alt="" />HumanTest</a>
+      <nav>
+        <a id="gallery" href="../">Gallery</a><a href="https://github.com/amalabaev/HumanTest">GitHub</a
+        ><a id="language" lang="fr" href="?lang=fr">FR</a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div class="kicker" id="format">3 clips · 24 seconds each · Sound off</div>
+        <h1 id="title">The form says “Saved”. <em>Was it?</em></h1>
+        <p id="intro">
+          Watch a clip, then inspect the sample records in your browser. No account or installation required.
+        </p>
+      </div>
+      <div class="clips" id="clips"></div>
+      <noscript
+        ><p>
+          JavaScript is off. <a href="HumanTest-01-reduced-en.mp4">Six tests</a> ·
+          <a href="HumanTest-02-http500-en.mp4">HTTP 500</a> · <a href="HumanTest-03-enter-en.mp4">Enter</a>
+        </p>
+        <p>
+          <a href="HumanTest-01-reduced-fr.mp4">Six essais</a> ·
+          <a href="HumanTest-02-http500-fr.mp4">Erreur 500</a> · <a href="HumanTest-03-enter-fr.mp4">Entrée</a>
+        </p></noscript
+      >
+    </main>
+    <footer>
+      <p id="note">Illustrated examples with fictional data · HumanTest 0.3.0</p>
+      <a id="more" href="https://humantest-reports.amalabaev.chatgpt.site/demo?lang=en"
+        >Full walkthrough · 1 min 42 s</a
+      >
+    </footer>
+    <script>
+      'use strict';
+      const el = (id) => document.getElementById(id);
+      const selected = new URLSearchParams(location.search).get('lang') || navigator.language.slice(0, 2);
+      const fr = selected === 'fr',
+        lang = fr ? 'fr' : 'en',
+        other = fr ? 'en' : 'fr';
+      const base = 'https://humantest-reports.amalabaev.chatgpt.site/';
+      const demo = base + '?lang=' + lang + '&example=';
+      const back = '../?lang=' + lang;
+      document.documentElement.lang = lang;
+      el('gallery').href = el('home').href = back;
+      el('language').lang = other;
+      el('language').textContent = other.toUpperCase();
+      el('language').setAttribute('aria-label', fr ? 'English' : 'Français');
+      const localeLink = () => (el('language').href = '?lang=' + other + location.hash);
+      localeLink();
+      addEventListener('hashchange', localeLink);
+      if (fr) {
+        document.title = 'HumanTest · Trois pièges des formulaires web';
+        el('gallery').textContent = 'Galerie';
+        el('format').textContent = '3 vidéos · 24 secondes chacune · Sans son';
+        el('title').innerHTML = '« Enregistré ». <em>Vraiment ?</em>';
+        el('intro').textContent =
+          'Regardez une vidéo, puis examinez les résultats dans votre navigateur. Aucun compte ni installation requis.';
+        el('note').textContent = 'Exemples illustrés avec des données fictives · HumanTest 0.3.0';
+        el('more').href = base + 'demo?lang=fr';
+        el('more').textContent = 'Démo complète · 1 min 42 s';
+      }
+      const topics = [
+        [
+          '01-reduced',
+          'reduced',
+          demo + 'reduced',
+          fr ? 'Deux essais ont disparu' : 'Two checks went missing',
+          fr
+            ? 'Sur huit essais, les deux validations avec Entrée dans le champ ont perdu le nom de l’éditeur. Le deuxième rapport affiche six réussites sur six. Il manque les deux essais qui échouaient. Après correction, les huit réussissent.'
+            : 'Two of eight checks lost the publisher when Enter was pressed in a field. The next report passes six out of six but omits both failing checks. After the fix all eight pass.',
+        ],
+        [
+          '02-http500',
+          'http500',
+          demo + 'error',
+          fr ? 'Huit erreurs, huit fiches' : 'Eight errors, eight records',
+          fr
+            ? 'Chaque envoi renvoie une erreur HTTP 500. Une lecture de l’annuaire retrouve les huit fiches. Un deuxième envoi risquerait de créer un doublon. HumanTest vérifie sans renvoyer le formulaire.'
+            : 'All eight requests return HTTP 500. Reading the directory reveals all eight records. Retrying could create a duplicate. HumanTest checks the records without submitting again.',
+        ],
+        [
+          '03-enter',
+          'enter',
+          back + '#bibliotheque',
+          fr ? 'Clic ou touche Entrée ?' : 'Click or press Enter?',
+          fr
+            ? 'Un clic conserve le nom de l’éditeur. Avec Entrée, le formulaire désactive le champ actif avant de lire sa valeur. Le catalogue indique « Non renseigné ». En désactivant seulement le bouton, les huit essais conservent les données.'
+            : 'Clicking Save keeps the publisher. Pressing Enter disables the active field before the form collects its value, so the catalog shows “Not specified”. Disabling only the button preserves all eight entries.',
+        ],
+      ];
+      for (const [file, slug, url, title, summary] of topics) {
+        const src = 'HumanTest-' + file + '-' + lang;
+        const card = document.createElement('article');
+        card.id = slug;
+        card.innerHTML =
+          '<div class="frame"><video playsinline controls muted preload="none"></video><button class="start" hidden><span></span></button></div><h2></h2><div class="actions"><a></a><a download></a></div><details><summary></summary><p></p></details>';
+        const q = (s) => card.querySelector(s),
+          v = q('video'),
+          play = q('button');
+        v.src = src + '.mp4';
+        v.poster = src + '.jpg';
+        v.setAttribute('aria-label', title);
+        play.setAttribute('aria-label', (fr ? 'Lire la vidéo · ' : 'Play video · ') + title);
+        q('span').textContent = fr ? 'Lire · 24 s' : 'Play · 24 s';
+        v.controls = false;
+        play.hidden = false;
+        v.addEventListener('play', () => {
+          for (const p of document.querySelectorAll('video')) if (p !== v) p.pause();
+        });
+        play.addEventListener('click', () => {
+          play.hidden = true;
+          v.controls = true;
+          v.focus();
+          v.play().catch(() => {
+            v.controls = true;
+          });
+        });
+        q('h2').textContent = title;
+        q('summary').textContent = fr ? 'Description de la vidéo' : 'Video description';
+        q('p').textContent = summary;
+        const tryIt = q('.actions a'),
+          save = q('[download]');
+        tryIt.href = url;
+        tryIt.textContent = fr ? 'Essayer le cas ↗' : 'Try the example ↗';
+        save.href = v.src;
+        save.textContent = fr ? 'Télécharger le MP4' : 'Download MP4';
+        save.setAttribute('aria-label', save.textContent + ' · ' + title);
+        if (slug === 'reduced') {
+          const fix = document.createElement('a');
+          fix.href = demo + 'fix';
+          fix.textContent = fr ? 'Vérifier le correctif à 8/8' : 'See the full 8/8 fix';
+          q('details').append(fix);
+        }
+        el('clips').append(card);
+      }
+    </script>
+  </body>
+</html>

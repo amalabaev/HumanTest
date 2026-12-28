@@ -6,13 +6,13 @@
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>HumanTest · What did your form actually save?</title>
-<meta name="description" content="Compare click and Enter across 12 web forms. Inspect duplicates, missing fields and records saved despite HTTP 500. Try the interactive demo without installing anything.">
+<meta name="description" content="Explore 12 form tests and compare reports in your browser. Catch missing checks, duplicate records and lost fields when users press Enter. No install needed.">
 <link rel="canonical" href="https://amalabaev.github.io/HumanTest/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amalabaev.github.io/HumanTest/">
 <meta property="og:title" content="HumanTest · What did your form actually save?">
-<meta property="og:description" content="Compare click and Enter across 12 web forms. Inspect duplicates, missing fields and records saved despite HTTP 500. Try the interactive demo without installing anything.">
+<meta property="og:description" content="Explore 12 form tests and compare reports in your browser. Catch missing checks, duplicate records and lost fields when users press Enter. No install needed.">
 <meta property="og:image" content="https://amalabaev.github.io/HumanTest/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -1386,6 +1386,196 @@ footer a {
     font-size: 27pt;
   }
 }
+/* Compare recorded runs and get the current release. */
+.brand span {
+  white-space: nowrap;
+}
+.compare h2 {
+  text-wrap: balance;
+}
+.quick-links,
+.get-files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 22px;
+}
+.quick-links {
+  margin-top: 5px;
+}
+.quick-links .more {
+  font-size: 14px;
+  min-height: 38px;
+  gap: 6px;
+}
+.quick-links .i {
+  width: 15px;
+  height: 15px;
+}
+.compare {
+  padding-block: clamp(42px, 6vw, 82px);
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+}
+.compare-grid {
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0 clamp(16px, 2.4vw, 32px);
+}
+.compare-grid a {
+  display: grid;
+  grid-template-columns: 1fr minmax(100px, 32%) auto auto;
+  align-items: center;
+  gap: clamp(9px, 1.25vw, 18px);
+  padding: 18px 0;
+  font-size: 16px;
+  font-weight: 630;
+  line-height: 1.3;
+}
+.compare-grid a + a {
+  border-top: 1px solid var(--line);
+}
+.compare-grid small {
+  display: block;
+  margin-top: 4px;
+  color: var(--slate);
+  font-size: 14px;
+  font-weight: 400;
+}
+.compare-grid a:hover > span:first-child > span,
+.compare-grid a:focus-visible > span:first-child > span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.compare-grid b {
+  font: 600 20px var(--mono);
+  letter-spacing: -0.05em;
+}
+.compare-grid .i {
+  color: var(--green);
+  width: 16px;
+}
+.checks {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+}
+.checks i {
+  height: 18px;
+  border-radius: 3px;
+  background: #27826a;
+}
+.checks .fail {
+  background: repeating-linear-gradient(135deg, #a74635 0 3px, #ffd7c9 3px 5px);
+}
+.checks .missing {
+  background: transparent;
+  border: 1.5px dashed var(--muted);
+}
+.get-files {
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 16px;
+}
+.split > div:first-child .get-files .more {
+  margin-top: 0;
+  min-height: 36px;
+}
+.get-files + .detail {
+  display: block;
+  margin-top: 12px;
+  max-width: 420px;
+}
+.detail a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 920px) {
+  nav a[href='#limites'] {
+    display: none;
+  }
+  .quick-links {
+    justify-content: center;
+  }
+}
+@media (min-width: 641px) and (max-width: 768px) {
+  .bar,
+  nav {
+    gap: 13px;
+  }
+  .repo .i {
+    display: none;
+  }
+  nav {
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 21px;
+    gap: 7px;
+  }
+}
+@media (max-width: 640px) {
+  .quick-links {
+    justify-content: flex-start;
+  }
+  .compare-grid a {
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    padding: 16px 0;
+    font-size: 15px;
+  }
+  .compare-grid small {
+    font-size: 13px;
+  }
+  .checks {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .checks i {
+    height: 10px;
+  }
+  .quick-links {
+    gap: 0 15px;
+  }
+  .quick-links .more {
+    font-size: 13px;
+  }
+}
+@media (max-width: 420px) {
+  .bar {
+    gap: 10px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand span {
+    font-size: 10px;
+  }
+  .actions {
+    gap: 12px;
+  }
+  .primary {
+    padding: 13px 12px;
+    font-size: 14px;
+  }
+  .secondary {
+    font-size: 13px;
+  }
+}
+@media print {
+  .quick-links,
+  .get-files {
+    display: none;
+  }
+  .compare-grid {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    break-inside: avoid;
+  }
+}
 </style>
 </head>
 <body>
@@ -1414,8 +1604,9 @@ footer a {
   </defs>
 </svg>
 <header class="wrap bar">
-  <a class="brand" href="#intro"><svg aria-hidden="true"><use href="#logo"/></svg>HumanTest<span>v0.2.0</span></a>
+  <a class="brand" href="#intro"><svg aria-hidden="true"><use href="#logo"/></svg>HumanTest<span data-en="0.3.0 beta 1">0.3.0 bêta 1</span></a>
   <nav aria-label="Navigation">
+    <a href="#comparer" data-en="Compare">Comparer</a>
     <a href="#installer" data-en="Install">Installer</a>
     <a href="#preuves" data-en="Experiments">Essais</a>
     <a href="#limites" data-en="Limits">Limites</a>
@@ -1430,10 +1621,14 @@ footer a {
       <h1 id="pitch-title"><span data-en="Saved.">Enregistré.</span><br><em data-en="Really?">Vraiment&nbsp;?</em></h1>
       <p class="intro" data-en="HumanTest checks what a form actually saved. Compare a click with pressing Enter, then see which records and fields your app returned.">HumanTest vérifie ce qu’un formulaire a enregistré. Compare le clic et la touche Entrée, puis regarde les fiches et les valeurs que ton application renvoie.</p>
       <div class="actions">
-        <a class="primary" download href="https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-skill.zip"><svg class="i"><use href="#down"/></svg><span data-en="Download skill">Télécharger le skill</span><small id="archive-size"></small></a>
+        <a class="primary" download href="https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-0.3.0-skill.zip"><svg class="i"><use href="#down"/></svg><span data-en="Download skill">Télécharger le skill</span><small id="archive-size" data-bytes="299283"></small></a>
         <a class="secondary" href="#installer"><span data-en="Install with npx">Installer avec npx</span><svg class="i"><use href="#next"/></svg></a>
       </div>
       <p class="detail" data-en="Explore real test results here. No install or API key needed.">Explore ici les résultats de tests réels, sans installation ni clé d’API.</p>
+      <div class="quick-links">
+        <a class="more" data-lang-link href="https://humantest-reports.amalabaev.chatgpt.site/?lang=fr"><span data-en="Compare reports">Comparer des rapports</span><svg class="i" aria-hidden="true"><use href="#open"/></svg></a>
+        <a class="more" data-lang-link href="./videos/?lang=fr"><svg class="i" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9"/><path d="M8 6.5 13.5 10 8 13.5Z" fill="currentColor" stroke="none"/></svg><span data-en="Watch 3 clips">Voir les 3 clips</span></a>
+      </div>
     </section>
     <section class="lab" id="demo" aria-label="Comparaison des gestes">
       <div class="lab-top">
@@ -1465,17 +1660,47 @@ footer a {
     </section>
   </div>
   <div class="wrap evidence-bar">
-    <div><strong id="trial-total"></strong><span data-en="recorded trials">essais enregistrés</span></div>
+    <div><strong id="trial-total"></strong><span id="trial-caption"></span></div>
     <div><strong>12</strong><span data-en="local examples">cas locaux</span></div>
     <div><strong>4</strong><span data-en="input gestures">gestes comparés</span></div>
     <a class="more" href="examples/fr/all.html" data-report="all.html"><span data-en="See all measurements">Voir toutes les mesures</span><svg class="i"><use href="#open"/></svg></a>
   </div>
+  <section class="wrap split compare" id="comparer" aria-labelledby="compare-title">
+    <div>
+      <div class="kicker" data-en="Report comparison · 0.3.0">Comparateur de rapports · 0.3.0</div>
+      <h2 id="compare-title" data-en="Six out of six. Is it fixed?">Six sur six. Le bug est corrigé&nbsp;?</h2>
+      <p data-en="Two books lost their publisher when the user pressed Enter. All six checks in the next run passed. Did anyone try Enter in that field again? Open both results to compare.">Deux livres ont perdu le nom de leur éditeur après une validation avec Entrée. Les six essais suivants réussissent. A-t-on retesté la touche Entrée dans ce champ&nbsp;? Ouvre les deux bilans pour comparer.</p>
+      <a class="more" data-lang-link href="https://humantest-reports.amalabaev.chatgpt.site/demo?lang=fr"><span data-en="Watch the walkthrough · 1 min 42 s">Voir la démo guidée · 1 min 42 s</span><svg class="i" aria-hidden="true"><use href="#open"/></svg></a>
+    </div>
+    <div class="compare-grid">
+      <a href="#bibliotheque">
+        <span><span data-en="Before the fix">Avant correction</span><small data-en="Two wrong values">Deux valeurs incorrectes</small></span>
+        <span class="checks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="fail"></i><i class="fail"></i></span>
+        <b>6/8</b><svg class="i" aria-hidden="true"><use href="#chevron"/></svg>
+      </a>
+      <a data-lang-link href="https://humantest-reports.amalabaev.chatgpt.site/?lang=fr&amp;example=reduced">
+        <span><span data-en="Shorter run">Test réduit</span><small data-en="Two trials missing">Deux essais manquants</small></span>
+        <span class="checks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="missing"></i><i class="missing"></i></span>
+        <b>6/6</b><svg class="i" aria-hidden="true"><use href="#open"/></svg>
+      </a>
+      <a data-lang-link href="https://humantest-reports.amalabaev.chatgpt.site/?lang=fr&amp;example=fix">
+        <span><span data-en="Full rerun">Test complet</span><small data-en="Both trials now pass">Les deux essais réussissent enfin</small></span>
+        <span class="checks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <b>8/8</b><svg class="i" aria-hidden="true"><use href="#open"/></svg>
+      </a>
+    </div>
+  </section>
   <section class="wrap install split" id="installer">
     <div>
       <div class="kicker" data-en="Getting started">Prise en main</div>
       <h2 data-en="Run your first test.">Lance ton premier test.</h2>
       <p data-en="Try a disposable contact form first. For your own test app, give your agent the project folder, form URL or a Playwright test. HumanTest looks for a way to read the records back on its own.">Commence par un annuaire jetable. Pour ton application de test, indique le dossier, l’adresse du formulaire ou un test Playwright. HumanTest cherche lui-même où relire les fiches.</p>
-      <a class="more" href="https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/HumanTest-0.2.0-source.zip" download><svg class="i"><use href="#code"/></svg><span data-en="Download source and tests">Télécharger les sources et tests</span></a>
+      <div class="get-files">
+        <a class="more" href="https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-0.3.0-source.zip" download><svg class="i" aria-hidden="true"><use href="#code"/></svg><span data-en="Source and tests (ZIP)">Sources et tests (ZIP)</span></a>
+        <a class="more" href="https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-0.3.0-mcp-local.zip" download><svg class="i" aria-hidden="true"><use href="#down"/></svg><span data-en="Local MCP server (ZIP)">Serveur MCP local (ZIP)</span></a>
+        <a class="more" href="https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/HumanTest-exemples-MCP-0.3.0.zip" download><svg class="i" aria-hidden="true"><use href="#down"/></svg><span data-en="Sample evidence exports (ZIP)">Exemples d’exports (ZIP)</span></a>
+      </div>
+      <small class="detail"><span data-en="The local MCP server can test your app with your permission. The remote server analyzes only the exports you share.">Le serveur MCP local peut tester ton application avec ton accord. Le serveur distant analyse uniquement les exports que tu partages.</span> <a data-lang-link href="https://humantest-reports.amalabaev.chatgpt.site/guide?lang=fr" data-en="MCP guide">Guide MCP</a> · <a href="https://github.com/amalabaev/HumanTest/releases/download/v0.3.0-beta.1/SHA256SUMS.txt">SHA-256</a></small>
     </div>
     <div class="steps">
       <div id="install-methods" role="group" aria-label="Mode d’installation">
@@ -1559,12 +1784,17 @@ footer a {
     <div>
       <div class="kicker" data-en="Scope">Périmètre</div>
       <h2 data-en="What can we conclude?">Que peut-on conclure&nbsp;?</h2>
-      <p data-en="The examples above replay recorded measurements. Switching gestures on this page does not send any requests to your app.">Les exemples ci-dessus présentent des mesures déjà enregistrées. Changer de geste sur cette page n’envoie rien à ton application.</p>
+      <p data-en="The 12 scenarios and four experiments replay measurements recorded with HumanTest 0.2.0. Switching gestures on this page sends no requests to your app.">Les 12 scénarios et les quatre expériences reprennent des mesures enregistrées avec HumanTest 0.2.0. Changer de geste sur cette page n’envoie rien à ton application.</p>
     </div>
     <div class="questions">
       <details open>
         <summary data-en="How does the runner find the data?">Comment le moteur retrouve-t-il les données&nbsp;?</summary>
         <p data-en="The runner combines actual read requests, related list links, form actions and local source code hints. It can inspect REST, GraphQL, HTML, localStorage and IndexedDB. With permission it can locate a small test SQLite database.">Le moteur recoupe les lectures observées, les liens vers des listes, la requête du formulaire et les indices du code local. Il sait examiner REST, GraphQL, HTML, localStorage et IndexedDB. Avec autorisation, il peut retrouver une petite base SQLite de test.</p>
+      </details>
+      <details>
+        <summary data-en="Can an HTTP 500 response hide a successful save?">Une erreur HTTP 500 peut-elle masquer un enregistrement réussi&nbsp;?</summary>
+        <p data-en="Yes. In a separate example, all eight requests returned HTTP 500. HumanTest found all eight records on a second read. Trying again could create duplicates.">Oui. Dans un autre exemple, les huit requêtes ont renvoyé une erreur HTTP 500. HumanTest a retrouvé les huit fiches à la relecture. Renvoyer le formulaire pourrait créer des doublons.</p>
+        <p><a data-lang-link href="https://humantest-reports.amalabaev.chatgpt.site/?lang=fr&amp;example=error" data-en="Inspect the eight HTTP errors">Examiner les huit erreurs HTTP</a></p>
       </details>
       <details>
         <summary data-en="How much data does the agent need?">Que reçoit l’agent&nbsp;?</summary>
@@ -1594,10 +1824,10 @@ footer a {
   </section>
 </main>
 <footer class="wrap">
-  <span>HumanTest · v0.2.0</span>
+  <span data-en="HumanTest · 0.3.0 beta 1">HumanTest · 0.3.0 bêta 1</span>
   <span id="engine"></span>
   <a href="examples/data/demos.json" download data-en="Demo JSON">JSON des démos</a>
-  <a href="https://github.com/amalabaev/HumanTest/releases/download/v0.2.0-beta.2/SHA256SUMS.txt">SHA-256</a>
+  <a href="https://github.com/amalabaev/HumanTest/releases/tag/v0.3.0-beta.1" data-en="Release notes">Notes de version</a>
 </footer>
 <noscript><a href="examples/fr/all.html">Ouvrir le rapport complet</a> · <a href="examples/en/all.html">Open the full report</a></noscript>
 <script>const DATA={"context":{"reportBytes":93276,"summaryBytes":22622},"version":"0.2.0","sizes":{"skill":279171,"source":1432244},"chromium":"153.0.8010.12","recorded":"2026-12-25T11:23:47.523Z","attempts":96,"samples":{"contacts":{"status":"pass","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-field","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]}],"fresh":{"found":8,"total":8}},"doublon":{"status":"issues","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-field","attempts":2,"result":"duplicate","submits":2,"writes":2,"accepted":2,"records":2,"equal":3,"total":3,"channel":"rest","errors":[]}],"fresh":{"found":6,"total":8}},"dedoublonne":{"status":"pass","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-field","attempts":2,"result":"extra-signals","submits":2,"writes":2,"accepted":2,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]}],"fresh":{"found":8,"total":8}},"altere":{"status":"issues","trials":[{"gesture":"click","attempts":2,"result":"wrong-value","submits":1,"writes":1,"accepted":1,"records":1,"equal":2,"total":3,"channel":"rest","errors":[]},{"gesture":"type","attempts":2,"result":"wrong-value","submits":1,"writes":1,"accepted":1,"records":1,"equal":2,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-button","attempts":2,"result":"wrong-value","submits":1,"writes":1,"accepted":1,"records":1,"equal":2,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-field","attempts":2,"result":"wrong-value","submits":1,"writes":1,"accepted":1,"records":1,"equal":2,"total":3,"channel":"rest","errors":[]}],"fresh":{"found":0,"total":8}},"retard":{"status":"pass","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-field","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]}],"fresh":{"found":8,"total":8}},"brouillons":{"status":"pass","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":0,"accepted":0,"records":1,"equal":2,"total":2,"channel":"local-storage","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":0,"accepted":0,"records":1,"equal":2,"total":2,"channel":"local-storage","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":0,"accepted":0,"records":1,"equal":2,"total":2,"channel":"local-storage","errors":[]},{"gesture":"enter-field","attempts":2,"result":"confirmed","submits":1,"writes":0,"accepted":0,"records":1,"equal":2,"total":2,"channel":"local-storage","errors":[]}],"fresh":null},"fantome":{"status":"partial","trials":[{"gesture":"click","attempts":2,"result":"unseen","submits":1,"writes":1,"accepted":1,"records":0,"equal":0,"total":3,"channel":"rest","errors":[]},{"gesture":"type","attempts":2,"result":"unseen","submits":1,"writes":1,"accepted":1,"records":0,"equal":0,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-button","attempts":2,"result":"unseen","submits":1,"writes":1,"accepted":1,"records":0,"equal":0,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-field","attempts":2,"result":"unseen","submits":1,"writes":1,"accepted":1,"records":0,"equal":0,"total":3,"channel":"rest","errors":[]}],"fresh":{"found":0,"total":8}},"classique":{"status":"pass","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"html","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"html","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"html","errors":[]},{"gesture":"enter-field","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"html","errors":[]}],"fresh":{"found":8,"total":8}},"incomplet":{"status":"partial","trials":[{"gesture":"click","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":1,"records":null,"equal":0,"total":3,"channel":"form-only","errors":[]},{"gesture":"type","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":1,"records":null,"equal":0,"total":3,"channel":"form-only","errors":[]},{"gesture":"enter-button","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":1,"records":null,"equal":0,"total":3,"channel":"form-only","errors":[]},{"gesture":"enter-field","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":1,"records":null,"equal":0,"total":3,"channel":"form-only","errors":[]}],"fresh":null},"ecrasement":{"status":"issues","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]},{"gesture":"enter-field","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"rest","errors":[]}],"fresh":{"found":1,"total":8}},"erreur":{"status":"partial","trials":[{"gesture":"click","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":0,"records":1,"equal":3,"total":3,"channel":"rest","errors":[500]},{"gesture":"type","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":0,"records":1,"equal":3,"total":3,"channel":"rest","errors":[500]},{"gesture":"enter-button","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":0,"records":1,"equal":3,"total":3,"channel":"rest","errors":[500]},{"gesture":"enter-field","attempts":2,"result":"inconclusive","submits":1,"writes":1,"accepted":0,"records":1,"equal":3,"total":3,"channel":"rest","errors":[500]}],"fresh":{"found":8,"total":8}},"sqlite":{"status":"issues","trials":[{"gesture":"click","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"sqlite","errors":[]},{"gesture":"type","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"sqlite","errors":[]},{"gesture":"enter-button","attempts":2,"result":"confirmed","submits":1,"writes":1,"accepted":1,"records":1,"equal":3,"total":3,"channel":"sqlite","errors":[]},{"gesture":"enter-field","attempts":2,"result":"wrong-value","submits":1,"writes":1,"accepted":1,"records":1,"equal":2,"total":3,"channel":"sqlite","errors":[]}],"fresh":{"found":6,"total":8}}},"inspection":[{"gesture":"click","code":204,"count":2,"ok":true},{"gesture":"type","code":204,"count":2,"ok":false},{"gesture":"enter-button","code":500,"count":2,"ok":true},{"gesture":"enter-field","code":204,"count":2,"ok":true}]};
@@ -1978,11 +2208,17 @@ footer a {
     $('scenario').setAttribute('aria-label', t('Choisir un scénario', 'Choose a scenario'));
     for (const [node, fr, en] of flags) node.textContent = t(fr, en);
     for (const a of all('[data-report]')) a.href = testFolder() + a.dataset.report;
+    for (const a of all('[data-lang-link]')) {
+      const url = new URL(a.href);
+      url.searchParams.set('lang', language);
+      a.href = url.href;
+    }
     $('scenario').replaceChildren(...cases.map(([id, fr, en]) => new Option(t(fr, en), id)));
     install();
-    if (DATA.sizes.skill)
-      $('archive-size').textContent = Math.round(DATA.sizes.skill / 1024) + t(' Kio', ' KiB');
+    const bytes = Number($('archive-size').dataset.bytes);
+    if (bytes) $('archive-size').textContent = Math.round(bytes / 1024) + t(' Kio', ' KiB');
     $('trial-total').textContent = DATA.attempts;
+    $('trial-caption').textContent = t('essais sous v', 'trials on v') + DATA.version;
     const size = (value) => value.toLocaleString(language === 'fr' ? 'fr-FR' : 'en-US');
     $('context-size').textContent = t(
       'Le moteur fonctionne localement, sans clé d’API. Sur les douze exemples, les bilans --summary totalisent ' +
