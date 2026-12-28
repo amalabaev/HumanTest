@@ -20,6 +20,8 @@
 
 ## Install in a Codex project
 
+Prefer a desktop MCP client? [Set up the local MCP bundle](distribution/registry/README.md) or [run the isolated Docker example](docs/glama.md). Form submissions and direct SQLite reads start disabled.
+
 Use a fresh test repository with Git, npm and Node.js 22.20+. Choose project scope if prompted.
 
 ```sh

@@ -10,6 +10,8 @@ HumanTest est un skill pour les agents de code et un outil local en ligne de com
 
 [![HumanTest retrouve les deux fiches créées malgré une erreur 500 et repère deux villes incorrectes sans nouvel envoi](docs/media/humantest.gif)](https://amalabaev.github.io/HumanTest/?lang=fr&source=sqlite#annuaire)
 
+Pour un client MCP de bureau, [installer le paquet MCPB](distribution/registry/INSTALL.md#français) ou [essayer le conteneur Docker](docs/glama.md). Les envois de formulaires et la lecture directe de SQLite sont désactivés par défaut.
+
 ## Passer de la version 0.2.0 à 0.3.0
 
 Sauvegarde tes personnalisations hors des répertoires de skills de ton agent. Si tu as installé le ZIP manuellement, déplace l’ancien dossier `humantest` vers cette sauvegarde avant de lancer le nouvel installateur. Il préserve toute version différente déjà en place. Avec la CLI `skills`, une réinstallation peut remplacer les fichiers personnalisés. Extrais le skill, les sources et le MCP local dans des dossiers séparés.

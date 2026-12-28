@@ -1,0 +1,15 @@
+# Build the local runner from source. Keep reports, private state, the Git
+# checkout, local dependencies and the remote site out of the build context.
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!LICENSE
+!tools/build.cjs
+!tools/build-mcp.cjs
+!src/**/*.ts
+!demo/apps/*.ts
+!demo/restart/index.ts
+!demo/restart/service.cjs
+src/explorer/
+src/mcp/*.ts
